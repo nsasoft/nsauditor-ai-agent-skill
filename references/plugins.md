@@ -166,7 +166,7 @@ LLMNR poisoning risk).
 | ID | Name | Ports | Purpose |
 |----|------|-------|---------|
 | 040 | TLS Certificate & Cipher Auditor | 443, 465, 587, 636, 853, 993, 995, 8443, 8883, 9443 | Deep TLS audit: cert chain, expiry, self-signed, weak ciphers |
-| 050 | TRIBE v2 Neural API Security Probe | 8080 | Debug endpoints, stack traces in error bodies, leaking headers, CORS misconfiguration, unauthenticated routes and unexpected HTTP methods on a TRIBE v2 API. In a scan it runs only when TCP 8080 is open, so a scan never checks a website's 80/443 |
+| 050 | TRIBE v2 Neural API Security Probe | 8080 | Debug endpoints, stack traces in error bodies, leaking headers, CORS misconfiguration, unauthenticated routes and the methods an OPTIONS reply discloses on a TRIBE v2 API (it also sends DELETE, PUT and PATCH and does not examine their replies; it does not send TRACE). In a scan it runs only when TCP 8080 is open, so a scan never checks a website's 80/443 |
 | 060 | DNS Security Auditor | 53 | SPF/DKIM/DMARC validation, DNSSEC, zone transfer (opt-in: `DNS_AUDIT_AXFR_CHECK`), MX security, CAA |
 
 ### Deep-Audit Plugin Details
@@ -200,9 +200,10 @@ self-signed certificate, which reads `self_signed` instead.
 is given), over http. Checks: health endpoints leaking build or environment metadata; debug and internal
 endpoints (`/debug`, `/metrics`, `/graphql`, `/swagger`, `/admin`, `/actuator` …); stack traces in error
 responses; response headers (missing security headers, `X-Powered-By`, `X-Debug-Token`); CORS
-misconfiguration (wildcard or reflected origins, credentials); unauthenticated access to API routes; and TRACE
-or other unexpected HTTP methods. In a scan it runs only when TCP 8080 was found open, so a default scan does
-not check a website's 80/443.
+misconfiguration (wildcard or reflected origins, credentials); unauthenticated access to API routes; and the
+methods an OPTIONS reply discloses. It also sends DELETE, PUT and PATCH to `/` and `/api/v1/health` and does not
+examine their replies. It does not send TRACE. In a scan it runs only when TCP 8080 was found open, so a default
+scan does not check a website's 80/443.
 
 **060 — DNS Security Auditor:** Comprehensive DNS security assessment:
 - **SPF:** Validates Sender Policy Framework record syntax and coverage
