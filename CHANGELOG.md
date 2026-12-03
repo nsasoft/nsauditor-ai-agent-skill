@@ -6,8 +6,8 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
 
 ## Unreleased
 
-- **050's method probe is taught as what it sends and reads (EE VERDICT-v599 G1).** `references/plugins.md`, published
-  in 1.2.0, said 050 checks "TRACE or other unexpected HTTP methods". That TRACE check never ran: every tagged Community
+- **050's method probe is taught as what it sends and reads (EE VERDICT-v599 G1).** `references/plugins.md`, carried
+  by every skill tag from v0.2.54 through v1.2.0, said 050 checks "TRACE or other unexpected HTTP methods". That TRACE check never ran: every tagged Community
   release sent 050's probes through `fetch`, which refuses TRACE (a forbidden method in the Fetch standard; driven on
   Node.js 24.22.3), and Community after 1.2.0 no longer lists it. 050 sends OPTIONS, DELETE, PUT and PATCH to `/` and
   `/api/v1/health` and examines only the OPTIONS reply, for the methods it discloses; the prose and the 050 table row
