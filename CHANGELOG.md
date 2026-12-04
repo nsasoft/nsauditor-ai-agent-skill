@@ -19,6 +19,10 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
   fixed, and never report a held record's false-positive or accepted-risk status as the check having run or the control
   as passing.
 
+- **Item (f) says an unanswered UDP port does not clear that record (EE verdict d2217509 T3).** A scan does not read an
+  unanswered UDP port as closed: the `CHECK NOT RUN ON THIS OS READING` record is then replaced by a `PORT NOT MEASURED`
+  record and the control keeps failing. Never tell a user that a silent UDP port closed the finding.
+
 - **050's method probe is taught as what it sends and reads (EE VERDICT-v599 G1).** `references/plugins.md`, carried
   by every skill tag from v0.2.54 through v1.2.0, said 050 checks "TRACE or other unexpected HTTP methods". That TRACE check never ran: every tagged Community
   release sent 050's probes through `fetch`, which refuses TRACE (a forbidden method in the Fetch standard; driven on
