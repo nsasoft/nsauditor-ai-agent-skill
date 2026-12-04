@@ -6,6 +6,14 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
 
 ## Unreleased
 
+- **Item (f) of the CURRENT header names the hold Enterprise 2.3.0 adds: `CHECK NOT RUN ON THIS OS READING` (architect
+  answers ff73e7ef C1-C3).** When a scan reads the host's operating system as a family a check is not written for (a
+  reading the scanner does not verify), that check does not run on the host, and Enterprise 2.3.0 holds the control a
+  prior scan's row failed with this record. Item (f) now lists the trigger and the head, says the record clears when
+  a later scan reads the host as the family the check is written for or finds the service closed, and says never to state
+  the host's operating system from it. Enterprise releases before 2.3.0 do not write the record, and skill releases
+  through v1.2.0 do not teach it.
+
 - **050's method probe is taught as what it sends and reads (EE VERDICT-v599 G1).** `references/plugins.md`, carried
   by every skill tag from v0.2.54 through v1.2.0, said 050 checks "TRACE or other unexpected HTTP methods". That TRACE check never ran: every tagged Community
   release sent 050's probes through `fetch`, which refuses TRACE (a forbidden method in the Fetch standard; driven on
