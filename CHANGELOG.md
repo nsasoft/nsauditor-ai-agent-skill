@@ -14,6 +14,11 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
   the host's operating system from it. Enterprise releases before 2.3.0 do not write the record, and skill releases
   through v1.2.0 do not teach it.
 
+- **Item (f) says what a suppression does to that record (EE verdict af9f1529 answer 1).** A suppression that matches
+  the record changes the control's status (accepted risk or false positive), never the hold. Never report the finding as
+  fixed, and never report a held record's false-positive or accepted-risk status as the check having run or the control
+  as passing.
+
 - **050's method probe is taught as what it sends and reads (EE VERDICT-v599 G1).** `references/plugins.md`, carried
   by every skill tag from v0.2.54 through v1.2.0, said 050 checks "TRACE or other unexpected HTTP methods". That TRACE check never ran: every tagged Community
   release sent 050's probes through `fetch`, which refuses TRACE (a forbidden method in the Fetch standard; driven on
