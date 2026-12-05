@@ -23,6 +23,13 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
   unanswered UDP port as closed: the `CHECK NOT RUN ON THIS OS READING` record is then replaced by a `PORT NOT MEASURED`
   record and the control keeps failing. Never tell a user that a silent UDP port closed the finding.
 
+- **Item (f) says what a scan shows when nothing is held (EE architect rulings 12761960 P4 and d52a38a6).** Where
+  nothing is held (every scan run with neither `--compliance-history` nor `--sla-policy`, the first scan run with
+  either, or a host every scan reads as another family), the only trace is the `[SCOPE STATEMENT] OS READ AS ANOTHER
+  FAMILY` record, listed under `report.scopeStatements` and the Executive Summary line "Checks not run on this scan's
+  operating-system reading (unverified):". SOC 2 CC6.6 and HIPAA 164.312(a)(1) can then read pass and the other four
+  controls keep partial, with the check not run; never present that as the service having been assessed.
+
 - **050's method probe is taught as what it sends and reads (EE VERDICT-v599 G1).** `references/plugins.md`, carried
   by every skill tag from v0.2.54 through v1.2.0, said 050 checks "TRACE or other unexpected HTTP methods". That TRACE check never ran: every tagged Community
   release sent 050's probes through `fetch`, which refuses TRACE (a forbidden method in the Fetch standard; driven on
