@@ -24,7 +24,7 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
   record and the control keeps failing. Never tell a user that a silent UDP port closed the finding.
 
 - **Item (f) says what a scan shows when nothing is held (EE architect rulings 12761960 P4 and d52a38a6).** Where
-  nothing is held (every scan run with neither `--compliance-history` nor `--sla-policy`, the first scan run with
+  nothing is held (for example, every scan run with neither `--compliance-history` nor `--sla-policy`, the first scan run with
   either, or a host every scan reads as another family), the only trace is the `[SCOPE STATEMENT] OS READ AS ANOTHER
   FAMILY` record, listed under `report.scopeStatements` and the Executive Summary line "Checks not run on this scan's
   operating-system reading (unverified):". SOC 2 CC6.6 and HIPAA 164.312(a)(1) can then read pass and the other four
