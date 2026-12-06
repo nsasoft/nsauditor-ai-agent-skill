@@ -4,7 +4,7 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
 
 ---
 
-## 1.3.0 (⏳ PRE-PUBLISH — opened 2026-12-06, NOT YET ON npm) — Enterprise 2.3.0 / Community 1.3.0: Community 1.3.0, RPC and NetBIOS findings on a Linux host read by its distribution name, a check that did not run on another OS family never read as fixed, a Vanta push that sends failed for a control with an evidence-gap row
+## 1.3.0 (2026-12-06) — Enterprise 2.3.0 / Community 1.3.0: Community 1.3.0, RPC and NetBIOS findings on a Linux host read by its distribution name, a check that did not run on another OS family never read as fixed, a Vanta push that sends failed for a control with an evidence-gap row
 
 Paired with **Enterprise 2.3.0 / Community 1.3.0**. ⚠️ **A floor bump: requires Community >= 1.3.0** (it was >= 1.2.0);
 Node.js 24.22.3 or newer, as for 1.2.0. **MINOR:** the peer-floor raise is this release's MINOR-class entry, and no
