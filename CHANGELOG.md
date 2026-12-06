@@ -4,7 +4,30 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
 
 ---
 
-## Unreleased
+## 1.3.0 (⏳ PRE-PUBLISH — opened 2026-12-06, NOT YET ON npm) — Enterprise 2.3.0 / Community 1.3.0: Community 1.3.0, RPC and NetBIOS findings on a Linux host read by its distribution name, a check that did not run on another OS family never read as fixed, a Vanta push that sends failed for a control with an evidence-gap row
+
+Paired with **Enterprise 2.3.0 / Community 1.3.0**. ⚠️ **A floor bump: requires Community >= 1.3.0** (it was >= 1.2.0);
+Node.js 24.22.3 or newer, as for 1.2.0. **MINOR:** the peer-floor raise is this release's MINOR-class entry, and no
+entry in this section is MAJOR. The header opens with the 2.3.0 headline; the 2.2.0 headline moves to a `Prior: 1.2.0`
+line, kept word for word, with its re-adjudication note.
+
+- **The header opens with the Enterprise 2.3.0 register; the 2.2.0 register moves to a `Prior: 1.2.0` line.** The
+  header's bold headline is now the 2.3.0 register, word for word as Enterprise holds it. The 2.2.0 register stands
+  whole on the new `> **Prior: 1.2.0**` line (hand text, no derived region), followed by its note: "Re-adjudicated at 2.3.0, clause by clause: every clause holds of Enterprise 2.3.0 and Community 1.3.0 except the peer clause, which is history: Enterprise 2.3.0 declares Community 1.3.0 or newer as its peer."
+- **(c) rewritten: the Community 1.3.0 floor.** Enterprise 2.3.0 declares `nsauditor-ai >=1.3.0` as its peer (Enterprise
+  2.2.0 declared `>=1.2.0`) and reads four names from Community's `utils/scan_delta.mjs` (`OS_FAMILY_READ_SCOPE_BASIS`,
+  `isScopeStatement`, `osFamilyScopeHolds`, `heldByOsFamilyScope`) that no Community release before 1.3.0 exports;
+  `engines.node` stays `>=24.22.3`. The below-floor rows (c) carried at 1.2.0 stay, each now named as measured for
+  Enterprise 2.2.0, on a tarball packed from Enterprise's code before the version bump, installed globally after Community
+  1.1.1, 1.0.0 and 0.2.57. For Enterprise 2.3.0 the refusal has not been measured on installed packages. The three
+  readings stay: check the Community version against the floor first; `audited: false` is never a clean result;
+  `license --status`'s `(loaded)` does not show whether Enterprise loaded.
+- **"Teach these first" carries one rule for item (f).** Never report the finding as fixed when the scan read the host's
+  operating system as a family the finding's check is not written for and so did not run that check. The sentence
+  naming each item's release now says (c) is 2.3.0's and that (f) names the hold 2.3.0 adds.
+- **The peer floor is `nsauditor-ai >=1.3.0` (MINOR).** `package.json` declares `nsauditor-ai >=1.3.0` as its optional
+  peer (it was `>=1.2.0`), the floor Enterprise 2.3.0 declares. A floor raise is MINOR-class; the skill's own version
+  is independent of Community's.
 
 - **Item (f) of the CURRENT header names the hold Enterprise 2.3.0 adds: `CHECK NOT RUN ON THIS OS READING` (architect
   answers ff73e7ef C1-C3).** When a scan reads the host's operating system as a family a check is not written for (a
@@ -33,12 +56,12 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
 - **050's method probe is taught as what it sends and reads (EE VERDICT-v599 G1).** `references/plugins.md`, carried
   by every skill tag from v0.2.54 through v1.2.0, said 050 checks "TRACE or other unexpected HTTP methods". That TRACE check never ran: every tagged Community
   release sent 050's probes through `fetch`, which refuses TRACE (a forbidden method in the Fetch standard; driven on
-  Node.js 24.22.3), and Community after 1.2.0 no longer lists it. 050 sends OPTIONS, DELETE, PUT and PATCH to `/` and
+  Node.js 24.22.3), and Community 1.3.0 no longer lists it. 050 sends OPTIONS, DELETE, PUT and PATCH to `/` and
   `/api/v1/health` and examines only the OPTIONS reply, for the methods it discloses; the prose and the 050 table row
   now say so, and that it does not send TRACE.
 
-- **060's DNSSEC check is taught as what it asks (G-75 (f), EE VERDICT-v420).** Community 060 (unreleased, after
-  Community 1.2.0) asks the configured resolver for the zone's DNSKEY and DS records and reports which are present, as
+- **060's DNSSEC check is taught as what it asks (G-75 (f), EE VERDICT-v420).** Community 060 (from
+  Community 1.3.0) asks the configured resolver for the zone's DNSKEY and DS records and reports which are present, as
   the resolver reports them; signatures not validated. `references/plugins.md`, published in 1.2.0, described a check 060
   does not make; it now says what is asked. Example 6 quotes the `no_dnssec` row and `details.dnssec` that 060 returns
   for an unsigned zone, copied from a run on a loopback fixture. `SKILL.md`, Example 6 and `references/plugins.md` teach

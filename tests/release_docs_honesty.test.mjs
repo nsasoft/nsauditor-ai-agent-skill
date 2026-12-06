@@ -142,7 +142,9 @@ const BELOW_FLOOR_FALSE = [/\b(?:runs?|running|ran) (?:silently )?as Community\b
 // code before the version bump, installed globally after Community 1.1.1, 1.0.0 and 0.2.57 — the shape CHANGED. Enterprise
 // refuses to load: its plugins no longer load, `license --plugins` lists none, and a cloud scan matches 0 plugins and exits
 // 1. The old "plugins still do" symptom is false for 2.2.0 and stands only on the Prior lines (STALE_SYMPTOM, below).
-const SYMPTOM = /refuses to load \(measured on a tarball packed from Enterprise's code before the version bump, installed globally after Community 1\.1\.1, 1\.0\.0 and 0\.2\.57\)[^]*?`license --plugins` lists no Enterprise plugin and exits 0[^]*?matches 0 Azure plugins, prints `\[EE\] Enterprise is installed but FAILED TO LOAD`, writes no compliance report and exits 1/;
+// RE-SCOPED at 1.3.0 (EE 2.3.0, floor Community 1.3.0): R-5's rows stay in the current units, named as measured for
+// Enterprise 2.2.0 beside the same packed subject; the refusal has not been measured on installed packages for 2.3.0.
+const SYMPTOM = /refuses to load \(measured for Enterprise 2\.2\.0, on a tarball packed from Enterprise's code before the version bump, installed globally after Community 1\.1\.1, 1\.0\.0 and 0\.2\.57\)[^]*?`license --plugins` lists no Enterprise plugin and exits 0[^]*?matches 0 Azure plugins, prints `\[EE\] Enterprise is installed but FAILED TO LOAD`, writes no compliance report and exits 1/;
 const STALE_SYMPTOM = /plugins still (?:do|load)/;
 const currentFloorUnits = () => {
   const c = read('SKILL.md').split('\n')[17].split('(c) **A FLOOR BUMP')[1]?.split('(d) **')[0] ?? '';

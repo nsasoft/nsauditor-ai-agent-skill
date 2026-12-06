@@ -428,18 +428,36 @@ const R13 = 'A finding on a port, region or producer a scan did not measure is n
 // the 1.2.0 CHANGELOG heading's short form. R211, the 2.1.1 register, is SUPERSEDED AS HEADLINE; each clause was
 // re-adjudicated at 2.2.0 before it stands on the `Prior: 1.1.2` line (see R211_ADJUDICATION below), and the 2.1.1 teaching
 // it headed, items (j) and (m)–(o), stays in the header.
-const R = 'Node.js 24.22.3 or newer is the supported runtime — the November 2026 Node.js security release for the 24 line — '
-  + 'and Enterprise 2.2.0 declares Community 1.2.0 or newer as its peer. With Community 1.2.0 or newer, a proxy password '
-  + 'that a customer-configured credential helper prints is removed from a plugin\'s result and its throw before the '
-  + 'compliance report, the drift file and the AI payload are built — as written, percent-decoded, re-encoded and '
-  + 'JSON-escaped, each form when it is at least 8 characters long. The EC2 security-group auditor (1170) fails its '
-  + 'controls closed when a security-group or network-interface listing is refused, as it does when one fails; a pack '
-  + 'produced earlier is not corrected, and the CHANGELOG says how to recognise one the defect reached. The opt-in GRC push '
-  + 'and verify, the opt-in RFC 3161 timestamp query and Community\'s NVD lookup refuse a redirect, and the GCP auditors refuse a '
-  + 'universe-domain variable or a credential file that names a host outside googleapis.com, and a Cloud Storage client '
-  + 'bound to a custom endpoint.';
-const T = 'Node.js 24.22.3 and Community 1.2.0, a helper-printed proxy password removed from plugin results, refused 1170 listings fail closed, three requests refuse a redirect, three GCP settings refused';
-const R_EE = '2.2.0'; // the Enterprise release R describes
+// RE-ADJUDICATED AT 1.3.0 (the header renders EE 2.3.0): R, the 2.3.0 register, opens the header, byte-equal to the ONE
+// definition in Enterprise's tests/support/headline_register.js (copied, never retyped); T is the 1.3.0 CHANGELOG heading's
+// short form. R220, the 2.2.0 register, is SUPERSEDED AS HEADLINE: it stands once, on the `Prior: 1.2.0` line, followed by
+// R220_NOTE (the same file's note: every clause holds of Enterprise 2.3.0 and Community 1.3.0 except the peer clause, which
+// is history). Item (c), which R220's release rewrote for the Community 1.2.0 floor, is rewritten for the 1.3.0 floor; its
+// below-floor rows stay, named as Enterprise 2.2.0's measurement (the floor-teaching leg below).
+const R = 'Node.js 24.22.3 or newer is the supported runtime, and Enterprise 2.3.0 declares Community 1.3.0 or newer as its peer:'
+  + ' the first Community release that exports every name Enterprise 2.3.0 reads from `utils/scan_delta.mjs`. A Linux h'
+  + 'ost whose operating system is read as a distribution name now gets config_agent\'s RPC portmapper and NetBIOS findings.'
+  + ' A host whose operating system a scan reads as another family no longer reports an earlier scan\'s RPC portmapper or Ne'
+  + 'tBIOS finding as fixed, and the report states which checks did not run — proven by tests and offline drives, not by a '
+  + 'live two-scan run. A Vanta push no longer sends `passed` or `passed_with_compensating_control` for a control with a ro'
+  + 'w flagged as an evidence gap.';
+const T = 'Community 1.3.0, RPC and NetBIOS findings on a Linux host read by its distribution name, a check that did not run on a'
+  + 'nother OS family never read as fixed, a Vanta push that sends failed for a control with an evidence-gap row';
+const R_EE = '2.3.0'; // the Enterprise release R describes
+// R220 (2.2.0) — superseded as headline at 1.3.0; kept byte for byte on the Prior: 1.2.0 line, with R220_NOTE after it.
+const R220 = 'Node.js 24.22.3 or newer is the supported runtime — the November 2026 Node.js security release for the 24 line — and E'
+  + 'nterprise 2.2.0 declares Community 1.2.0 or newer as its peer. With Community 1.2.0 or newer, a proxy password that a '
+  + 'customer-configured credential helper prints is removed from a plugin\'s result and its throw before the compliance rep'
+  + 'ort, the drift file and the AI payload are built — as written, percent-decoded, re-encoded and JSON-escaped, each form'
+  + ' when it is at least 8 characters long. The EC2 security-group auditor (1170) fails its controls closed when a securit'
+  + 'y-group or network-interface listing is refused, as it does when one fails; a pack produced earlier is not corrected, '
+  + 'and the CHANGELOG says how to recognise one the defect reached. The opt-in GRC push and verify, the opt-in RFC 3161 ti'
+  + 'mestamp query and Community\'s NVD lookup refuse a redirect, and the GCP auditors refuse a universe-domain variable or '
+  + 'a credential file that names a host outside googleapis.com, and a Cloud Storage client bound to a custom endpoint.';
+const R220_NOTE = 'Re-adjudicated at 2.3.0, clause by clause: every clause holds of Enterprise 2.3.0 and Community 1.3.0 except the peer '
+  + 'clause, which is history: Enterprise 2.3.0 declares Community 1.3.0 or newer as its peer.';
+const T220 = 'Node.js 24.22.3 and Community 1.2.0, a helper-printed proxy password removed from plugin results, refused 1170 listing'
+  + 's fail closed, three requests refuse a redirect, three GCP settings refused';
 // R211 (2.1.1) — superseded as headline at 1.2.0; kept on the Prior: 1.1.2 line.
 const R211 = 'The GCP Cloud Storage (1024) and IAM (1025) auditors report themselves down, with the cause, when no GCP project is se'
   + 't or no usable credential loads, as the GCP security audit (1021) does. Community 1.1.1 moves its OpenAI client to `op'
@@ -558,6 +576,48 @@ test('C-1: the 1.2.0 CHANGELOG entry states which clauses of the 2.1.1 register 
   assert.doesNotMatch(joined, /each still holds/, 'the 1.2.0 entry: no "each still holds"');
   assert.ok(joined.includes('clauses 1, 3, 4 and 5 hold of Enterprise 2.2.0 and Community 1.2.0, and clause 2 is '
     + 'Community 1.1.1\'s — its one-`zod` install has not been measured for 1.2.0.'), 'the 1.2.0 entry carries the clause-2 words as ruled');
+});
+
+// FOURTH QUADRANT FIRST, as for R211: the record is byte-exact, stands on its own Prior line as hand text, and carries the
+// note Enterprise's headline_register.js defines (R220_NOTE) after it. Re-adjudicated clause by clause at 2.3.0: every clause
+// holds of Enterprise 2.3.0 / Community 1.3.0 except the peer clause, which is history, so no blanket "every clause holds".
+test('2.2.0 RECORD (superseded as headline at 1.3.0): R220 stands once, on the Prior: 1.2.0 line with R220_NOTE after it, never in the current header', () => {
+  const s = read('SKILL.md');
+  const lines = s.split('\n');
+  const prior = lines.filter((l) => l.startsWith('> **Prior: 1.2.0**'));
+  assert.equal(prior.length, 1, 'the Prior: 1.2.0 line is missing');
+  assert.ok(prior[0].startsWith('> **Prior: 1.2.0** (post-EE-2.2.0 · **requires CE ≥ 1.2.0**) — **2.2.0: '),
+    'the Prior: 1.2.0 line names its own release and its own floor, as the Prior: 1.1.2 line does');
+  assert.equal(occurrences(prior[0], `**2.2.0: ${R220}**`), 1, 'the Prior: 1.2.0 line carries the 2.2.0 register verbatim, in bold — a one-character edit fails here');
+  assert.equal(occurrences(s, R220), 1, 'R220 is written once in SKILL.md');
+  assert.equal(occurrences(currentHeader(), R220), 0, 'R220 is the 2.2.0 headline: superseded as headline, so never in the current header');
+  assert.equal(occurrences(prior[0], R220_NOTE), 1, 'the Prior: 1.2.0 line carries the re-adjudication note as the register defines it');
+  assert.ok(prior[0].endsWith(`**2.2.0: ${R220}** ${R220_NOTE}`), 'the note follows the record, after one space, as on the Prior: 1.1.2 line');
+  assert.doesNotMatch(prior[0], /every clause holds of Enterprise 2\.3\.0 and Community 1\.3\.0(?! except the peer clause)/,
+    'no blanket "every clause holds" over the peer clause, which is history');
+  assert.equal(lines[18], '>', 'a blank quote line separates the current header from the history block');
+  assert.ok(lines[19].startsWith('> **Prior: 1.2.0**') && lines[21].startsWith('> **Prior: 1.1.2**'),
+    'the Prior: 1.2.0 line opens the history block, right after the current header and before Prior: 1.1.2');
+  const cl = read('CHANGELOG.md');
+  assert.equal(occurrences(cl, T220), 1, 'the 1.2.0 CHANGELOG heading keeps its short form, once');
+  assert.ok((cl.split('\n').find((l) => l.startsWith('## 1.2.0 ')) ?? '').endsWith(`: ${T220}`), 'T220 stays on the 1.2.0 heading');
+});
+
+// The 1.3.0 entry (the 1.3.0 bump brief): it names its change class — MINOR, from the peer-floor raise — and says no entry
+// in it is MAJOR; it carries no pre-release wording, which turns false the day it publishes; and it quotes R220_NOTE whole.
+test('the 1.3.0 CHANGELOG entry names its MINOR label, says no entry is MAJOR, carries no pre-release wording, and quotes R220_NOTE', () => {
+  const cl = read('CHANGELOG.md');
+  const a = cl.search(/^## 1\.3\.0 /m);
+  assert.ok(a >= 0, 'positive control: the CHANGELOG has a ## 1.3.0 entry');
+  const b = cl.indexOf('\n## ', a + 1);
+  const entry = cl.slice(a, b < 0 ? undefined : b);
+  const joined = entry.replace(/\s+/g, ' ');
+  assert.ok(entry.length > 2000, 'positive control: the entry carries the carried-forward items, not the heading alone');
+  assert.match(joined, /\*\*MINOR:\*\* the peer-floor raise is this release's MINOR-class entry, and no entry in this section is MAJOR\./, 'the MINOR label and "no entry is MAJOR"');
+  assert.match(joined, /The peer floor is `nsauditor-ai >=1\.3\.0` \(MINOR\)/, 'the floor raise is labelled MINOR');
+  assert.doesNotMatch(entry, /unreleased|after 1\.2\.[01]|current build/i, 'no pre-release wording in the 1.3.0 entry');
+  assert.equal(occurrences(joined, R220_NOTE), 1, 'the entry quotes R220_NOTE whole, once');
+  assert.match(joined, /For Enterprise 2\.3\.0 the refusal has not been measured on installed packages\./, 'the entry states the 2.3.0 limit');
 });
 
 // R-7 (EE architect verdict 77328a4, G-9): a Prior line is history, so it carries hand text. A derived region there is
@@ -695,7 +755,12 @@ test('the skill teaches 040\'s revived key-size and signature checks, the self-s
 // INSTRUCTIONS to the assistant, in the header item only: the MCP note that names the wrong cause, `audited: false`, and
 // `license --status` "(loaded)". W-1 names the three versions; W-3/W-4 scope `eeLoadError`; W-5 never lets
 // `license --status` show a load; W-6 never says the MCP response names the refusal; C-1 names the subject as packed.
-test('the floor teaching states R-5\'s rows for Enterprise 2.2.0 on Community 1.1.1, 1.0.0 and 0.2.57, and teaches the three symptoms as instructions', () => {
+// ── RE-POINTED at 1.3.0 (EE 2.3.0): the floor is Community 1.3.0. Enterprise 2.3.0 declares `nsauditor-ai >=1.3.0` and reads ──
+// four names from Community's utils/scan_delta.mjs that no Community release before 1.3.0 exports; `engines.node` did not
+// move. R-5's rows stay, each named as measured for Enterprise 2.2.0 and still beside the packed subject (C-1 kept: "measured
+// for Enterprise 2.2.0" never stands without "on a tarball packed from Enterprise's code before the version bump"); the
+// refusal is said to be not measured on installed packages for 2.3.0, and no measurement is relabelled as 2.3.0's.
+test('the floor teaching names the Community 1.3.0 floor and its four names, states R-5\'s rows as measured for Enterprise 2.2.0 on Community 1.1.1, 1.0.0 and 0.2.57, and teaches the three symptoms as instructions', () => {
   const header = read('SKILL.md').split('\n')[17];
   const floorItem = header.split('(c) **A FLOOR BUMP')[1]?.split('(d) **')[0] ?? '';
   assert.ok(floorItem.length > 100, 'positive control: the header carries the floor item');
@@ -703,12 +768,24 @@ test('the floor teaching states R-5\'s rows for Enterprise 2.2.0 on Community 1.
   const readme = read('README.md').split('\n').find((l) => l.startsWith(`**${v}** `)) ?? '';
   assert.ok(readme, `positive control: the README carries the ${v} release line`);
   for (const [where, s] of [['SKILL.md (c)', floorItem], ['README.md', readme]]) {
-    // the split on '(c) **A FLOOR BUMP' consumes those words, so the item's remainder opens ' to Community 1.2.0'
-    assert.match(s, /A floor bump: requires Community >= 1\.2\.0|^ to Community 1\.2\.0 and Node\.js 24\.22\.3 \(Enterprise 2\.2\.0\)/, `${where}: the floor is Community 1.2.0`);
+    // the split on '(c) **A FLOOR BUMP' consumes those words, so the item's remainder opens ' to Community 1.3.0'
+    assert.match(s, /A floor bump: requires Community >= 1\.3\.0|^ to Community 1\.3\.0 \(Enterprise 2\.3\.0\)/, `${where}: the floor is Community 1.3.0`);
+    assert.match(s, /Enterprise 2\.3\.0 declares `nsauditor-ai >=1\.3\.0` as its peer \(Enterprise 2\.2\.0 declared `>=1\.2\.0`\)/, `${where}: the peer, beside the one it replaced`);
+    assert.match(s, /reads four names from Community's `utils\/scan_delta\.mjs` \(`OS_FAMILY_READ_SCOPE_BASIS`, `isScopeStatement`, `osFamilyScopeHolds`, `heldByOsFamilyScope`\) that no Community release before 1\.3\.0 exports/,
+      `${where}: why the floor moved — the four names Enterprise 2.3.0 reads`);
+    assert.match(s, /`engines\.node` stays `>=24\.22\.3`/, `${where}: the runtime floor did not move`);
     assert.match(s, /Community 1\.1\.1, 1\.0\.0 and 0\.2\.57/, `${where} (W-1): the three measured Community versions are named`);
     assert.doesNotMatch(s, /any Community (?:version )?below the floor/i, `${where} (W-1): no "any Community below the floor"`);
     assert.match(s, /packed from Enterprise's code before the version bump/, `${where} (C-1): the subject is named as packed`);
-    assert.doesNotMatch(s, /Enterprise 2\.2\.0 was measured|measured (?:for|on) Enterprise 2\.2\.0/, `${where} (C-1): never "Enterprise 2.2.0 was measured"`);
+    // C-1 at 1.3.0: the rows are Enterprise 2.2.0's measurement and say so, and the packed subject stays beside every such
+    // attribution — a bare "measured for Enterprise 2.2.0", or "Enterprise 2.2.0 was measured", is still refused.
+    assert.match(s, /measured for Enterprise 2\.2\.0, on a tarball packed from Enterprise's code before the version bump, installed globally after Community 1\.1\.1, 1\.0\.0 and 0\.2\.57/,
+      `${where} (C-1): the rows are named as measured for Enterprise 2.2.0, on the packed subject`);
+    assert.doesNotMatch(s, /Enterprise 2\.2\.0 was measured|measured (?:for|on) Enterprise 2\.2\.0(?!, on a tarball packed from Enterprise's code before the version bump)/,
+      `${where} (C-1): never "measured for Enterprise 2.2.0" without the packed subject`);
+    // never relabel a 2.2.0 measurement as 2.3.0's; the refusal is stated as not measured for 2.3.0
+    assert.doesNotMatch(s, /Enterprise 2\.3\.0 was measured|measured (?:for|on) Enterprise 2\.3\.0/, `${where}: no measurement is relabelled as Enterprise 2.3.0's`);
+    assert.match(s, /For Enterprise 2\.3\.0 the refusal has not been measured on installed packages\./, `${where}: the 2.3.0 limit is stated`);
     assert.match(s, /refuses to load: found Community <version> \(resolved, running\) in <that copy's directory>; … \(EE_CE_BELOW_FLOOR\)`, whose fix is to upgrade that copy/,
       `${where}: the guard line and its fix`);
     assert.doesNotMatch(s, /plugins still (?:do|load)/, `${where} (W-2): the 2.1.x "plugins still do" is false for 2.2.0`);
