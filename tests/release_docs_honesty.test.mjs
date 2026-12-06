@@ -143,8 +143,10 @@ const BELOW_FLOOR_FALSE = [/\b(?:runs?|running|ran) (?:silently )?as Community\b
 // refuses to load: its plugins no longer load, `license --plugins` lists none, and a cloud scan matches 0 plugins and exits
 // 1. The old "plugins still do" symptom is false for 2.2.0 and stands only on the Prior lines (STALE_SYMPTOM, below).
 // RE-SCOPED at 1.3.0 (EE 2.3.0, floor Community 1.3.0): R-5's rows stay in the current units, named as measured for
-// Enterprise 2.2.0 beside the same packed subject; the refusal has not been measured on installed packages for 2.3.0.
-const SYMPTOM = /refuses to load \(measured for Enterprise 2\.2\.0, on a tarball packed from Enterprise's code before the version bump, installed globally after Community 1\.1\.1, 1\.0\.0 and 0\.2\.57\)[^]*?`license --plugins` lists no Enterprise plugin and exits 0[^]*?matches 0 Azure plugins, prints `\[EE\] Enterprise is installed but FAILED TO LOAD`, writes no compliance report and exits 1/;
+// Enterprise 2.2.0 beside the same packed subject. RE-MEASURED at 1.3.0 (EE R-6, audit-evidence-samples/ee-2.2.1/z1/v480/
+// c1-below-floor, EE architect verdict ae5df3bc…9763 C1): Enterprise 2.3.0 packed from its code, installed globally after
+// Community 1.2.1 and 1.2.0, holds every R-5 row; the symptom names both measurements, each on its own subject.
+const SYMPTOM = /refuses to load \(measured for Enterprise 2\.3\.0, on a tarball packed from Enterprise 2\.3\.0's code, installed globally after Community 1\.2\.1 and 1\.2\.0; and for Enterprise 2\.2\.0, on a tarball packed from Enterprise's code before the version bump, installed globally after Community 1\.1\.1, 1\.0\.0 and 0\.2\.57\)[^]*?`license --plugins` lists no Enterprise plugin and exits 0[^]*?matches 0 Azure plugins, prints `\[EE\] Enterprise is installed but FAILED TO LOAD`, writes no compliance report and exits 1/;
 const STALE_SYMPTOM = /plugins still (?:do|load)/;
 const currentFloorUnits = () => {
   const c = read('SKILL.md').split('\n')[17].split('(c) **A FLOOR BUMP')[1]?.split('(d) **')[0] ?? '';

@@ -617,7 +617,11 @@ test('the 1.3.0 CHANGELOG entry names its MINOR label, says no entry is MAJOR, c
   assert.match(joined, /The peer floor is `nsauditor-ai >=1\.3\.0` \(MINOR\)/, 'the floor raise is labelled MINOR');
   assert.doesNotMatch(entry, /unreleased|after 1\.2\.[01]|current build/i, 'no pre-release wording in the 1.3.0 entry');
   assert.equal(occurrences(joined, R220_NOTE), 1, 'the entry quotes R220_NOTE whole, once');
-  assert.match(joined, /For Enterprise 2\.3\.0 the refusal has not been measured on installed packages\./, 'the entry states the 2.3.0 limit');
+  // C1 (EE architect verdict ae5df3bc…9763; EE R-6, audit-evidence-samples/ee-2.2.1/z1/v480/c1-below-floor): the refusal is
+  // measured for Enterprise 2.3.0 beside Community 1.2.1 and 1.2.0, so the entry states that, and the limit is gone
+  assert.match(joined, /now also as measured for Enterprise 2\.3\.0, on a tarball packed from Enterprise 2\.3\.0's code, installed globally after Community 1\.2\.1 and 1\.2\.0/, 'the entry states the 2.3.0 measurement');
+  assert.doesNotMatch(joined, /has not been measured on installed packages/, 'the 2.3.0 limit is gone: R-6 measured it');
+  assert.match(joined, /measured with npm 11\.19\.1, the version the install logs record/, 'the entry names the npm version the logs record');
 });
 
 // R-7 (EE architect verdict 77328a4, G-9): a Prior line is history, so it carries hand text. A derived region there is
@@ -779,21 +783,26 @@ test('the floor teaching names the Community 1.3.0 floor and its four names, sta
     assert.match(s, /packed from Enterprise's code before the version bump/, `${where} (C-1): the subject is named as packed`);
     // C-1 at 1.3.0: the rows are Enterprise 2.2.0's measurement and say so, and the packed subject stays beside every such
     // attribution — a bare "measured for Enterprise 2.2.0", or "Enterprise 2.2.0 was measured", is still refused.
-    assert.match(s, /measured for Enterprise 2\.2\.0, on a tarball packed from Enterprise's code before the version bump, installed globally after Community 1\.1\.1, 1\.0\.0 and 0\.2\.57/,
+    assert.match(s, /and for Enterprise 2\.2\.0, on a tarball packed from Enterprise's code before the version bump, installed globally after Community 1\.1\.1, 1\.0\.0 and 0\.2\.57/,
       `${where} (C-1): the rows are named as measured for Enterprise 2.2.0, on the packed subject`);
-    assert.doesNotMatch(s, /Enterprise 2\.2\.0 was measured|measured (?:for|on) Enterprise 2\.2\.0(?!, on a tarball packed from Enterprise's code before the version bump)/,
+    assert.doesNotMatch(s, /Enterprise 2\.2\.0 was measured|(?:measured (?:for|on)|and for) Enterprise 2\.2\.0(?!, on a tarball packed from Enterprise's code before the version bump)/,
       `${where} (C-1): never "measured for Enterprise 2.2.0" without the packed subject`);
-    // never relabel a 2.2.0 measurement as 2.3.0's; the refusal is stated as not measured for 2.3.0
-    assert.doesNotMatch(s, /Enterprise 2\.3\.0 was measured|measured (?:for|on) Enterprise 2\.3\.0/, `${where}: no measurement is relabelled as Enterprise 2.3.0's`);
-    assert.match(s, /For Enterprise 2\.3\.0 the refusal has not been measured on installed packages\./, `${where}: the 2.3.0 limit is stated`);
+    // C1 (EE architect verdict ae5df3bc…9763; EE R-6): Enterprise 2.3.0 is measured on its own packed subject beside Community
+    // 1.2.1 and 1.2.0; every 2.3.0 attribution carries that subject, so no 2.2.0 row is relabelled as 2.3.0's
+    assert.match(s, /measured for Enterprise 2\.3\.0, on a tarball packed from Enterprise 2\.3\.0's code, installed globally after Community 1\.2\.1 and 1\.2\.0;/, `${where}: the 2.3.0 measurement, on its subject`);
+    assert.doesNotMatch(s, /Enterprise 2\.3\.0 was measured|measured (?:for|on) Enterprise 2\.3\.0(?!, on a tarball packed from Enterprise 2\.3\.0's code, installed globally after Community 1\.2\.1 and 1\.2\.0;)/, `${where}: no 2.3.0 attribution without its subject`);
+    assert.doesNotMatch(s, /has not been measured on installed packages/, `${where}: the 2.3.0 limit is gone (R-6 measured it)`);
+    // the nit (same verdict): the peer-not-enforced install names the npm version the logs record (11.19.1), never 11.6
+    assert.match(s, /\(measured with npm 11\.19\.1, for Enterprise 2\.3\.0 and 2\.2\.0\)/, `${where}: the npm version beside the peer row`);
+    assert.doesNotMatch(s, /npm 11\.6\b/, `${where}: no log records npm 11.6`);
     assert.match(s, /refuses to load: found Community <version> \(resolved, running\) in <that copy's directory>; … \(EE_CE_BELOW_FLOOR\)`, whose fix is to upgrade that copy/,
       `${where}: the guard line and its fix`);
     assert.doesNotMatch(s, /plugins still (?:do|load)/, `${where} (W-2): the 2.1.x "plugins still do" is false for 2.2.0`);
     assert.match(s, /`license --plugins` lists no Enterprise plugin and exits 0/, `${where} (W-2)`);
     assert.match(s, /`scan --host azure` matches 0 Azure plugins, prints `\[EE\] Enterprise is installed but FAILED TO LOAD`, writes no compliance report and exits 1/, `${where} (W-2)`);
     assert.match(s, /after a `scan_cloud` call, the MCP server exits 1 when its input closes/, `${where} (C-2): the MCP rows hold after a tool call`);
-    assert.match(s, /the refusal \(`EE_CE_BELOW_FLOOR`\) on 1\.1\.1 and 1\.0\.0; on 0\.2\.57[^.;]*Node's link error/, `${where} (W-3, W-4): eeLoadError scoped per version`);
-    assert.match(s, /`license --status` exits 0 and prints `\(loaded\)` on all three/, `${where} (W-5): its exit 0 is stated`);
+    assert.match(s, /the refusal \(`EE_CE_BELOW_FLOOR`\) on 1\.2\.1, 1\.2\.0, 1\.1\.1 and 1\.0\.0; on 0\.2\.57[^.;]*Node's link error/, `${where} (W-3, W-4): eeLoadError scoped per version`);
+    assert.match(s, /`license --status` exits 0 and prints `\(loaded\)` on all five, and prints the refusal line on 1\.2\.1, 1\.2\.0, 1\.1\.1 and 1\.0\.0 only/, `${where} (W-5): its exit 0 is stated`);
     assert.doesNotMatch(s, /`license --status`[^.;]*\bshows? (?:that )?Enterprise (?:is |has )?loaded/, `${where} (W-5)`);
     assert.doesNotMatch(s, /MCP (?:response|note|server)[^.;]*\bnames? the refusal/, `${where} (W-6)`);
     assert.match(s, /AWS and GCP scans below the floor were not driven/, `${where}: what was not driven`);

@@ -17,9 +17,11 @@ line, kept word for word, with its re-adjudication note.
 - **(c) rewritten: the Community 1.3.0 floor.** Enterprise 2.3.0 declares `nsauditor-ai >=1.3.0` as its peer (Enterprise
   2.2.0 declared `>=1.2.0`) and reads four names from Community's `utils/scan_delta.mjs` (`OS_FAMILY_READ_SCOPE_BASIS`,
   `isScopeStatement`, `osFamilyScopeHolds`, `heldByOsFamilyScope`) that no Community release before 1.3.0 exports;
-  `engines.node` stays `>=24.22.3`. The below-floor rows (c) carried at 1.2.0 stay, each now named as measured for
+  `engines.node` stays `>=24.22.3`. The below-floor rows (c) carried at 1.2.0 stay, each named as measured for
   Enterprise 2.2.0, on a tarball packed from Enterprise's code before the version bump, installed globally after Community
-  1.1.1, 1.0.0 and 0.2.57. For Enterprise 2.3.0 the refusal has not been measured on installed packages. The three
+  1.1.1, 1.0.0 and 0.2.57, and now also as measured for Enterprise 2.3.0, on a tarball packed from Enterprise 2.3.0's
+  code, installed globally after Community 1.2.1 and 1.2.0, where `eeLoadError` holds the refusal on both; the
+  peer-not-enforced install is stated as measured with npm 11.19.1, the version the install logs record. The three
   readings stay: check the Community version against the floor first; `audited: false` is never a clean result;
   `license --status`'s `(loaded)` does not show whether Enterprise loaded.
 - **"Teach these first" carries one rule for item (f).** Never report the finding as fixed when the scan read the host's
