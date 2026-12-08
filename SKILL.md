@@ -603,7 +603,8 @@ See `references/schemas.md` for complete structures:
    answer; `NSAUDITOR_OFFLINE_ONLY=1` turns that off (CVE matching then needs a populated local NVD
    store). OPT-IN: AI analysis (redaction below); GRC push (finding text plus host:port identifiers,
    sent as they are unless `COMPLIANCE_GRC_REDACTION` is `hash` or `remove`, which fingerprints or
-   removes both); `--webhook-url` alerts (findings in the clear); and `get_vulnerabilities` (the CPE
+   removes both, though a Secureframe push still sends a digest of the scanned host under every mode);
+   `--webhook-url` alerts (findings in the clear); and `get_vulnerabilities` (the CPE
    it is given, to NVD; `NSAUDITOR_OFFLINE_ONLY` does not stop it). EE's egress register
    (`utils/egress_register.mjs`) lists the outbound paths, each with its trigger and whether it is on
    by default. Never tell a user "nothing leaves", and never suggest enabling an opt-in path without
@@ -672,7 +673,7 @@ See `references/schemas.md` for complete structures:
 | `OPENAI_REDACT` | true | On the CLI, masks the host, most IP addresses, colon-form MACs, serials and (from Community Edition 1.0.0) AWS account IDs in the AI scan payload — NOT emails, internal hostnames, Bearer tokens or AWS access keys (see **AI Redaction** above) |
 | `CONFIDENTIAL_KEYWORDS` | unset — no keyword scrub | Comma-separated substrings, e.g. `password,token,secret`: on the CLI, while `OPENAI_REDACT` is on, any AI-payload key containing one (any case) has its value replaced with `[REDACTED_HIDDEN]`. Unset, a key such as `password` is not masked for its name (serial-number keys — `serial`, `serialNumber`, `sn` — are masked either way) |
 | `NSAUDITOR_LICENSE_KEY` | — | Pro/Enterprise JWT license key |
-| `COMPLIANCE_GRC_PROVIDER` | — | **Enterprise** — opt-in scan-time GRC push: `vanta`, `drata`, or `secureframe`. Needs `COMPLIANCE_GRC_TOKEN`; optional `COMPLIANCE_GRC_BASE_URL` / `COMPLIANCE_GRC_CONTROL_MAP` / `COMPLIANCE_GRC_REDACTION` (`off`/`hash`/`remove`, default `off`). Finding content is **NOT redacted by default**: with `off`, a Vanta push carries finding text and `host:port` targets in the clear; `hash` or `remove` scrubs them. Token never serialized. Early-access; live-tenant validation not yet complete. |
+| `COMPLIANCE_GRC_PROVIDER` | — | **Enterprise** — opt-in scan-time GRC push: `vanta`, `drata`, or `secureframe`. Needs `COMPLIANCE_GRC_TOKEN`; optional `COMPLIANCE_GRC_BASE_URL` / `COMPLIANCE_GRC_CONTROL_MAP` / `COMPLIANCE_GRC_REDACTION` (`off`/`hash`/`remove`, default `off`). Finding content is **NOT redacted by default**: with `off`, a Vanta push carries finding text and `host:port` targets in the clear; `hash` or `remove` scrubs them. Token never serialized. Early-access; live-tenant validation not yet complete. **Secureframe (Enterprise 2.4.0):** the token is `<API key> <key secret>`, one space between; built to the vendor's published API, not validated against a tenant, and its endpoint is in the vendor's early-access programme, so a customer needs that access; a 2xx (202) means accepted for processing, not processed; `COMPLIANCE_GRC_VERIFY=1` is refused for it; a cloud scan that recorded no single account, subscription or project is refused, with nothing sent; each resource's key is a digest of the scanned host (and its tenancy, when recorded), sent under every redaction mode, `remove` included. |
 | `SCAN_OUT_PATH` | out/ | Output directory for scan results |
 | `SMB_NULL_SESSION` | false | Allow SMB null session probe |
 | `FTP_CHECK_ANON` | false | Let the FTP check try an anonymous login — without it no scan reports anonymous FTP |
