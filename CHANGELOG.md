@@ -4,7 +4,7 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
 
 ---
 
-## 1.4.0 (⏳ PRE-PUBLISH — opened 2026-12-08, NOT YET ON npm) — Enterprise 2.4.0 / Community 1.4.0: Secureframe connector rebuilt to the vendor's published API (not validated against a tenant), SMB remediation that follows the detected OS, and with Community 1.4.0: Zero Trust findings held when a deciding port went unread, CVE findings kept under a "closed" banner, no UDP finding counted as remediated from a `closed` record
+## 1.4.0 (2026-12-09) — Enterprise 2.4.0 / Community 1.4.0: Secureframe connector rebuilt to the vendor's published API (not validated against a tenant), SMB remediation that follows the detected OS, and with Community 1.4.0: Zero Trust findings held when a deciding port went unread, CVE findings kept under a "closed" banner, no UDP finding counted as remediated from a `closed` record
 
 Paired with **Enterprise 2.4.0 / Community 1.4.0**. ⚠️ **NOT a Community floor bump: requires Community >= 1.3.0, as
 1.3.0 did**; Node.js 24.24.0 or newer (`engines.node >=24.24.0` in Enterprise 2.4.0 and Community 1.4.0; Enterprise 2.3.0 and Community 1.3.0 declared `>=24.22.3`). **Documentation and teaching only:** no entry in this section
