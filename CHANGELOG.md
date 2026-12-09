@@ -7,7 +7,7 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
 ## 1.4.0 (⏳ PRE-PUBLISH — opened 2026-12-08, NOT YET ON npm) — Enterprise 2.4.0 / Community 1.4.0: Secureframe connector rebuilt to the vendor's published API (not validated against a tenant), SMB remediation that follows the detected OS, and with Community 1.4.0: Zero Trust findings held when a deciding port went unread, CVE findings kept under a "closed" banner, no UDP finding counted as remediated from a `closed` record
 
 Paired with **Enterprise 2.4.0 / Community 1.4.0**. ⚠️ **NOT a Community floor bump: requires Community >= 1.3.0, as
-1.3.0 did**; Node.js 24.22.3 or newer, as for 1.3.0. **Documentation and teaching only:** no entry in this section
+1.3.0 did**; Node.js 24.24.0 or newer (`engines.node >=24.24.0` in Enterprise 2.4.0 and Community 1.4.0; Enterprise 2.3.0 and Community 1.3.0 declared `>=24.22.3`). **Documentation and teaching only:** no entry in this section
 changes the package's code, a shape or the peer floor, and none is MINOR or MAJOR; the number 1.4.0 marks the pairing
 with Enterprise 2.4.0 / Community 1.4.0. Community 1.4.0 is recommended beside Enterprise 2.4.0: three of its changes
 need it, and with Community 1.3.0 they read as before, without any warning. The header opens with the 2.4.0 headline;
@@ -15,7 +15,7 @@ the 2.3.0 headline moves to a `Prior: 1.3.0` line, kept word for word, with its 
 
 - **The header opens with the Enterprise 2.4.0 register; the 2.3.0 register moves to a `Prior: 1.3.0` line.** The
   header's bold headline is now the 2.4.0 register, word for word as Enterprise holds it. The 2.3.0 register stands
-  whole on the new `> **Prior: 1.3.0**` line (hand text, no derived region), followed by its note: "Re-adjudicated at 2.4.0, clause by clause: every clause holds of Enterprise 2.4.0 and Community 1.4.0: Enterprise 2.4.0 declares the same peer, and Community 1.3.0 is still the first release that exports every name it reads from `utils/scan_delta.mjs`." The sentence
+  whole on the new `> **Prior: 1.3.0**` line (hand text, no derived region), followed by its note: "Re-adjudicated at 2.4.0, clause by clause: every clause holds of Enterprise 2.4.0 and Community 1.4.0 except the runtime clause, which is history: Node.js 24.24.0 or newer is the supported runtime. Enterprise 2.4.0 declares the same peer, and Community 1.3.0 is still the first release that exports every name it reads from `utils/scan_delta.mjs`." The sentence
   naming each item's release now says that 2.4.0 adds no item.
 - **"Teach these first" carries two rules for 2.4.0.** Never tell a user that a Secureframe push was processed: the
   endpoint's 202 means accepted for processing, not processed (#1173). Never read a Zero Trust finding held NOT

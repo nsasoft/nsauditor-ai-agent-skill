@@ -437,9 +437,10 @@ const R13 = 'A finding on a port, region or producer a scan did not measure is n
 // RE-ADJUDICATED AT 1.4.0 (the header renders EE 2.4.0): R, the 2.4.0 register, opens the header, byte-equal to the ONE
 // definition in Enterprise's tests/support/headline_register.js (copied, never retyped); T is the 1.4.0 CHANGELOG heading's
 // short form. R230, the 2.3.0 register, is SUPERSEDED AS HEADLINE: it stands once, on the `Prior: 1.3.0` line, followed by
-// R230_NOTE (the same file's note: every clause holds of Enterprise 2.4.0 and Community 1.4.0). The floor is unchanged at
+// R230_NOTE (the same file's note: every clause holds of Enterprise 2.4.0 and Community 1.4.0 except the runtime clause, which
+// is history since the 24.24.0 floor). The Community floor is unchanged at
 // Community 1.3.0, so item (c) and the floor-teaching leg below keep 2.3.0's floor teaching.
-const R = 'Node.js 24.22.3 or newer is the supported runtime, and Enterprise 2.4.0 declares Community 1.3.0 or newer as its peer,'
+const R = 'Node.js 24.24.0 or newer is the supported runtime — the December 2026 Node.js security release for the 24 line — and Enterprise 2.4.0 declares Community 1.3.0 or newer as its peer,'
   + ' as Enterprise 2.3.0 did. The Secureframe connector is rebuilt: built to the vendor\'s published API; not validated aga'
   + 'inst a tenant; the endpoint is in the vendor\'s early-access programme, so a customer needs that access. It sends one r'
   + 'esource per in-scope control to a custom connection, and a 2xx from that endpoint means accepted for processing, not p'
@@ -462,9 +463,9 @@ const R230 = 'Node.js 24.22.3 or newer is the supported runtime, and Enterprise 
   + 'S finding as fixed, and the report states which checks did not run — proven by tests and offline drives, not by a live'
   + ' two-scan run. A Vanta push no longer sends `passed` or `passed_with_compensating_control` for a control with a row fl'
   + 'agged as an evidence gap.';
-const R230_NOTE = 'Re-adjudicated at 2.4.0, clause by clause: every clause holds of Enterprise 2.4.0 and Community 1.4.0: Enterprise 2.4.'
-  + '0 declares the same peer, and Community 1.3.0 is still the first release that exports every name it reads from `utils/'
-  + 'scan_delta.mjs`.';
+const R230_NOTE = 'Re-adjudicated at 2.4.0, clause by clause: every clause holds of Enterprise 2.4.0 and Community 1.4.0 except the '
+  + 'runtime clause, which is history: Node.js 24.24.0 or newer is the supported runtime. Enterprise 2.4.0 declares the same peer, '
+  + 'and Community 1.3.0 is still the first release that exports every name it reads from `utils/scan_delta.mjs`.';
 const T230 = 'Community 1.3.0, RPC and NetBIOS findings on a Linux host read by its distribution name, a check that did not run on a'
   + 'nother OS family never read as fixed, a Vanta push that sends failed for a control with an evidence-gap row';
 // R220 (2.2.0) — superseded as headline at 1.3.0; kept byte for byte on the Prior: 1.2.0 line, with R220_NOTE after it.
@@ -629,7 +630,8 @@ test('2.2.0 RECORD (superseded as headline at 1.3.0): R220 stands once, on the P
 
 // FOURTH QUADRANT FIRST, as for R220: the record is byte-exact, stands on its own Prior line as hand text, and carries the
 // note Enterprise's headline_register.js defines (R230_NOTE) after it. Re-adjudicated clause by clause at 2.4.0: every clause
-// holds of Enterprise 2.4.0 / Community 1.4.0 (the peer and the runtime floor did not move), so the note says so.
+// holds of Enterprise 2.4.0 / Community 1.4.0 except the runtime clause (the peer did not move; the runtime floor moved to
+// 24.24.0), so the note says so.
 test('2.3.0 RECORD (superseded as headline at 1.4.0): R230 stands once, on the Prior: 1.3.0 line with R230_NOTE after it, never in the current header', () => {
   const s = read('SKILL.md');
   const lines = s.split('\n');
@@ -826,7 +828,12 @@ test('the floor teaching names the Community 1.3.0 floor and its four names, sta
     assert.match(s, /Enterprise 2\.3\.0 declares `nsauditor-ai >=1\.3\.0` as its peer \(Enterprise 2\.2\.0 declared `>=1\.2\.0`\)/, `${where}: the peer, beside the one it replaced`);
     assert.match(s, /reads four names from Community's `utils\/scan_delta\.mjs` \(`OS_FAMILY_READ_SCOPE_BASIS`, `isScopeStatement`, `osFamilyScopeHolds`, `heldByOsFamilyScope`\) that no Community release before 1\.3\.0 exports/,
       `${where}: why the floor moved — the four names Enterprise 2.3.0 reads`);
-    assert.match(s, /`engines\.node` stays `>=24\.22\.3`/, `${where}: the runtime floor did not move`);
+    // RE-READ under the 2.4.0 floor raise (24.24.0): item (c) is 2.3.0's floor bump and keeps 2.3.0's runtime sentence; the
+    // README's current line names the raise and the floor it raises from.
+    assert.match(s, where === 'README.md'
+      ? /\*\*Install Node\.js 24\.24\.0 or newer before upgrading\*\* \(`engines\.node >=24\.24\.0` in Enterprise 2\.4\.0 and Community 1\.4\.0; Enterprise 2\.3\.0 and Community 1\.3\.0 declared `>=24\.22\.3`\)/
+      : /`engines\.node` stays `>=24\.22\.3`, in Enterprise 2\.3\.0 and Community 1\.3\.0/,
+      `${where}: the runtime floor — raised in 2.4.0 on the README's current line, 2.3.0's unmoved in item (c)`);
     assert.match(s, /Community 1\.1\.1, 1\.0\.0 and 0\.2\.57/, `${where} (W-1): the three measured Community versions are named`);
     assert.doesNotMatch(s, /any Community (?:version )?below the floor/i, `${where} (W-1): no "any Community below the floor"`);
     assert.match(s, /packed from Enterprise's code before the version bump/, `${where} (C-1): the subject is named as packed`);
