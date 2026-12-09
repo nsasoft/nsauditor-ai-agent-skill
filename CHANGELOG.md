@@ -4,6 +4,32 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
 
 ---
 
+## 1.4.0 (⏳ PRE-PUBLISH — opened 2026-12-08, NOT YET ON npm) — Enterprise 2.4.0 / Community 1.4.0: Secureframe connector rebuilt to the vendor's published API (not validated against a tenant), SMB remediation that follows the detected OS, and with Community 1.4.0: Zero Trust findings held when a deciding port went unread, CVE findings kept under a "closed" banner, no UDP finding counted as remediated from a `closed` record
+
+Paired with **Enterprise 2.4.0 / Community 1.4.0**. ⚠️ **NOT a Community floor bump: requires Community >= 1.3.0, as
+1.3.0 did**; Node.js 24.22.3 or newer, as for 1.3.0. **Documentation and teaching only:** no entry in this section
+changes the package's code, a shape or the peer floor, and none is MINOR or MAJOR; the number 1.4.0 marks the pairing
+with Enterprise 2.4.0 / Community 1.4.0. Community 1.4.0 is recommended beside Enterprise 2.4.0: three of its changes
+need it, and with Community 1.3.0 they read as before, without any warning. The header opens with the 2.4.0 headline;
+the 2.3.0 headline moves to a `Prior: 1.3.0` line, kept word for word, with its re-adjudication note.
+
+- **The header opens with the Enterprise 2.4.0 register; the 2.3.0 register moves to a `Prior: 1.3.0` line.** The
+  header's bold headline is now the 2.4.0 register, word for word as Enterprise holds it. The 2.3.0 register stands
+  whole on the new `> **Prior: 1.3.0**` line (hand text, no derived region), followed by its note: "Re-adjudicated at 2.4.0, clause by clause: every clause holds of Enterprise 2.4.0 and Community 1.4.0: Enterprise 2.4.0 declares the same peer, and Community 1.3.0 is still the first release that exports every name it reads from `utils/scan_delta.mjs`." The sentence
+  naming each item's release now says that 2.4.0 adds no item.
+- **"Teach these first" carries two rules for 2.4.0.** Never tell a user that a Secureframe push was processed: the
+  endpoint's 202 means accepted for processing, not processed (#1173). Never read a Zero Trust finding held NOT
+  COMPARABLE (`port-not-measured`) as fixed or as new (N342).
+- **The `COMPLIANCE_GRC_PROVIDER` row and the egress list describe the Secureframe connector Enterprise 2.4.0 rebuilt
+  (#1173).** The row names the `<API key> <key secret>` token form; the status sentence (built to the vendor's published
+  API; not validated against a tenant; the endpoint is in the vendor's early-access programme); the endpoint's 202 as
+  accepted for processing; `COMPLIANCE_GRC_VERIFY=1` refused; the refusal of a cloud scan that recorded no single
+  account, subscription or project; and that each resource carries a key derived from the scanned host (and its tenancy,
+  when the scan recorded one), sent under every `COMPLIANCE_GRC_REDACTION` mode, `remove` included. The egress list no
+  longer lets "removes both" read as nothing derived from the host leaving under `remove`.
+- **The peer floor stays `nsauditor-ai >=1.3.0`.** `package.json` still declares `nsauditor-ai >=1.3.0` as its optional
+  peer, the floor Enterprise 2.4.0 declares, as Enterprise 2.3.0 did.
+
 ## 1.3.0 (2026-12-06) — Enterprise 2.3.0 / Community 1.3.0: Community 1.3.0, RPC and NetBIOS findings on a Linux host read by its distribution name, a check that did not run on another OS family never read as fixed, a Vanta push that sends failed for a control with an evidence-gap row
 
 Paired with **Enterprise 2.3.0 / Community 1.3.0**. ⚠️ **A floor bump: requires Community >= 1.3.0** (it was >= 1.2.0);
