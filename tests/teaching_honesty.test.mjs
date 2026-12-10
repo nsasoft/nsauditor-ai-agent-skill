@@ -447,7 +447,7 @@ const R13 = 'A finding on a port, region or producer a scan did not measure is n
 // unchanged at Community 1.3.0, so item (c) and the floor-teaching leg below keep 2.3.0's floor teaching.
 const R = 'Node.js 24.24.0 or newer is the supported runtime, and Enterprise 2.5.0 declares Community 1.3.0 or newer as its peer, a'
   + 's Enterprise 2.4.0 did. With Community 1.5.0, `grc push --from` lets you push a saved evidence folder from a connected m'
-  + 'achine to Vanta, Drata or Secureframe: the scan can run on an isolated machine, and the push runs on the connected one. '
+  + 'achine to Vanta, Drata or Secureframe, including a folder copied from the machine that ran the scan. '
   + 'Before any request, each framework\'s report is checked against its `.sha256` sidecar and its chain-of-custody envelope; '
   + 'a mismatch sends nothing and exits 1, and a check that cannot run sends nothing and exits 2. A framework signed with `co'
   + 'mpliance sign-pack` is pushed only if its pack signature verifies, with the key resolved as `compliance verify-pack` res'
