@@ -4,7 +4,7 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
 
 ---
 
-## 1.5.0 (⏳ PRE-PUBLISH — opened 2026-12-10, NOT YET ON npm) — Enterprise 2.5.0 / Community 1.5.0: Push a saved evidence folder from a connected machine with `grc push --from` (Community 1.5.0): sidecars, chain-of-custody envelope and any pack signature checked before any request, and the push record kept outside the folder
+## 1.5.0 (2026-12-10) — Enterprise 2.5.0 / Community 1.5.0: Push a saved evidence folder from a connected machine with `grc push --from` (Community 1.5.0): sidecars, chain-of-custody envelope and any pack signature checked before any request, and the push record kept outside the folder
 
 Paired with **Enterprise 2.5.0 / Community 1.5.0**. ⚠️ **NOT a Community floor bump: requires Community >= 1.3.0, as
 1.4.0 did**; Node.js 24.24.0 or newer, unchanged. **Documentation and teaching only:** no entry in this release changes
