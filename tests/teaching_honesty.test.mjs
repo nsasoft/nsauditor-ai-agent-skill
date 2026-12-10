@@ -440,21 +440,45 @@ const R13 = 'A finding on a port, region or producer a scan did not measure is n
 // R230_NOTE (the same file's note: every clause holds of Enterprise 2.4.0 and Community 1.4.0 except the runtime clause, which
 // is history since the 24.24.0 floor). The Community floor is unchanged at
 // Community 1.3.0, so item (c) and the floor-teaching leg below keep 2.3.0's floor teaching.
-const R = 'Node.js 24.24.0 or newer is the supported runtime — the December 2026 Node.js security release for the 24 line — and Enterprise 2.4.0 declares Community 1.3.0 or newer as its peer,'
-  + ' as Enterprise 2.3.0 did. The Secureframe connector is rebuilt: built to the vendor\'s published API; not validated aga'
-  + 'inst a tenant; the endpoint is in the vendor\'s early-access programme, so a customer needs that access. It sends one r'
-  + 'esource per in-scope control to a custom connection, and a 2xx from that endpoint means accepted for processing, not p'
-  + 'rocessed. The exposure agent\'s SMB remediation and MITRE labels now follow the operating system the scan detected, by '
-  + 'the rule Zero Trust Assessment (1023) uses. The title still names EternalBlue on every host. Each Zero Trust Assessmen'
-  + 't (1023) finding now records the ports it was judged on. With Community 1.4.0 or later, `report --since` no longer rep'
-  + 'orts a Zero Trust finding as fixed or new when the later scan could not read a port that decides it, a service whose b'
-  + 'anner contains "closed" keeps its CVE findings, and MTTR no longer counts a UDP finding as remediated because the scan'
-  + ' recorded its port `closed`; with Community 1.3.0 these three read as before, without any warning. The AWS EC2 Instanc'
-  + 'e Auditor (1210) gets 90 seconds instead of 60; a budget buys time, never a pass.';
-const T = 'Secureframe connector rebuilt to the vendor\'s published API (not validated against a tenant), SMB remediation that fol'
-  + 'lows the detected OS, and with Community 1.4.0: Zero Trust findings held when a deciding port went unread, CVE finding'
-  + 's kept under a "closed" banner, no UDP finding counted as remediated from a `closed` record';
-const R_EE = '2.4.0'; // the Enterprise release R describes
+// RE-ADJUDICATED AT 1.5.0 (the header renders EE 2.5.0): R, the 2.5.0 register, opens the header, byte-equal to the ONE
+// definition in Enterprise's tests/support/headline_register.js (copied, never retyped); T is the 1.5.0 CHANGELOG heading's
+// short form. R240, the 2.4.0 register, is SUPERSEDED AS HEADLINE: it stands once, on the `Prior: 1.4.0` line, followed by
+// R240_NOTE (the same file's note: every clause holds of Enterprise 2.5.0 and Community 1.5.0). The Community floor is
+// unchanged at Community 1.3.0, so item (c) and the floor-teaching leg below keep 2.3.0's floor teaching.
+const R = 'Node.js 24.24.0 or newer is the supported runtime, and Enterprise 2.5.0 declares Community 1.3.0 or newer as its peer, a'
+  + 's Enterprise 2.4.0 did. With Community 1.5.0, `grc push --from` lets you push a saved evidence folder from a connected m'
+  + 'achine to Vanta, Drata or Secureframe: the scan can run on an isolated machine, and the push runs on the connected one. '
+  + 'Before any request, each framework\'s report is checked against its `.sha256` sidecar and its chain-of-custody envelope; '
+  + 'a mismatch sends nothing and exits 1, and a check that cannot run sends nothing and exits 2. A framework signed with `co'
+  + 'mpliance sign-pack` is pushed only if its pack signature verifies, with the key resolved as `compliance verify-pack` res'
+  + 'olves it. A key or registry inside the saved folder is refused, and given a key, every selected framework must carry a s'
+  + 'ignature. With no key given, an unsigned folder is still pushed on its sidecars and envelope alone, which show corruptio'
+  + 'n, not authorship. The requests are the ones the scan-time push would have sent for that scan, with one documented excep'
+  + 'tion on Vanta, and the push record is never written into the folder. Drata ignores the idempotency key, so a second push'
+  + ' from the same folder creates duplicate records in Drata. The connectors are early access and not validated against live'
+  + ' tenants; this command has been driven against captured requests only, never a live tenant.';
+const T = 'Push a saved evidence folder from a connected machine with `grc push --from` (Community 1.5.0): sidecars, chain-of-custo'
+  + 'dy envelope and any pack signature checked before any request, and the push record kept outside the folder';
+const R_EE = '2.5.0'; // the Enterprise release R describes
+// R240 (2.4.0) — superseded as headline at 1.5.0; kept byte for byte on the Prior: 1.4.0 line, with R240_NOTE after it.
+const R240 = 'Node.js 24.24.0 or newer is the supported runtime — the December 2026 Node.js security release for the 24 line — and Ent'
+  + 'erprise 2.4.0 declares Community 1.3.0 or newer as its peer, as Enterprise 2.3.0 did. The Secureframe connector is rebui'
+  + 'lt: built to the vendor\'s published API; not validated against a tenant; the endpoint is in the vendor\'s early-access pr'
+  + 'ogramme, so a customer needs that access. It sends one resource per in-scope control to a custom connection, and a 2xx f'
+  + 'rom that endpoint means accepted for processing, not processed. The exposure agent\'s SMB remediation and MITRE labels no'
+  + 'w follow the operating system the scan detected, by the rule Zero Trust Assessment (1023) uses. The title still names Et'
+  + 'ernalBlue on every host. Each Zero Trust Assessment (1023) finding now records the ports it was judged on. With Communit'
+  + 'y 1.4.0 or later, `report --since` no longer reports a Zero Trust finding as fixed or new when the later scan could not '
+  + 'read a port that decides it, a service whose banner contains "closed" keeps its CVE findings, and MTTR no longer counts '
+  + 'a UDP finding as remediated because the scan recorded its port `closed`; with Community 1.3.0 these three read as before'
+  + ', without any warning. The AWS EC2 Instance Auditor (1210) gets 90 seconds instead of 60; a budget buys time, never a pa'
+  + 'ss.';
+const R240_NOTE = 'Re-adjudicated at 2.5.0, clause by clause: every clause holds of Enterprise 2.5.0 and Community 1.5.0. Enterprise 2.5.0 '
+  + 'declares the same peer, Community 1.3.0 or newer, and the three reads named for Community 1.4.0 or later read the same w'
+  + 'ith Community 1.5.0.';
+const T240 = 'Secureframe connector rebuilt to the vendor\'s published API (not validated against a tenant), SMB remediation that follo'
+  + 'ws the detected OS, and with Community 1.4.0: Zero Trust findings held when a deciding port went unread, CVE findings ke'
+  + 'pt under a "closed" banner, no UDP finding counted as remediated from a `closed` record';
 // R230 (2.3.0) — superseded as headline at 1.4.0; kept byte for byte on the Prior: 1.3.0 line, with R230_NOTE after it.
 const R230 = 'Node.js 24.22.3 or newer is the supported runtime, and Enterprise 2.3.0 declares Community 1.3.0 or newer as its peer:'
   + ' the first Community release that exports every name Enterprise 2.3.0 reads from `utils/scan_delta.mjs`. A Linux host '
@@ -644,12 +668,50 @@ test('2.3.0 RECORD (superseded as headline at 1.4.0): R230 stands once, on the P
   assert.equal(occurrences(currentHeader(), R230), 0, 'R230 is the 2.3.0 headline: superseded as headline, so never in the current header');
   assert.equal(occurrences(prior[0], R230_NOTE), 1, 'the Prior: 1.3.0 line carries the re-adjudication note as the register defines it');
   assert.ok(prior[0].includes(`**2.3.0: ${R230}** ${R230_NOTE} `), 'the note follows the record, after one space');
-  const h = lines.findIndex((l) => l.startsWith('> **Version:**'));
+  // RE-POINTED at 1.5.0: Prior: 1.4.0 now opens the history block; Prior: 1.3.0 follows it after a blank quote line.
+  const h = lines.findIndex((l) => l.startsWith('> **Prior: 1.4.0**'));
   assert.ok(h >= 0 && lines[h + 1] === '>' && lines[h + 2] === prior[0],
-    'the Prior: 1.3.0 line opens the history block, right after the current header and a blank quote line');
+    'the Prior: 1.3.0 line follows the Prior: 1.4.0 line and a blank quote line');
   const cl = read('CHANGELOG.md');
   assert.equal(occurrences(cl, T230), 1, 'the 1.3.0 CHANGELOG heading keeps its short form, once');
   assert.ok((cl.split('\n').find((l) => l.startsWith('## 1.3.0 ')) ?? '').endsWith(`: ${T230}`), 'T230 stays on the 1.3.0 heading');
+});
+
+// 1.5.0 (EE 2.5.0 with Community 1.5.0): "Teach these first" opens with the `grc push --from` rule — where the push runs, the
+// key arms, and the unsigned limit in the B5 words. Each clause is pinned, so a later edit that drops one fails here.
+test('"Teach these first" opens with the grc push --from rule: the connected machine, the key arms, the unsigned limit', () => {
+  const h = currentHeader();
+  const i = h.indexOf('Teach these first: ');
+  assert.ok(i >= 0, 'positive control: the header carries "Teach these first"');
+  const rule = h.slice(i, i + 700);
+  assert.ok(rule.startsWith('Teach these first: run `grc push --from` on the connected machine, never on the isolated one'), 'the rule opens the list');
+  for (const clause of ['(it refuses under `NSAUDITOR_OFFLINE_ONLY=1`)', 'pass `--registry` or `--public-key`',
+    '(a key inside the folder is refused)', 'its sidecars show corruption, not authorship']) {
+    assert.ok(rule.includes(clause), `the grc push rule lost: ${clause}`);
+  }
+});
+
+// FOURTH QUADRANT FIRST, as for R230: the record is byte-exact, stands on its own Prior line as hand text, and carries the
+// note Enterprise's headline_register.js defines (R240_NOTE) after it. Re-adjudicated clause by clause at 2.5.0: every clause
+// holds of Enterprise 2.5.0 / Community 1.5.0 (the peer and the runtime floor did not move), so the note says so.
+test('2.4.0 RECORD (superseded as headline at 1.5.0): R240 stands once, on the Prior: 1.4.0 line with R240_NOTE after it, never in the current header', () => {
+  const s = read('SKILL.md');
+  const lines = s.split('\n');
+  const prior = lines.filter((l) => l.startsWith('> **Prior: 1.4.0**'));
+  assert.equal(prior.length, 1, 'the Prior: 1.4.0 line is missing');
+  assert.ok(prior[0].startsWith('> **Prior: 1.4.0** (post-EE-2.4.0 · **requires CE ≥ 1.3.0**) — **2.4.0: '),
+    'the Prior: 1.4.0 line names its own release and its own floor, as the Prior: 1.3.0 line does');
+  assert.equal(occurrences(prior[0], `**2.4.0: ${R240}**`), 1, 'the Prior: 1.4.0 line carries the 2.4.0 register verbatim, in bold — a one-character edit fails here');
+  assert.equal(occurrences(s, R240), 1, 'R240 is written once in SKILL.md');
+  assert.equal(occurrences(currentHeader(), R240), 0, 'R240 is the 2.4.0 headline: superseded as headline, so never in the current header');
+  assert.equal(occurrences(prior[0], R240_NOTE), 1, 'the Prior: 1.4.0 line carries the re-adjudication note as the register defines it');
+  assert.ok(prior[0].includes(`**2.4.0: ${R240}** ${R240_NOTE} `), 'the note follows the record, after one space');
+  const h = lines.findIndex((l) => l.startsWith('> **Version:**'));
+  assert.ok(h >= 0 && lines[h + 1] === '>' && lines[h + 2] === prior[0],
+    'the Prior: 1.4.0 line opens the history block, right after the current header and a blank quote line');
+  const cl = read('CHANGELOG.md');
+  assert.equal(occurrences(cl, T240), 1, 'the 1.4.0 CHANGELOG heading keeps its short form, once');
+  assert.ok((cl.split('\n').find((l) => l.startsWith('## 1.4.0 ')) ?? '').endsWith(`: ${T240}`), 'T240 stays on the 1.4.0 heading');
 });
 
 // The 1.3.0 entry (the 1.3.0 bump brief): it names its change class — MINOR, from the peer-floor raise — and says no entry

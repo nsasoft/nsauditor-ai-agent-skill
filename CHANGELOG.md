@@ -4,6 +4,24 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
 
 ---
 
+## 1.5.0 (⏳ PRE-PUBLISH — opened 2026-12-10, NOT YET ON npm) — Enterprise 2.5.0 / Community 1.5.0: Push a saved evidence folder from a connected machine with `grc push --from` (Community 1.5.0): sidecars, chain-of-custody envelope and any pack signature checked before any request, and the push record kept outside the folder
+
+Paired with **Enterprise 2.5.0 / Community 1.5.0**. ⚠️ **NOT a Community floor bump: requires Community >= 1.3.0, as
+1.4.0 did**; Node.js 24.24.0 or newer, unchanged. **Documentation and teaching only:** no entry in this release changes
+the package's code, a shape or the peer floor, and none is MINOR or MAJOR; the number 1.5.0 marks the pairing with
+Enterprise 2.5.0 / Community 1.5.0. The `grc push` command line is Community 1.5.0's. The header opens with the 2.5.0
+headline; the 2.4.0 headline moves to a `Prior: 1.4.0` line, kept word for word, with its re-adjudication note.
+
+- **The header opens with the Enterprise 2.5.0 register; the 2.4.0 register moves to a `Prior: 1.4.0` line.** The
+  header's bold headline is now the 2.5.0 register, word for word as Enterprise holds it. The 2.4.0 register stands
+  whole on the new `> **Prior: 1.4.0**` line (hand text, no derived region), followed by its note: "Re-adjudicated at 2.5.0, clause by clause: every clause holds of Enterprise 2.5.0 and Community 1.5.0. Enterprise 2.5.0 declares the same peer, Community 1.3.0 or newer, and the three reads named for Community 1.4.0 or later read the same with Community 1.5.0."
+- **"Teach these first" carries the `grc push --from` rule.** The push runs on the connected machine, never on the
+  isolated one (it refuses under `NSAUDITOR_OFFLINE_ONLY=1`); a signed folder needs `--registry` or `--public-key`, and a
+  key inside the folder is refused; an unsigned folder pushed with no key is never called verified: its sidecars show
+  corruption, not authorship. The connectors are early access and not validated against live tenants.
+- **The peer floor stays `nsauditor-ai >=1.3.0`.** `package.json` still declares `nsauditor-ai >=1.3.0` as its optional
+  peer, the floor Enterprise 2.5.0 declares, as Enterprise 2.4.0 did.
+
 ## 1.4.0 (2026-12-09) — Enterprise 2.4.0 / Community 1.4.0: Secureframe connector rebuilt to the vendor's published API (not validated against a tenant), SMB remediation that follows the detected OS, and with Community 1.4.0: Zero Trust findings held when a deciding port went unread, CVE findings kept under a "closed" banner, no UDP finding counted as remediated from a `closed` record
 
 Paired with **Enterprise 2.4.0 / Community 1.4.0**. ⚠️ **NOT a Community floor bump: requires Community >= 1.3.0, as
