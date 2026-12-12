@@ -137,7 +137,8 @@ grade a finding differently:
 | SNMP default community (`public` / `private`) | high | error |
 | SMB null session — tested only with `SMB_NULL_SESSION=true`; graded high provisionally | high | error |
 | expired certificate, on a port the TLS-certificate auditor (040) did not audit | high | error |
-| weak SSH algorithms · weak TLS protocols · weak TLS ciphers, one per item | medium | warning |
+| weak TLS protocol SSLv2 · SSLv3 — graded, not detected: the TLS scanner (011) cannot offer either (Node's TLS refuses both), so a `TLS_SCANNER_VERSIONS` name for one is reported not probed | high | error |
+| weak SSH algorithms · weak TLS protocols TLS 1.0 · TLS 1.1 · weak TLS ciphers, one per item | medium | warning |
 | dangerous HTTP methods, one per method — only where an Allow header was read | medium | warning |
 | self-signed certificate, on a port 040 did not audit · MCP Inspector exposed | medium | warning |
 | each actionable entry of the TLS-certificate, debug-endpoint and DNS-security audits (040 / 050 / 060) | the auditor's own grade | by that grade |
