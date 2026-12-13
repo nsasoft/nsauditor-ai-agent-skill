@@ -4,7 +4,7 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
 
 ---
 
-## 1.6.0 (⏳ PRE-PUBLISH — opened 2026-12-12, NOT YET ON npm) — Enterprise 2.6.0 / Community 1.6.0: A control none of whose mapped sources ran no longer reads PASS, the NIST SP 800-171 report walks every requirement, `grc push --from` refuses an unsigned folder unless `--allow-unsigned` (Community 1.6.0), and MTTR no longer counts as fixed a weak TLS version a later scan did not measure (Community 1.6.0)
+## 1.6.0 (2026-12-13) — Enterprise 2.6.0 / Community 1.6.0: A control none of whose mapped sources ran no longer reads PASS, the NIST SP 800-171 report walks every requirement, `grc push --from` refuses an unsigned folder unless `--allow-unsigned` (Community 1.6.0), and MTTR no longer counts as fixed a weak TLS version a later scan did not measure (Community 1.6.0)
 
 Paired with **Enterprise 2.6.0 / Community 1.6.0**. ⚠️ **NOT a Community floor bump: requires Community >= 1.3.0, as
 1.5.0 did**; Node.js 24.24.0 or newer, unchanged. **Documentation and teaching only:** no entry in this release changes
