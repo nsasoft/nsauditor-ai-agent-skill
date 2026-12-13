@@ -21,8 +21,9 @@ headline; the 2.5.0 headline moves to a `Prior: 1.5.0` line, kept word for word,
   its sidecars show corruption, not authorship. A control labelled "evidence gap, NOT a control pass" is never read as
   failing on a finding, nor a control with no finding as passed when none of its mapped scanners and analyses ran. A weak
   TLS version held out of MTTR as `service-check-not-measured` (TLS VERSION NOT MEASURED) is never read as fixed. After an
-  upgrade to Community 1.6.0, a service-row finding that `report --since` lists as new for the first time is read as a
-  detection the earlier release missed, not as a change on the host.
+  upgrade to Community 1.6.0, an MCP anonymous tool list that `report --since` lists as new on a server that did not
+  change is read as a detection Community 1.5.0 missed, not as a change on the server; no other new service-row finding
+  is read that way.
 - **The hold list names TLS VERSION NOT MEASURED.** The header's item (f) names Enterprise 2.6.0's hold on a weak TLS
   version a later scan did not measure on a port, beside the other holds.
 - **The `--fail-on` grade table grades SSLv2 and SSLv3 High, as Community 1.6.0 does.** `references/workflows.md` §4 now

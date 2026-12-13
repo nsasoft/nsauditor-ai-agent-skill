@@ -755,11 +755,34 @@ test('"Teach these first" restates the unsigned rule for 2.6.0 and carries the t
     'never read a control labelled "evidence gap, NOT a control pass" as failing on a finding',
     'nor a control with no finding as passed when none of its mapped scanners and analyses ran in the scan (Enterprise 2.6.0)',
     'never read a weak TLS version held out of MTTR as `service-check-not-measured` (TLS VERSION NOT MEASURED) as fixed',
-    'read a service-row finding that `report --since` lists as new for the first time as a detection the earlier release missed, not as a change on the host']) {
+    'after an upgrade to Community 1.6.0, read an MCP anonymous tool list that `report --since` lists as new on a server that did not change as a detection Community 1.5.0 missed, not as a change on the server; do not read any other new service-row finding that way']) {
     assert.ok(rules.includes(clause), `the 2.6.0 teach-first rules lost: ${clause}`);
   }
   assert.equal(rules.includes('never call an unsigned folder pushed with no key verified'), false,
     'the 2.5.0 unsigned rule is superseded: with no key an unsigned folder is refused, not pushed');
+});
+
+// Architect S1 on a1020b4: the upgrade rule is SCOPED to the one driven case — an MCP anonymous tool list (a `tools/list`
+// answer over 32 KB that Community 1.5.0 never raised). Community's `report --since` reads both runs' saved service checks,
+// so a newly opened anonymous FTP or SNMP default community is a change on the host. The generalised form ("a service-row
+// finding ... as a detection the earlier release missed") must not come back in any of the three surfaces, and each surface
+// states the exclusion in words.
+test('the upgrade rule is scoped to the MCP anonymous tool list in SKILL.md, README and CHANGELOG, and says no other service-row finding is read that way', () => {
+  const surfaces = {
+    'SKILL.md': [currentHeader(), 'do not read any other new service-row finding that way'],
+    'README.md': [read('README.md'), 'no other new service-row finding is read that way'],
+    'CHANGELOG.md': [read('CHANGELOG.md').split('\n## ')[1] ?? '', 'no other new service-row finding is read that way'],
+  };
+  for (const [file, [text, exclusion]] of Object.entries(surfaces)) {
+    const flat = text.replace(/\s+/g, ' ');
+    assert.ok(flat.length > 1000, `positive control: ${file} surface was read`);
+    assert.equal(flat.includes('detection the earlier release missed'), false, `${file}: the generalised upgrade rule came back`);
+    assert.equal(flat.includes('service-row finding that `report --since` lists as new'), false, `${file}: the generalised subject came back`);
+    assert.ok(flat.includes('MCP anonymous tool list'), `${file}: the rule names its one case, the MCP anonymous tool list`);
+    assert.ok(flat.includes('on a server that did not change'), `${file}: the rule keeps its premise, a server that did not change`);
+    assert.ok(flat.includes('a detection Community 1.5.0 missed'), `${file}: the rule names the release that missed it`);
+    assert.ok(flat.includes(exclusion), `${file}: the exclusion is stated: ${exclusion}`);
+  }
 });
 
 // FOURTH QUADRANT FIRST, as for R240: the record is byte-exact, stands on its own Prior line as hand text, and carries the
