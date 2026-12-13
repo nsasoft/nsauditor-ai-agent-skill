@@ -1117,3 +1117,26 @@ test('(i) the stated limit tells the two cases apart by the row, says where reso
   assert.equal((item.match(/\bgrant/g) || []).length, 3, 'grant appears only in the three NEGATIONS: "no grant can satisfy it", "never tell them to grant", "no grant applies"');
   assert.equal(occurrences(read('SKILL.md'), 'resolveError'), 2, 'resolveError is named only inside (i)\'s limit: once for the listed case (none set), once for `all`');
 });
+
+// Architect [675432] C5 on Community f4c54dd (MEASURED on the redactor, /Volumes/T9/dev/v548/architect/probe_serial.mjs):
+// "serial numbers become [REDACTED_HIDDEN]" and "masks … colon-form MACs and serials" were wider than the rule. Community
+// masks a serial under a `Serial:` label or a `serial` / `serialNumber` / `sn` key (on an object; from Community 1.6.0 in
+// JSON and XML text too) and SENDS one under another label or key (`Serial Number:`, `S/N:`, `sn=`, `serial_number`, an XML
+// attribute …). FOURTH QUADRANT FIRST: the teaching still says what IS masked; then no teaching file says it unscoped.
+const flat = (t) => t.replace(/\n[ \t]*#[ \t]*/g, ' ').replace(/\s+/g, ' ');
+test('(C5, fourth quadrant first) the AI redaction teaching still says a serial under the Serial: label or the three keys is masked', () => {
+  const skill = flat(read('SKILL.md'));
+  assert.ok(skill.includes('a serial under a `Serial:` label or a `serial` / `serialNumber` / `sn` key (from Community Edition 1.6.0 also inside JSON and XML text) becomes `[REDACTED_HIDDEN]`'), 'SKILL.md AI Redaction');
+  assert.ok(skill.includes('colon-form MACs, serials under a `Serial:` label or a `serial` / `serialNumber` / `sn` key, and (from Community Edition 1.0.0) AWS account IDs'), 'SKILL.md OPENAI_REDACT row');
+  assert.ok(flat(read('references/workflows.md')).includes('colon-form MACs and serials under a Serial: label or a serial / serialNumber / sn key;'), 'workflows.md');
+  assert.ok(read('references/schemas.md').includes('| Serial numbers (text `Serial:` / `Serial=`; keys `serial`, `serialNumber`, `sn`, in any case — on an object, and from Community 1.6.0 inside JSON and XML text; a serial under another label or key, such as `Serial Number:`, `S/N:`, `sn=` or `serial_number`, passes unchanged) | `[REDACTED_HIDDEN]` |'), 'schemas.md');
+});
+test('(C5) no teaching file says serials are masked unscoped, and each not-masked list names a serial under another label or key', () => {
+  for (const f of TEACHING) {
+    assert.doesNotMatch(flat(read(f)), /\bserial numbers become\b|\bMACs,? (?:and )?serials\b(?! under)/i, f);
+  }
+  const skill = flat(read('SKILL.md'));
+  assert.ok(skill.includes('**That payload is NOT scrubbed of** a serial under another label or key (`Serial Number:`, `S/N:`, `sn=`, `serial_number`, an XML attribute), a UPnP device\'s UUID and names,'), 'SKILL.md AI Redaction not-scrubbed list');
+  assert.ok(skill.includes('— NOT emails, internal hostnames, Bearer tokens, AWS access keys or a serial under another label or key'), 'SKILL.md OPENAI_REDACT row');
+  assert.ok(flat(read('references/workflows.md')).includes('AWS keys, a serial under another label or key, file paths and other evidence text go as they are'), 'workflows.md');
+});

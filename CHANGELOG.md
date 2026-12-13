@@ -32,6 +32,11 @@ headline; the 2.5.0 headline moves to a `Prior: 1.5.0` line, kept word for word,
 - **The `--fail-on` grade table grades SSLv2 and SSLv3 High, as Community 1.6.0 does.** `references/workflows.md` §4 now
   has two rows: SSLv2 · SSLv3 at high (error), graded and not detected (Node's TLS refuses both, so the TLS scanner reports
   a name for either as not probed); weak SSH algorithms · TLS 1.0 · TLS 1.1 · weak TLS ciphers stay medium (warning).
+- **The AI redaction teaching names the serial forms it masks.** SKILL.md's AI Redaction paragraph and `OPENAI_REDACT`
+  row, `references/workflows.md` and `references/schemas.md` said serials are masked; the redactor masks a serial under a
+  `Serial:` label or a `serial` / `serialNumber` / `sn` key (from Community 1.6.0 inside JSON and XML text too) and sends
+  one under another label or key (`Serial Number:`, `S/N:`, `sn=`, `serial_number`, an XML attribute). Each surface now
+  says so, and the not-scrubbed list adds those and a UPnP device's UUID and names.
 - **The peer floor stays `nsauditor-ai >=1.3.0`.** `package.json` still declares `nsauditor-ai >=1.3.0` as its optional
   peer, the floor Enterprise 2.6.0 declares, as Enterprise 2.5.0 did.
 

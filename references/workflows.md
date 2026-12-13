@@ -276,8 +276,9 @@ AI_ENABLED=true AI_PROVIDER=ollama OLLAMA_MODEL=llama3 NSA_ALLOW_ALL_HOSTS=1 \
 ### Cloud AI Analysis (OpenAI / Claude)
 
 ```bash
-# OPENAI_REDACT=true (default) masks the payload's host, IPv4 addresses, colon-form MACs and serials; emails, internal
-# hostnames, SNMP community strings, Bearer tokens, AWS keys, file paths and other evidence text go as they are.
+# OPENAI_REDACT=true (default) masks the payload's host, IPv4 addresses, colon-form MACs and serials under a Serial:
+# label or a serial / serialNumber / sn key; emails, internal hostnames, SNMP community strings, Bearer tokens, AWS keys,
+# a serial under another label or key, file paths and other evidence text go as they are.
 AI_ENABLED=true AI_PROVIDER=openai OPENAI_API_KEY=sk-... OPENAI_REDACT=true NSA_ALLOW_ALL_HOSTS=1 \
   nsauditor-ai scan --host 192.168.1.1 --plugins all
 ```

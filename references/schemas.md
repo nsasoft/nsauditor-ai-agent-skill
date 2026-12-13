@@ -437,7 +437,7 @@ carried a Pro-tier hook that neither package installed):
 | IPv6 link-local (`fe80::…`) | `[FE80::/64]` |
 | Other IPv6 — runs of three or more groups only; a short `::` form such as `2001:db8::1` passes unchanged | `[IPv6]` |
 | MAC addresses written with colons (`aa:bb:cc:dd:ee:ff`); hyphen and dotted forms pass unchanged | `[MAC]` |
-| Serial numbers (text `Serial:` / `Serial=`; keys `serial`, `serialNumber`, `sn`, in any case) | `[REDACTED_HIDDEN]` |
+| Serial numbers (text `Serial:` / `Serial=`; keys `serial`, `serialNumber`, `sn`, in any case — on an object, and from Community 1.6.0 inside JSON and XML text; a serial under another label or key, such as `Serial Number:`, `S/N:`, `sn=` or `serial_number`, passes unchanged) | `[REDACTED_HIDDEN]` |
 | Values under keys containing a `CONFIDENTIAL_KEYWORDS` entry (unset by default: no key scrub) | `[REDACTED_HIDDEN]` |
 | An AWS account ID in an ARN's account field or an `amazonaws.com/<id>/…` URL — there and everywhere else it occurs, inside resource names too (Community 1.0.0+) | `[ACCOUNT_ID]` |
 | Any other 12-digit number (Community 1.0.0+) | `[REDACTED_ID]` |
