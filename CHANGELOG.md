@@ -4,6 +4,33 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
 
 ---
 
+## 1.6.0 (⏳ PRE-PUBLISH — opened 2026-12-12, NOT YET ON npm) — Enterprise 2.6.0 / Community 1.6.0: A control none of whose mapped sources ran no longer reads PASS, the NIST SP 800-171 report walks every requirement, `grc push --from` refuses an unsigned folder unless `--allow-unsigned` (Community 1.6.0), and MTTR no longer counts as fixed a weak TLS version a later scan did not measure (Community 1.6.0)
+
+Paired with **Enterprise 2.6.0 / Community 1.6.0**. ⚠️ **NOT a Community floor bump: requires Community >= 1.3.0, as
+1.5.0 did**; Node.js 24.24.0 or newer, unchanged. **Documentation and teaching only:** no entry in this release changes
+the package's code, a shape or the peer floor, and none is MINOR or MAJOR; the number 1.6.0 marks the pairing with
+Enterprise 2.6.0 / Community 1.6.0. `--allow-unsigned`, the Zero Trust refused-port reading, the Ping Checker fix and
+Enterprise's hold on a weak TLS version a later scan did not measure need Community 1.6.0. The header opens with the 2.6.0
+headline; the 2.5.0 headline moves to a `Prior: 1.5.0` line, kept word for word, with its re-adjudication note.
+
+- **The header opens with the Enterprise 2.6.0 register; the 2.5.0 register moves to a `Prior: 1.5.0` line.** The
+  header's bold headline is now the 2.6.0 register, word for word as Enterprise holds it. The 2.5.0 register stands
+  whole on the new `> **Prior: 1.5.0**` line (hand text, no derived region), followed by its note: "Re-adjudicated at 2.6.0, clause by clause: every clause holds of Enterprise 2.6.0 and Community 1.6.0 except "With no key given, an unsigned folder is still pushed on its sidecars and envelope alone": an unsigned folder pushed with no key is now refused (exit 2, nothing sent) unless `--allow-unsigned` is passed, which needs Community 1.6.0, and with Community 1.5.0 an unsigned folder cannot be pushed. Enterprise 2.6.0 declares the same peer, Community 1.3.0 or newer."
+- **"Teach these first" restates the unsigned rule and adds three.** An unsigned folder with no key is refused unless
+  `--allow-unsigned` is passed (Enterprise 2.6.0 with Community 1.6.0), and one pushed that way is never called verified:
+  its sidecars show corruption, not authorship. A control labelled "evidence gap, NOT a control pass" is never read as
+  failing on a finding, nor a control with no finding as passed when none of its mapped scanners and analyses ran. A weak
+  TLS version held out of MTTR as `service-check-not-measured` (TLS VERSION NOT MEASURED) is never read as fixed. After an
+  upgrade to Community 1.6.0, a service-row finding that `report --since` lists as new for the first time is read as a
+  detection the earlier release missed, not as a change on the host.
+- **The hold list names TLS VERSION NOT MEASURED.** The header's item (f) names Enterprise 2.6.0's hold on a weak TLS
+  version a later scan did not measure on a port, beside the other holds.
+- **The `--fail-on` grade table grades SSLv2 and SSLv3 High, as Community 1.6.0 does.** `references/workflows.md` §4 now
+  has two rows: SSLv2 · SSLv3 at high (error), graded and not detected (Node's TLS refuses both, so the TLS scanner reports
+  a name for either as not probed); weak SSH algorithms · TLS 1.0 · TLS 1.1 · weak TLS ciphers stay medium (warning).
+- **The peer floor stays `nsauditor-ai >=1.3.0`.** `package.json` still declares `nsauditor-ai >=1.3.0` as its optional
+  peer, the floor Enterprise 2.6.0 declares, as Enterprise 2.5.0 did.
+
 ## 1.5.0 (2026-12-10) — Enterprise 2.5.0 / Community 1.5.0: Push a saved evidence folder from a connected machine with `grc push --from` (Community 1.5.0): sidecars, chain-of-custody envelope and any pack signature checked before any request, and the push record kept outside the folder
 
 Paired with **Enterprise 2.5.0 / Community 1.5.0**. ⚠️ **NOT a Community floor bump: requires Community >= 1.3.0, as

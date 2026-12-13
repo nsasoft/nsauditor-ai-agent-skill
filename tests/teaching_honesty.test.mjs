@@ -445,21 +445,48 @@ const R13 = 'A finding on a port, region or producer a scan did not measure is n
 // short form. R240, the 2.4.0 register, is SUPERSEDED AS HEADLINE: it stands once, on the `Prior: 1.4.0` line, followed by
 // R240_NOTE (the same file's note: every clause holds of Enterprise 2.5.0 and Community 1.5.0). The Community floor is
 // unchanged at Community 1.3.0, so item (c) and the floor-teaching leg below keep 2.3.0's floor teaching.
-const R = 'Node.js 24.24.0 or newer is the supported runtime, and Enterprise 2.5.0 declares Community 1.3.0 or newer as its peer, a'
-  + 's Enterprise 2.4.0 did. With Community 1.5.0, `grc push --from` lets you push a saved evidence folder from a connected m'
-  + 'achine to Vanta, Drata or Secureframe, including a folder copied from the machine that ran the scan. '
-  + 'Before any request, each framework\'s report is checked against its `.sha256` sidecar and its chain-of-custody envelope; '
-  + 'a mismatch sends nothing and exits 1, and a check that cannot run sends nothing and exits 2. A framework signed with `co'
-  + 'mpliance sign-pack` is pushed only if its pack signature verifies, with the key resolved as `compliance verify-pack` res'
-  + 'olves it. A key or registry inside the saved folder is refused, and given a key, every selected framework must carry a s'
-  + 'ignature. With no key given, an unsigned folder is still pushed on its sidecars and envelope alone, which show corruptio'
-  + 'n, not authorship. The requests are the ones the scan-time push would have sent for that scan, with one documented excep'
-  + 'tion on Vanta, and the push record is never written into the folder. Drata ignores the idempotency key, so a second push'
-  + ' from the same folder creates duplicate records in Drata. The connectors are early access and not validated against live'
-  + ' tenants; this command has been driven against captured requests only, never a live tenant.';
-const T = 'Push a saved evidence folder from a connected machine with `grc push --from` (Community 1.5.0): sidecars, chain-of-custo'
-  + 'dy envelope and any pack signature checked before any request, and the push record kept outside the folder';
-const R_EE = '2.5.0'; // the Enterprise release R describes
+// RE-ADJUDICATED AT 1.6.0 (the header renders EE 2.6.0): R, the 2.6.0 register, opens the header, byte-equal to the ONE
+// definition in Enterprise's tests/support/headline_register.js (generated from it by script, never retyped; the old R and T
+// literals were evaluated and asserted equal to R250 and T250 first); T is the 1.6.0 CHANGELOG heading's short form. R250, the
+// 2.5.0 register, is SUPERSEDED AS HEADLINE: it stands once, on the `Prior: 1.5.0` line, followed by R250_NOTE (the same file's
+// note: every clause holds of Enterprise 2.6.0 and Community 1.6.0 except the unsigned clause). The Community floor is
+// unchanged at Community 1.3.0, so item (c) and the floor-teaching leg below keep 2.3.0's floor teaching.
+const R = 'Node.js 24.24.0 or newer is the supported runtime, and Enterprise 2.6.0 declares Community 1.3.0 or newer as its peer,'
+  + ' as Enterprise 2.5.0 did. A control none of whose mapped scanners and analyses ran in the scan no longer reads PASS: i'
+  + 'n all eight frameworks it reads FAIL, labelled "evidence gap, NOT a control pass", and each report\'s headline splits i'
+  + 'ts FAIL count into controls that fail on findings and controls not evidenced in this scan. The Markdown and HTML NIST '
+  + 'SP 800-171 report walks every Rev 2 requirement in order: for the 51 it maps, what the mapping can supply, what this s'
+  + 'can produced and what still needs a person, a list it does not present as complete; for the 59 it does not, the reason'
+  + '. A compliance scan with a GRC push configured is refused under `NSAUDITOR_OFFLINE_ONLY=1`, and `grc push --from` refu'
+  + 'ses a folder that carries no pack signature unless you pass `--allow-unsigned`, which needs Community 1.6.0. On a port'
+  + ' where a later scan\'s TLS scanner wrote a TLS record, a weak TLS version it did not measure there no longer counts as '
+  + 'fixed in MTTR, which also needs Community 1.6.0. With Community 1.6.0, the executive report and `report --since` list '
+  + 'the findings a service check records on the service row. With Community 1.6.0, the Zero Trust assessment no longer rai'
+  + 'ses a false HIGH finding over a port that refused Ping Checker\'s fallback connection, and reads a host with no open po'
+  + 'rt as measured only where every TCP port the Port Scanner probed refused.';
+const T = 'A control none of whose mapped sources ran no longer reads PASS, the NIST SP 800-171 report walks every requirement, `'
+  + 'grc push --from` refuses an unsigned folder unless `--allow-unsigned` (Community 1.6.0), and MTTR no longer counts as '
+  + 'fixed a weak TLS version a later scan did not measure (Community 1.6.0)';
+const R_EE = '2.6.0'; // the Enterprise release R describes
+// R250 (2.5.0) — superseded as headline at 1.6.0; kept byte for byte on the Prior: 1.5.0 line, with R250_NOTE after it.
+const R250 = 'Node.js 24.24.0 or newer is the supported runtime, and Enterprise 2.5.0 declares Community 1.3.0 or newer as its peer,'
+  + ' as Enterprise 2.4.0 did. With Community 1.5.0, `grc push --from` lets you push a saved evidence folder from a connect'
+  + 'ed machine to Vanta, Drata or Secureframe, including a folder copied from the machine that ran the scan. Before any re'
+  + 'quest, each framework\'s report is checked against its `.sha256` sidecar and its chain-of-custody envelope; a mismatch '
+  + 'sends nothing and exits 1, and a check that cannot run sends nothing and exits 2. A framework signed with `compliance '
+  + 'sign-pack` is pushed only if its pack signature verifies, with the key resolved as `compliance verify-pack` resolves i'
+  + 't. A key or registry inside the saved folder is refused, and given a key, every selected framework must carry a signat'
+  + 'ure. With no key given, an unsigned folder is still pushed on its sidecars and envelope alone, which show corruption, '
+  + 'not authorship. The requests are the ones the scan-time push would have sent for that scan, with one documented except'
+  + 'ion on Vanta, and the push record is never written into the folder. Drata ignores the idempotency key, so a second pus'
+  + 'h from the same folder creates duplicate records in Drata. The connectors are early access and not validated against l'
+  + 'ive tenants; this command has been driven against captured requests only, never a live tenant.';
+const R250_NOTE = 'Re-adjudicated at 2.6.0, clause by clause: every clause holds of Enterprise 2.6.0 and Community 1.6.0 except "With no '
+  + 'key given, an unsigned folder is still pushed on its sidecars and envelope alone": an unsigned folder pushed with no k'
+  + 'ey is now refused (exit 2, nothing sent) unless `--allow-unsigned` is passed, which needs Community 1.6.0, and with Co'
+  + 'mmunity 1.5.0 an unsigned folder cannot be pushed. Enterprise 2.6.0 declares the same peer, Community 1.3.0 or newer.';
+const T250 = 'Push a saved evidence folder from a connected machine with `grc push --from` (Community 1.5.0): sidecars, chain-of-cus'
+  + 'tody envelope and any pack signature checked before any request, and the push record kept outside the folder';
 // R240 (2.4.0) — superseded as headline at 1.5.0; kept byte for byte on the Prior: 1.4.0 line, with R240_NOTE after it.
 const R240 = 'Node.js 24.24.0 or newer is the supported runtime — the December 2026 Node.js security release for the 24 line — and Ent'
   + 'erprise 2.4.0 declares Community 1.3.0 or newer as its peer, as Enterprise 2.3.0 did. The Secureframe connector is rebui'
@@ -706,12 +733,56 @@ test('2.4.0 RECORD (superseded as headline at 1.5.0): R240 stands once, on the P
   assert.equal(occurrences(currentHeader(), R240), 0, 'R240 is the 2.4.0 headline: superseded as headline, so never in the current header');
   assert.equal(occurrences(prior[0], R240_NOTE), 1, 'the Prior: 1.4.0 line carries the re-adjudication note as the register defines it');
   assert.ok(prior[0].includes(`**2.4.0: ${R240}** ${R240_NOTE} `), 'the note follows the record, after one space');
-  const h = lines.findIndex((l) => l.startsWith('> **Version:**'));
+  // RE-POINTED at 1.6.0: Prior: 1.5.0 now opens the history block; Prior: 1.4.0 follows it after a blank quote line.
+  const h = lines.findIndex((l) => l.startsWith('> **Prior: 1.5.0**'));
   assert.ok(h >= 0 && lines[h + 1] === '>' && lines[h + 2] === prior[0],
-    'the Prior: 1.4.0 line opens the history block, right after the current header and a blank quote line');
+    'the Prior: 1.4.0 line follows the Prior: 1.5.0 line and a blank quote line');
   const cl = read('CHANGELOG.md');
   assert.equal(occurrences(cl, T240), 1, 'the 1.4.0 CHANGELOG heading keeps its short form, once');
   assert.ok((cl.split('\n').find((l) => l.startsWith('## 1.4.0 ')) ?? '').endsWith(`: ${T240}`), 'T240 stays on the 1.4.0 heading');
+});
+
+// 1.6.0 (EE 2.6.0 with Community 1.6.0): the unsigned rule is restated — refused unless `--allow-unsigned` — and three rules
+// are added: the not-run label, the TLS version hold, and the first-time service-row finding after the upgrade. Each clause
+// is pinned, so a later edit that drops one fails here.
+test('"Teach these first" restates the unsigned rule for 2.6.0 and carries the three 2.6.0 rules', () => {
+  const h = currentHeader();
+  const i = h.indexOf('Teach these first: ');
+  assert.ok(i >= 0, 'positive control: the header carries "Teach these first"');
+  const rules = h.slice(i, i + 1700);
+  for (const clause of ['an unsigned folder with no key is refused unless `--allow-unsigned` is passed (Enterprise 2.6.0 with Community 1.6.0)',
+    'never call one pushed that way verified: its sidecars show corruption, not authorship',
+    'never read a control labelled "evidence gap, NOT a control pass" as failing on a finding',
+    'nor a control with no finding as passed when none of its mapped scanners and analyses ran in the scan (Enterprise 2.6.0)',
+    'never read a weak TLS version held out of MTTR as `service-check-not-measured` (TLS VERSION NOT MEASURED) as fixed',
+    'read a service-row finding that `report --since` lists as new for the first time as a detection the earlier release missed, not as a change on the host']) {
+    assert.ok(rules.includes(clause), `the 2.6.0 teach-first rules lost: ${clause}`);
+  }
+  assert.equal(rules.includes('never call an unsigned folder pushed with no key verified'), false,
+    'the 2.5.0 unsigned rule is superseded: with no key an unsigned folder is refused, not pushed');
+});
+
+// FOURTH QUADRANT FIRST, as for R240: the record is byte-exact, stands on its own Prior line as hand text, and carries the
+// note Enterprise's headline_register.js defines (R250_NOTE) after it. Re-adjudicated clause by clause at 2.6.0: every clause
+// holds of Enterprise 2.6.0 / Community 1.6.0 except the unsigned clause, which the note names.
+test('2.5.0 RECORD (superseded as headline at 1.6.0): R250 stands once, on the Prior: 1.5.0 line with R250_NOTE after it, never in the current header', () => {
+  const s = read('SKILL.md');
+  const lines = s.split('\n');
+  const prior = lines.filter((l) => l.startsWith('> **Prior: 1.5.0**'));
+  assert.equal(prior.length, 1, 'the Prior: 1.5.0 line is missing');
+  assert.ok(prior[0].startsWith('> **Prior: 1.5.0** (post-EE-2.5.0 · **requires CE ≥ 1.3.0**) — **2.5.0: '),
+    'the Prior: 1.5.0 line names its own release and its own floor, as the Prior: 1.4.0 line does');
+  assert.equal(occurrences(prior[0], `**2.5.0: ${R250}**`), 1, 'the Prior: 1.5.0 line carries the 2.5.0 register verbatim, in bold — a one-character edit fails here');
+  assert.equal(occurrences(s, R250), 1, 'R250 is written once in SKILL.md');
+  assert.equal(occurrences(currentHeader(), R250), 0, 'R250 is the 2.5.0 headline: superseded as headline, so never in the current header');
+  assert.equal(occurrences(prior[0], R250_NOTE), 1, 'the Prior: 1.5.0 line carries the re-adjudication note as the register defines it');
+  assert.ok(prior[0].includes(`**2.5.0: ${R250}** ${R250_NOTE} `), 'the note follows the record, after one space');
+  const h = lines.findIndex((l) => l.startsWith('> **Version:**'));
+  assert.ok(h >= 0 && lines[h + 1] === '>' && lines[h + 2] === prior[0],
+    'the Prior: 1.5.0 line opens the history block, right after the current header and a blank quote line');
+  const cl = read('CHANGELOG.md');
+  assert.equal(occurrences(cl, T250), 1, 'the 1.5.0 CHANGELOG heading keeps its short form, once');
+  assert.ok((cl.split('\n').find((l) => l.startsWith('## 1.5.0 ')) ?? '').endsWith(`: ${T250}`), 'T250 stays on the 1.5.0 heading');
 });
 
 // The 1.3.0 entry (the 1.3.0 bump brief): it names its change class — MINOR, from the peer-floor raise — and says no entry
