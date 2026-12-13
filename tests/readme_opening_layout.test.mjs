@@ -218,3 +218,11 @@ test('the 800-171 refusals attribute to a C3PAO only what an assessor determines
   assert.match(README, /never a CMMC certification, never a FedRAMP authorization, never a MET \/ NOT MET determination, and never an SPRS score — none of them is a scan's to give/);
   assert.match(README, /MET \/ NOT MET and a CMMC Level 2 certification are an assessor's determination, a C3PAO's in a third-party assessment/);
 });
+
+// 2026-12-13, architect [786466] C1 on e33b7b5: the README's limit list is a selection (21 of 73 removed limit
+// statements live only in SKILL.md, references/ or the CHANGELOG), so it may not present itself as the rest.
+test('the README presents its limit list as a selection and names SKILL.md as the complete source', () => {
+  assert.doesNotMatch(README, /The other limits[^.]*are under/);
+  assert.match(README, /that list is not complete, and `SKILL\.md` carries every one the agent is taught/);
+  assert.match(README, /These are the limits most often misread; `SKILL\.md` carries all of them/);
+});
