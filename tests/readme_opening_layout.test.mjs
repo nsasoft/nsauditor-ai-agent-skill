@@ -114,7 +114,7 @@ test("What's New is the headline only: the release line, three points, the insta
   // Fold (3): where the README lists what needs Community 1.6.0, Enterprise's MTTR hold on a weak TLS version is in the list.
   const also = wn.split('\n').find((l) => l.startsWith('Also with Community 1.6.0:')) ?? '';
   assert.ok(also.includes('a weak TLS version it did not measure there no longer counts as fixed in MTTR'), also);
-  assert.match(wn, /npm install -g nsauditor-ai @nsasoft\/nsauditor-ai-ee/);
+  assert.match(wn, /npm install -g nsauditor-ai@latest @nsasoft\/nsauditor-ai-ee@latest/);
   assert.match(wn, /npx nsauditor-ai-agent-skill@latest install/);
   assert.ok(wn.includes(`](${CHANGELOG_URL})`), 'the CHANGELOG link, absolute');
   // No account of who asked, and nothing internal, anywhere in the README.
