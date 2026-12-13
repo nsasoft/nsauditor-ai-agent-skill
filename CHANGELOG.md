@@ -20,12 +20,15 @@ headline; the 2.5.0 headline moves to a `Prior: 1.5.0` line, kept word for word,
   `--allow-unsigned` is passed (Enterprise 2.6.0 with Community 1.6.0), and one pushed that way is never called verified:
   its sidecars show corruption, not authorship. A control labelled "evidence gap, NOT a control pass" is never read as
   failing on a finding, nor a control with no finding as passed when none of its mapped scanners and analyses ran. A weak
-  TLS version held out of MTTR as `service-check-not-measured` (TLS VERSION NOT MEASURED) is never read as fixed. After an
+  TLS version held out of MTTR as `service-check-not-measured` (TLS VERSION NOT MEASURED) is never read as fixed, nor is a
+  certificate or weak-cipher row held the same way on a port that refused every TLS version the later scan offered, so no
+  handshake completed (TLS HANDSHAKE NOT OBSERVED). After an
   upgrade to Community 1.6.0, an MCP anonymous tool list that `report --since` lists as new on a server that did not
   change is read as a detection Community 1.5.0 missed, not as a change on the server; no other new service-row finding
   is read that way.
-- **The hold list names TLS VERSION NOT MEASURED.** The header's item (f) names Enterprise 2.6.0's hold on a weak TLS
-  version a later scan did not measure on a port, beside the other holds.
+- **The hold list names TLS VERSION NOT MEASURED and TLS HANDSHAKE NOT OBSERVED.** The header's item (f) names Enterprise
+  2.6.0's holds on a weak TLS version a later scan did not measure on a port, and on a certificate or weak-cipher row on a
+  port where no TLS handshake completed, beside the other holds.
 - **The `--fail-on` grade table grades SSLv2 and SSLv3 High, as Community 1.6.0 does.** `references/workflows.md` §4 now
   has two rows: SSLv2 · SSLv3 at high (error), graded and not detected (Node's TLS refuses both, so the TLS scanner reports
   a name for either as not probed); weak SSH algorithms · TLS 1.0 · TLS 1.1 · weak TLS ciphers stay medium (warning).

@@ -749,12 +749,14 @@ test('"Teach these first" restates the unsigned rule for 2.6.0 and carries the t
   const h = currentHeader();
   const i = h.indexOf('Teach these first: ');
   assert.ok(i >= 0, 'positive control: the header carries "Teach these first"');
-  const rules = h.slice(i, i + 1700);
+  const rules = h.slice(i, i + 2200);
   for (const clause of ['an unsigned folder with no key is refused unless `--allow-unsigned` is passed (Enterprise 2.6.0 with Community 1.6.0)',
     'never call one pushed that way verified: its sidecars show corruption, not authorship',
     'never read a control labelled "evidence gap, NOT a control pass" as failing on a finding',
     'nor a control with no finding as passed when none of its mapped scanners and analyses ran in the scan (Enterprise 2.6.0)',
     'never read a weak TLS version held out of MTTR as `service-check-not-measured` (TLS VERSION NOT MEASURED) as fixed',
+    // F1 (Enterprise 2.6.0 with Community 1.6.0): the certificate and cipher rows on a port where no handshake completed.
+    'nor a certificate or weak-cipher row held as `service-check-not-measured` (TLS HANDSHAKE NOT OBSERVED): its port refused every TLS version the later scan offered, so no handshake completed',
     'after an upgrade to Community 1.6.0, read an MCP anonymous tool list that `report --since` lists as new on a server that did not change as a detection Community 1.5.0 missed, not as a change on the server; do not read any other new service-row finding that way']) {
     assert.ok(rules.includes(clause), `the 2.6.0 teach-first rules lost: ${clause}`);
   }
