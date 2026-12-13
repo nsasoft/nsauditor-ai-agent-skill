@@ -152,8 +152,12 @@ const currentFloorUnits = () => {
   const c = read('SKILL.md').split('\n')[17].split('(c) **A FLOOR BUMP')[1]?.split('(d) **')[0] ?? '';
   // The README's CURRENT release line, found by the version the package ships — never by a phrase a Prior line also carries
   // (1.1.0 is not a Community floor bump, so "A floor bump: requires Community" now matches only the Prior: 1.0.0 line).
+  // RE-POINTED 2026-12-13 (the operator's README layout ruling for all three READMEs): the floor teaching moved off the
+  // What's New release line, which keeps only the floor statement, to Prerequisites › Versions, whose paragraph opens
+  // `**Skill <version> pairs with` — still found by the version the package ships. tests/readme_opening_layout.test.mjs
+  // pins the release line's floor statement and holds this paragraph under ### Versions.
   const v = JSON.parse(read('package.json')).version;
-  const readme = read('README.md').split('\n').find((l) => l.startsWith(`**${v}** `)) ?? '';
+  const readme = read('README.md').split('\n').find((l) => l.startsWith(`**Skill ${v} pairs with `)) ?? '';
   return [['SKILL.md header (c)', c], ['README.md current floor line', readme]];
 };
 

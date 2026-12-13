@@ -976,8 +976,11 @@ test('the floor teaching names the Community 1.3.0 floor and its four names, sta
   const floorItem = header.split('(c) **A FLOOR BUMP')[1]?.split('(d) **')[0] ?? '';
   assert.ok(floorItem.length > 100, 'positive control: the header carries the floor item');
   const v = JSON.parse(read('package.json')).version;
-  const readme = read('README.md').split('\n').find((l) => l.startsWith(`**${v}** `)) ?? '';
-  assert.ok(readme, `positive control: the README carries the ${v} release line`);
+  // RE-POINTED 2026-12-13 (the operator's README layout ruling): the floor teaching moved off the What's New release line
+  // to Prerequisites › Versions, whose paragraph opens `**Skill <version> pairs with`; tests/readme_opening_layout.test.mjs
+  // holds the release line's floor statement and this paragraph's place.
+  const readme = read('README.md').split('\n').find((l) => l.startsWith(`**Skill ${v} pairs with `)) ?? '';
+  assert.ok(readme, `positive control: the README carries the Skill ${v} floor paragraph`);
   for (const [where, s] of [['SKILL.md (c)', floorItem], ['README.md', readme]]) {
     // the split on '(c) **A FLOOR BUMP' consumes those words, so the item's remainder opens ' to Community 1.3.0'.
     // RE-READ at 1.4.0 (EE 2.4.0 keeps the floor): the README's current line is not a floor bump, so it states the same floor
