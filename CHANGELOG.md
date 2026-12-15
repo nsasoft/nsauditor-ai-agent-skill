@@ -22,9 +22,11 @@ Enterprise 2.7.0 and the floor raise in this package's `peerDependencies`. The h
 - **README: the opening follows the operator's seven steps (2026-12-13), with a short What's New, and `@latest` on every
   install command.**
 - **The below-floor symptom for Enterprise 2.7.0, as measured.** The 2.7.0 teaching in SKILL.md and the README's Versions
-  paragraph quote the line the floor guard printed beside Community 1.6.0 and, separately, 1.3.0, with `license --plugins`
-  exiting 0 and listing only Community's plugins (measured 2026-12-14 on a tarball packed from Enterprise's code at the floor
-  raise, before the version bump, installed in an isolated npm prefix). A scan's exit code and `eeLoadError` below this floor
+  paragraph state what was measured 2026-12-15 on a tarball packed from Enterprise 2.7.0's release code, installed in an
+  isolated npm prefix after Community 1.6.0 and, separately, after 1.3.0: `license --plugins` exits 0 and lists only
+  Community's plugins, though its provenance block still reads `2.7.0 (loaded)`, and prints the floor guard's line on stderr;
+  `scan --host azure` prints the guard's line and `[EE] Enterprise is installed but FAILED TO LOAD`, writes no compliance
+  report, exits 1 and records `eeLoadError` with `EE_CE_BELOW_FLOOR`. The MCP server and `license --status` below this floor
   have not been measured for Enterprise 2.7.0, and both surfaces say so; the earlier floors' rows stay as dated history.
 - **README: the Community 1.6.0 limits move from What's New to Limits the agent keeps**, kept whole (the `--fail-on`
   grade-table hedge, which `references/workflows.md` carries, to the Workflow patterns row); the redirect limit

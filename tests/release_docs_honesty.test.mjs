@@ -225,6 +225,21 @@ test('below the 1.7.0 floor: README + SKILL.md teach the measured 2.7.0 rows, on
     'README: the dated rows say which of them was measured for Enterprise 2.7.0');
 });
 
+// C1 (architect [829dcc] on 74b35c6): the CHANGELOG 1.7.0 entry, which the README links, states R3's rows as the two surfaces
+// do, never the superseded v570 pre-measurement (packed before the version bump, no exit code).
+test('the 1.7.0 CHANGELOG entry states the measured 2.7.0 below-floor rows, never the superseded pre-measurement', () => {
+  const cl = read('CHANGELOG.md');
+  const a = cl.search(/^## 1\.7\.0 /m); const b = cl.indexOf('\n## ', a + 1);
+  assert.ok(a >= 0, 'the 1.7.0 CHANGELOG entry is missing');
+  const e = cl.slice(a, b < 0 ? undefined : b).replace(/\s+/g, ' ');
+  assert.doesNotMatch(e, /before the version bump/, 'the 1.7.0 entry names the superseded pre-measurement subject');
+  assert.doesNotMatch(e, /exit code and `eeLoadError` below this floor have not been measured/, 'the 1.7.0 entry says the scan row was not measured');
+  assert.match(e, /`scan --host azure` prints the guard's line and `\[EE\] Enterprise is installed but FAILED TO LOAD`, writes no compliance report, exits 1 and records `eeLoadError` with `EE_CE_BELOW_FLOOR`/);
+  assert.match(e, /`license --plugins` exits 0 and lists only Community's plugins, though its provenance block still reads `2\.7\.0 \(loaded\)`/);
+  assert.match(e, /measured 2026-12-15 on a tarball packed from Enterprise 2\.7\.0's release code/);
+  assert.match(e, /The MCP server and `license --status` below this floor have not been measured for Enterprise 2\.7\.0/);
+});
+
 // ── (3) NSA_ALLOW_ALL_HOSTS ──────────────────────────────────────────────────────────────────────────────────────────
 const DISCLOSES = /admits private ranges only/;
 // The 0.2.56 semantics, in every wording the skill used for it (\s+ spans a hard wrap).

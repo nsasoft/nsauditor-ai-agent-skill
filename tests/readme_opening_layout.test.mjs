@@ -39,6 +39,14 @@ function section(heading) {
 const sentences = (text) => text.replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+(?=[A-Z*`[])/).filter(Boolean);
 const flat = (s) => s.replace(/\s+/g, ' ');
 
+// C2 (architect [829dcc] on 74b35c6): the retired wording of the 1.7.1 link removal ("a CVE id the scan did not find", which
+// leaves out an id the scan listed but did not attribute) stays out of the README; the 1.7.1 section's words are used.
+test('the README never says the 1.7.1 link removal is for "a CVE id the scan did not find"', () => {
+  const r = README;
+  assert.doesNotMatch(r, /CVE id the scan did not find/);
+  assert.match(r, /a CVE id the check marked, one that is not among the scan's own CVE findings/);
+});
+
 test('(q) the sentence counter counts what a reader counts', () => {
   assert.equal(sentences('One sentence here. `SKILL.md` is two. [Three](#x) is three.').length, 3);
   assert.equal(sentences('Scan → CVE lookup → remediation report (see [x](#y)).').length, 1);
@@ -111,7 +119,7 @@ test("What's New is the headline only: the release line, three points, the insta
   assert.match(point(2), /`prefix\*` entries in `AWS_S3_AUDIT_CONFIDENTIAL_BUCKETS` match/);
   // Point 3: Community 1.7.1's two report fixes, with the release they need and the security label.
   assert.match(point(3), /^3\. \*\*The HTML AI report never loads an image the model wrote \(Community 1\.7\.1, a security fix\),\*\*/);
-  assert.match(point(3), /removes a link the model wrote to any site whose address holds a CVE id the scan did not find/);
+  assert.match(point(3), /removes a link the model wrote to any site whose address holds a CVE id the check marked, one that is not among the scan's own CVE findings/);
   // Where the README lists what needs the newer Community, the install line says it: the floor admits 1.7.0, the fixes are 1.7.1's.
   const install = wn.split('\n').find((l) => l.startsWith('Install both')) ?? '';
   assert.ok(install.includes('Enterprise 2.7.0 accepts Community 1.7.0 or newer, but the HTML report\'s image fix and the widened link removal are in Community 1.7.1.'), install);
