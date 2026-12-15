@@ -91,29 +91,30 @@ test("What's New is the headline only: the release line, three points, the insta
   // The release/date line keeps its form: Enterprise's agent_skill_edition_claims CENSUS reads the paragraph that opens
   // **<version>** for the Community floor, so the floor statement stays on it.
   const rel = wn.split('\n').find((l) => l.startsWith(`**${v}** `)) ?? '';
-  assert.ok(rel.startsWith('**1.6.0** (2026-12-13) — paired with **Enterprise 2.6.0 / Community 1.6.0**. ⚠️ **NOT a Community floor bump: requires Community >= 1.3.0, as 1.3.0 did**'), rel);
+  // RE-POINTED at 1.7.0. The PRE-PUBLISH marker flips to the publish date at release (CLAUDE.md, rule 7), so the date
+  // position takes either form; every other byte is pinned. This release IS a floor bump, and says the floor it raises from.
+  assert.match(rel, /^\*\*1\.7\.0\*\* \((?:⏳ PRE-PUBLISH — opened 2026-12-14, NOT YET ON npm|\d{4}-\d{2}-\d{2})\) — paired with \*\*Enterprise 2\.7\.0 \/ Community 1\.7\.1\*\*\. ⚠️ \*\*A Community FLOOR BUMP: requires Community >= 1\.7\.0\*\* \(1\.6\.0 required >= 1\.3\.0\); Node\.js 24\.24\.0 or newer\./, rel);
   assert.match(rel, /\]\(#versions\)/, 'the release line points at the floor teaching');
   assert.equal((wn.match(/^\d\. \*\*/gm) || []).length, 3, 'three numbered points');
   const point = (n) => wn.split('\n').find((l) => l.startsWith(`${n}. **`)) ?? '';
-  // Point 1: the label, "scanners and analyses" as Enterprise's CHANGELOG says, and what the skill teaches about it.
-  assert.match(point(1), /^1\. \*\*[^\n]*\(Enterprise 2\.6\.0\)/);
-  assert.match(point(1), /In all eight frameworks, a control none of whose mapped scanners and analyses ran in the scan now reads FAIL, labelled "evidence gap, NOT a control pass"/);
-  assert.match(point(1), /splits its FAIL count into controls that fail on findings and controls not evidenced in this scan/);
-  assert.match(point(1), /never to read a control so labelled as failing on a finding/);
-  // Point 2: the matrix figures, the hedge on the list, and the register verbatim.
-  assert.match(point(2), /^2\. \*\*[^\n]*\(Enterprise 2\.6\.0\)/);
-  assert.match(point(2), /all 110 Rev 2 requirements in order/);
-  // Fold (1) from the architect's review of the Community cut: the CHANGELOG's hedge on the list, verbatim.
-  assert.ok(point(2).includes('For the 51 it maps, it says what the mapping can supply, what this scan produced and what still needs a person (a list it does not present as complete); for the other 59 it gives the reason.'), point(2));
-  assert.match(point(2), /NIST SP 800-171 evidence substrate for CMMC Level 2 preparation/);
-  assert.match(point(2), /The Markdown and HTML report/, 'the JSON does not change: the walk is scoped to the two formats that carry it');
-  // Point 3, with the release each half needs, and the unsigned rule the skill restates.
-  assert.match(point(3), /refused under `NSAUDITOR_OFFLINE_ONLY=1` \(Enterprise 2\.6\.0\)/);
-  assert.match(point(3), /`grc push --from` refuses a folder with no pack signature unless you pass `--allow-unsigned` \(Community 1\.6\.0\)/);
-  assert.match(point(3), /never called verified: its sidecars show corruption, not authorship/);
-  // Fold (3): where the README lists what needs Community 1.6.0, Enterprise's MTTR hold on a weak TLS version is in the list.
-  const also = wn.split('\n').find((l) => l.startsWith('Also with Community 1.6.0:')) ?? '';
-  assert.ok(also.includes('a weak TLS version it did not measure there no longer counts as fixed in MTTR'), also);
+  // Point 1: the gap class, what it replaced (no record), the delta and MTTR reading, and what the skill teaches about it.
+  assert.match(point(1), /^1\. \*\*[^\n]*\(Enterprise 2\.7\.0\)/);
+  assert.match(point(1), /It now reads `\[COVERAGE GAP\] banner_not_identified`/);
+  assert.match(point(1), /It was given no record at all/);
+  assert.match(point(1), /when a later scan gets that gap on a port, the delta and MTTR set the port's earlier CVE rows aside instead of reading them as resolved/);
+  assert.match(point(1), /The skill teaches an agent to read it as an evidence-coverage gap, never as a clean port\./);
+  // Point 2: the four plugins, each by its id, and the one new read-only permission by its action name.
+  assert.match(point(2), /^2\. \*\*[^\n]*\(Enterprise 2\.7\.0\)/);
+  for (const id of ['(1070)', '(1080)', '(1023)', '(1020)']) assert.ok(point(2).includes(id), `point 2 names plugin ${id}`);
+  assert.match(point(2), /which needs one new read-only permission, `lambda:GetFunctionConcurrency`/);
+  assert.match(point(2), /no longer reports a result for a test it does not run/);
+  assert.match(point(2), /`prefix\*` entries in `AWS_S3_AUDIT_CONFIDENTIAL_BUCKETS` match/);
+  // Point 3: Community 1.7.1's two report fixes, with the release they need and the security label.
+  assert.match(point(3), /^3\. \*\*The HTML AI report never loads an image the model wrote \(Community 1\.7\.1, a security fix\),\*\*/);
+  assert.match(point(3), /removes a link the model wrote to any site whose address holds a CVE id the scan did not find/);
+  // Where the README lists what needs the newer Community, the install line says it: the floor admits 1.7.0, the fixes are 1.7.1's.
+  const install = wn.split('\n').find((l) => l.startsWith('Install both')) ?? '';
+  assert.ok(install.includes('Enterprise 2.7.0 accepts Community 1.7.0 or newer, but the HTML report\'s image fix and the widened link removal are in Community 1.7.1.'), install);
   assert.match(wn, /npm install -g nsauditor-ai@latest @nsasoft\/nsauditor-ai-ee@latest/);
   assert.match(wn, /npx nsauditor-ai-agent-skill@latest install/);
   assert.ok(wn.includes(`](${CHANGELOG_URL})`), 'the CHANGELOG link, absolute');
@@ -137,22 +138,37 @@ test("the limits the old release runs carried: kept in What's New, or moved to t
   has("What's New › Still in force", still,
     'two measured limits — a scan made before Enterprise 1.3.0 could not record a plugin left out of it, so in a comparison with one an agent\'s row that scan lacks is not refused',
     'Nmap plugin (024) alone records no port oracle', 'include the port scanner (003)', '](#limits-the-agent-keeps)');
-  // What's New: the Community 1.6.0 hedges kept whole.
-  has("What's New", section("## What's New"), 'reads a host with no open port as measured only where every TCP port the Port Scanner probed refused',
-    '(graded, not detected)', 'On a port where a later scan\'s TLS scanner wrote a TLS record');
+  // MOVED at 1.7.0: the Community 1.6.0 hedges the 1.6.0 What's New carried, kept whole, now under Limits › Since Community 1.6.0.
+  const since160 = section('### Limits the agent keeps').split('\n').find((l) => l.startsWith('- **Since Community 1.6.0.**')) ?? '';
+  has('Limits › Since Community 1.6.0', since160, 'reads a host with no open port as measured only where every TCP port the Port Scanner probed refused',
+    'On a port where a later scan\'s TLS scanner wrote a TLS record',
+    'a weak TLS version held out of MTTR (TLS VERSION NOT MEASURED), or a certificate or weak-cipher finding held on a port where no TLS handshake completed (TLS HANDSHAKE NOT OBSERVED), is never read as fixed',
+    'the Zero Trust assessment no longer raises a false HIGH finding over a port that refused Ping Checker\'s fallback connection');
+  // The grade-table hedge lives in references/workflows.md, not SKILL.md, so it moved to the What the Agent Learns row that
+  // names the recipes rather than under Limits, whose opening says SKILL.md carries every limit listed there.
+  const workflowRow = section('## What the Agent Learns').split('\n').find((l) => l.startsWith('| **Workflow patterns** |')) ?? '';
+  has('What the Agent Learns › Workflow patterns', workflowRow, 'grades SSLv2 and SSLv3 High, as Community 1.6.0 does (graded, not detected)');
   // Prerequisites › Versions: the floor teaching, the release each change needs, the runtime.
   const versions = section('### Versions');
-  const floor = lines.find((l) => l.startsWith(`**Skill ${v} pairs with Enterprise 2.6.0 / Community 1.6.0.**`)) ?? '';
+  // RE-POINTED at 1.7.0 (a floor bump to Community 1.7.0): the floor paragraph states the new floor, the 2.7.0 measurement
+  // and what it did not cover, and the newer Community's fixes; the 1.6.0 paragraph's Community 1.5.0/1.6.0 clauses moved to
+  // the dated paragraph after it (Enterprise 2.6.0 and earlier), kept whole.
+  const floor = lines.find((l) => l.startsWith(`**Skill ${v} pairs with Enterprise 2.7.0 / Community 1.7.1.**`)) ?? '';
   assert.ok(versions.includes(floor) && floor.length > 1000, 'the floor paragraph sits under Prerequisites › Versions');
-  has('Versions floor paragraph', floor, 'NOT a Community floor bump: requires Community >= 1.3.0, as 1.3.0 did',
+  has('Versions floor paragraph', floor, 'A Community FLOOR BUMP: requires Community >= 1.7.0',
     'The peer is optional and `npm install -g` does not enforce it', 'AWS and GCP scans below the floor were not driven',
-    'None of these rows has been measured for Enterprise 2.6.0', 'that install has not been measured for this release',
-    'Install the paired versions, or Community first',
-    'the Ping Checker fix and Enterprise\'s hold on a weak TLS version a later scan did not measure are Community 1.6.0\'s',
-    'with Community 1.5.0, an unsigned folder cannot be pushed, and MTTR counts such a version closed, as Enterprise 2.5.0 did',
+    'Of these rows, only the `license --plugins` and `scan --host azure` rows have been measured for Enterprise 2.7.0, as above.',
+    // R3 (EE v572): the scan row measured on a tarball packed from 2.7.0's release code; the MCP server and license --status not.
+    '`nsauditor-ai scan --host azure` prints that line and `[EE] Enterprise is installed but FAILED TO LOAD`, writes no compliance report, exits 1 and records `eeLoadError` with `EE_CE_BELOW_FLOOR` in the scan\'s conclusion.',
+    'The MCP server and `license --status` below this floor have not been measured for Enterprise 2.7.0.',
+    'that install has not been measured for this release', 'Install the paired versions, or Community first',
+    'Enterprise 2.7.0 accepts Community 1.7.0 or newer, but the HTML report\'s image fix and the widened link removal are in Community 1.7.1',
     'installs anyway (measured for Enterprise 2.1.0), while the air-gap `install.sh` refuses');
   has('Versions', versions, 'the `grc push` command line is Community\'s and needs Community 1.5.0 or newer',
-    'with Community 1.3.0 these three read as before, without any warning');
+    'with Community 1.3.0 these three read as before, without any warning',
+    'the Ping Checker fix and Enterprise\'s hold on a weak TLS version a later scan did not measure are Community 1.6.0\'s',
+    'with Community 1.5.0, an unsigned folder cannot be pushed, and MTTR counts such a version closed, as Enterprise 2.5.0 did',
+    'Under Enterprise 2.6.0 and earlier, whose floor was Community 1.3.0,', 'Every Community release Enterprise 2.7.0 accepts has all of these.');
   // Quick Start › Claude Code: the marketplace and where it does not reach.
   has('Quick Start › Claude Code', section('### Claude Code'), '/plugin marketplace add nsasoft/nsauditor-ai-agent-skill',
     'A marketplace reaches **Claude Code only**; Claude Desktop accepts skills only as an uploaded zip, and skills do not sync between surfaces');
@@ -190,9 +206,13 @@ test("the limits the old release runs carried: kept in What's New, or moved to t
   has('Limits › refusals', lim, 'refuse a redirect', 'names a host outside googleapis.com', 'a Cloud Storage client bound to a custom endpoint',
     'a redirect from the AI provider\'s address is not followed',
     // Fold (4): the security instruction Community 1.4.1's run carried stays, scoped to the releases it concerns.
-    'set it to the final URL (`OLLAMA_BASE_URL` for Ollama)', 'Community 1.3.0 and 1.4.0, which the floor still admits, follow such a redirect: upgrade Community',
+    'set it to the final URL (`OLLAMA_BASE_URL` for Ollama)',
+    // RE-POINTED at 1.7.0: the floor no longer admits 1.3.0 or 1.4.0, so "which the floor still admits" turned false; the
+    // instruction stays, scoped to the releases it concerns, with the floor that admitted them dated.
+    'Community 1.3.0 and 1.4.0, which the floor admitted until Enterprise 2.7.0 raised it to Community 1.7.0, follow such a redirect: upgrade Community',
     'If you ran Community 1.4.0 or earlier and its provider address ever redirected to a host you do not control, rotate the provider key and treat the scan data of those runs as disclosed to that host');
   has('Limits › tools', lim, '`compliance_matrix` is open at every tier but needs the Enterprise package installed');
+  assert.doesNotMatch(flat(README), /which the floor still admits/, 'the 1.3.0 floor no longer admits 1.3.0 or 1.4.0 at 1.7.0');
 });
 
 // Fold (2) from the architect's review of the Community cut: with a cloud key the AI assessment is written at the provider,

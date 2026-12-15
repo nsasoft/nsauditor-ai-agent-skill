@@ -4,6 +4,33 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
 
 ---
 
+## 1.7.0 (⏳ PRE-PUBLISH — opened 2026-12-14, NOT YET ON npm) — Enterprise 2.7.0 / Community 1.7.1: A service that answered with nothing the scan could identify gets a coverage gap, four plugins' readings corrected (1070, 1080, 1023, 1020; one new read-only permission), and the Community peer floor raised to 1.7.0
+
+Paired with **Enterprise 2.7.0 / Community 1.7.1**. ⚠️ **A Community FLOOR BUMP: requires Community >= 1.7.0 (1.6.0
+required >= 1.3.0)**, with Enterprise 2.7.0; Node.js 24.24.0 or newer, unchanged. The number 1.7.0 marks the pairing with
+Enterprise 2.7.0 and the floor raise in this package's `peerDependencies`. The header opens with the 2.7.0 headline; the
+2.6.0 headline moves to a `Prior: 1.6.0` line, kept word for word, with its re-adjudication note.
+
+- **The Community peer floor is raised to `>=1.7.0`, with Enterprise's.** Enterprise 2.7.0 declares Community 1.7.0 or
+  newer (the operator's ruling of 2026-12-13); the skill's own `peerDependencies` moves with it, so the trio declares one floor.
+- **The header opens with the Enterprise 2.7.0 register; the 2.6.0 register moves to a `Prior: 1.6.0` line**, followed by its
+  note: "Re-adjudicated at 2.7.0, clause by clause: every clause holds of Enterprise 2.7.0 and Community 1.7.1 except the peer clause: Enterprise 2.7.0 declares Community 1.7.0 or newer, raised from 1.3.0, so every Community it accepts meets the clauses that need Community 1.6.0."
+- **The skill teaches the new gap class.** An agent reads `[COVERAGE GAP] banner_not_identified` as a service that answered
+  where the scan identified no product: an evidence-coverage gap, never a clean port and never a control failing on a finding.
+- **`references/plugins.md`: the Enterprise plugin table's descriptions corrected against what each plugin emits** (20 rows;
+  1200's per-target liveness probes run only on caller-supplied clients, and a standard scan supplies none).
+- **README: the opening follows the operator's seven steps (2026-12-13), with a short What's New, and `@latest` on every
+  install command.**
+- **The below-floor symptom for Enterprise 2.7.0, as measured.** The 2.7.0 teaching in SKILL.md and the README's Versions
+  paragraph quote the line the floor guard printed beside Community 1.6.0 and, separately, 1.3.0, with `license --plugins`
+  exiting 0 and listing only Community's plugins (measured 2026-12-14 on a tarball packed from Enterprise's code at the floor
+  raise, before the version bump, installed in an isolated npm prefix). A scan's exit code and `eeLoadError` below this floor
+  have not been measured for Enterprise 2.7.0, and both surfaces say so; the earlier floors' rows stay as dated history.
+- **README: the Community 1.6.0 limits move from What's New to Limits the agent keeps**, kept whole (the `--fail-on`
+  grade-table hedge, which `references/workflows.md` carries, to the Workflow patterns row); the redirect limit
+  no longer says the floor still admits Community 1.3.0 and 1.4.0, and the Community 1.5.0 and 1.6.0 clauses of the
+  Versions section are dated to Enterprise 2.6.0 and earlier.
+
 ## 1.6.0 (2026-12-13) — Enterprise 2.6.0 / Community 1.6.0: A control none of whose mapped sources ran no longer reads PASS, the NIST SP 800-171 report walks every requirement, `grc push --from` refuses an unsigned folder unless `--allow-unsigned` (Community 1.6.0), and MTTR no longer counts as fixed a weak TLS version a later scan did not measure (Community 1.6.0)
 
 Paired with **Enterprise 2.6.0 / Community 1.6.0**. ⚠️ **NOT a Community floor bump: requires Community >= 1.3.0, as
