@@ -4,7 +4,7 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
 
 ---
 
-## 1.7.0 (⏳ PRE-PUBLISH — opened 2026-12-14, NOT YET ON npm) — Enterprise 2.7.0 / Community 1.7.1: A service that answered with nothing the scan could identify gets a coverage gap, four plugins' readings corrected (1070, 1080, 1023, 1020; one new read-only permission), and the Community peer floor raised to 1.7.0
+## 1.7.0 (2026-12-15) — Enterprise 2.7.0 / Community 1.7.1: A service that answered with nothing the scan could identify gets a coverage gap, four plugins' readings corrected (1070, 1080, 1023, 1020; one new read-only permission), and the Community peer floor raised to 1.7.0
 
 Paired with **Enterprise 2.7.0 / Community 1.7.1**. ⚠️ **A Community FLOOR BUMP: requires Community >= 1.7.0 (1.6.0
 required >= 1.3.0)**, with Enterprise 2.7.0; Node.js 24.24.0 or newer, unchanged. The number 1.7.0 marks the pairing with

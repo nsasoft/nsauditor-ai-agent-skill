@@ -32,7 +32,7 @@ This package provides **knowledge about** NSAuditor AI: when an AI agent loads i
 
 ## What's New
 
-**1.7.0** (⏳ PRE-PUBLISH — opened 2026-12-14, NOT YET ON npm) — paired with **Enterprise 2.7.0 / Community 1.7.1**. ⚠️ **A Community FLOOR BUMP: requires Community >= 1.7.0** (1.6.0 required >= 1.3.0); Node.js 24.24.0 or newer. What Enterprise does below that floor is under [Versions](#versions). Three changes lead this release:
+**1.7.0** (2026-12-15) — paired with **Enterprise 2.7.0 / Community 1.7.1**. ⚠️ **A Community FLOOR BUMP: requires Community >= 1.7.0** (1.6.0 required >= 1.3.0); Node.js 24.24.0 or newer. What Enterprise does below that floor is under [Versions](#versions). Three changes lead this release:
 
 1. **A service that answered with nothing the scan could identify gets a coverage gap (Enterprise 2.7.0).** It was given no record at all, so a port that sent bytes the scanner could not read was silent. It now reads `[COVERAGE GAP] banner_not_identified`, and when a later scan gets that gap on a port, the delta and MTTR set the port's earlier CVE rows aside instead of reading them as resolved. The skill teaches an agent to read it as an evidence-coverage gap, never as a clean port.
 2. **Four plugins read their data correctly (Enterprise 2.7.0).** The KMS key auditor (1070) names the wildcard principal form it found; the Lambda auditor (1080) reads each function's reserved concurrency, which needs one new read-only permission, `lambda:GetFunctionConcurrency`; the Zero Trust identity row (1023) no longer reports a result for a test it does not run; and `prefix*` entries in `AWS_S3_AUDIT_CONFIDENTIAL_BUCKETS` match (1020).
