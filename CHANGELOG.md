@@ -6,7 +6,7 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
 
 ## Unreleased
 
-- **SKILL.md: `get_vulnerabilities` and `NSAUDITOR_OFFLINE_ONLY=1`.** The skill said the setting does not stop the MCP lookup tool. From the Community release after 1.7.1 it does: the tool refuses before any request. The line now says so, and that with Community 1.7.1 or earlier the tool still sends its lookup.
+- **SKILL.md: `get_vulnerabilities` and `NSAUDITOR_OFFLINE_ONLY=1`.** The skill said the setting does not stop the MCP lookup tool. From the Community release after 1.7.1 it does: the tool refuses before any request. The line now says so, that the setting must be in the MCP server's own environment (its config's env block or the `NSA_ENV_FILE` file), and that with Community 1.7.1 or earlier the tool still sends its lookup.
 
 ## 1.7.0 (2026-12-15) — Enterprise 2.7.0 / Community 1.7.1: A service that answered with nothing the scan could identify gets a coverage gap, four plugins' readings corrected (1070, 1080, 1023, 1020; one new read-only permission), and the Community peer floor raised to 1.7.0
 
