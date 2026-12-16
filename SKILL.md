@@ -367,6 +367,8 @@ Format: `cpe:2.3:a:<vendor>:<product>:<version>:*:*:*:*:*:*:*`
 | MySQL | 8.0.32 | `cpe:2.3:a:oracle:mysql:8.0.32:*:*:*:*:*:*:*` |
 | PostgreSQL | 15.2 | `cpe:2.3:a:postgresql:postgresql:15.2:*:*:*:*:*:*:*` |
 
+**One product, several NVD names.** NVD files some products' CVEs under more than one name, and `get_vulnerabilities` asks one CPE. A non-empty answer under one name is then PARTIAL, not the whole list: query every name and merge by CVE id. nginx: `f5:nginx` and `f5:nginx_open_source` (2024 on); MySQL: `oracle:mysql` and `oracle:mysql_server`; Redis: `redis:redis` and `redislabs:redis`; IIS: `microsoft:internet_information_services` and `microsoft:internet_information_server`. Measured 2026-12-16: nginx 1.24.0 returns 2 CVEs under `f5:nginx` and 28 more under `f5:nginx_open_source`; MySQL 8.0.33 returns 111 under `oracle:mysql` and 125 more under `oracle:mysql_server`. Enterprise's scan lookup asks every name itself from the Community release after 1.7.1; a CVE list from an Enterprise scan on Community 1.7.1 or earlier is partial in the same way.
+
 **Tip:** If vendor is ambiguous, search NVD with just the product name first.
 
 ---

@@ -28,6 +28,8 @@ Step 3: For each service with a `cpe` naming a concrete version (or a program + 
         → An EMPTY result is not a clean service. A returned `cpe` can spell the vendor differently from the guide
           below (Community 1.7.1 and earlier return nginx as `nginx:nginx` and vsftpd as `beasts:vsftpd`; the guide has
           `f5:nginx` and `vsftpd_project:vsftpd`): retry with the guide's spelling, and report what came back as "no CVEs returned for <cpe>", never as clean
+        → A NON-EMPTY result can be partial too: nginx, MySQL, Redis and IIS have a second NVD name (SKILL.md, "One product,
+          several NVD names"). Query every name and merge by CVE id before reporting the list
 
 Step 4: Correlate CVEs with the services they were built from
         → Present prioritized list: Critical → High → Medium → Low
@@ -395,7 +397,9 @@ User wants to...
 
 1. Verify CPE format: `cpe:2.3:a:vendor:product:version:*:*:*:*:*:*:*`
 2. Check vendor spelling matches NVD — also in a `cpe` scan_host returned: Community 1.7.1 and earlier return nginx as
-   `nginx:nginx` and vsftpd as `beasts:vsftpd` (the guide above: `f5:nginx`, `vsftpd_project:vsftpd`); retry with the other spelling
+   `nginx:nginx` and vsftpd as `beasts:vsftpd` (the guide above: `f5:nginx`, `vsftpd_project:vsftpd`); retry with the other spelling.
+   A non-empty result for nginx, MySQL, Redis or IIS is partial until the product's second NVD name is queried too
+   (`f5:nginx_open_source`, `oracle:mysql_server`, `redislabs:redis`, `microsoft:internet_information_server`)
 3. NVD API rate limits apply — wait and retry if rate-limited
 4. Not all software has NVD entries; absence ≠ safety
 
