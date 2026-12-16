@@ -269,8 +269,9 @@ Combine scan results with AI analysis using your own API keys. Both examples sca
 
 ```bash
 # With OLLAMA_BASE_URL unset, the AI call goes to http://localhost:11434/v1 and stays on this host. Scan-derived
-# data can still reach a third party: at Pro and above, CVE matching queries NIST's NVD with the CPE of each
-# detected service that local NVD data does not already answer, unless NSAUDITOR_OFFLINE_ONLY=1 (SKILL.md, ZDE).
+# data can still reach a third party: with Enterprise 2.7.0 and earlier, at Pro and above, CVE matching queries
+# NIST's NVD with the CPE of each detected service local NVD data does not answer, unless NSAUDITOR_OFFLINE_ONLY=1;
+# from the Enterprise release after 2.7.0 only with NSAUDITOR_NVD_ONLINE=1 (SKILL.md, ZDE).
 AI_ENABLED=true AI_PROVIDER=ollama OLLAMA_MODEL=llama3 NSA_ALLOW_ALL_HOSTS=1 \
   nsauditor-ai scan --host 192.168.1.1 --plugins all
 ```
