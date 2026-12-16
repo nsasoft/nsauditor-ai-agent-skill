@@ -398,8 +398,9 @@ User wants to...
 1. Verify CPE format: `cpe:2.3:a:vendor:product:version:*:*:*:*:*:*:*`
 2. Check vendor spelling matches NVD — also in a `cpe` scan_host returned: Community 1.7.1 and earlier return nginx as
    `nginx:nginx` and vsftpd as `beasts:vsftpd` (the guide above: `f5:nginx`, `vsftpd_project:vsftpd`); retry with the other spelling.
-   A non-empty result for nginx, MySQL, Redis or IIS is partial until the product's second NVD name is queried too
-   (`f5:nginx_open_source`, `oracle:mysql_server`, `redislabs:redis`, `microsoft:internet_information_server`)
+   A non-empty result can be partial until every other NVD name of the product is queried too: for example
+   `f5:nginx_open_source`, `oracle:mysql_server`, `redislabs:redis`, `microsoft:internet_information_server`; the full list
+   per product is `alsoFiledAs` in Community's `utils/cpe.mjs` (`CPE_MAP`, from the Community release after 1.7.1)
 3. NVD API rate limits apply — wait and retry if rate-limited
 4. Not all software has NVD entries; absence ≠ safety
 
