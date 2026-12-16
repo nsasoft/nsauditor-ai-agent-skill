@@ -26,8 +26,8 @@ Step 3: For each service with a `cpe` naming a concrete version (or a program + 
           its CVE coverage as unknown — never as clean
         → get_vulnerabilities({ cpe: "<constructed_cpe>" })
         → An EMPTY result is not a clean service. A returned `cpe` can spell the vendor differently from the guide
-          below (the scanner's table has nginx as `nginx:nginx`, the guide `f5:nginx`): retry with the guide's
-          spelling, and report what came back as "no CVEs returned for <cpe>", never as clean
+          below (Community 1.7.1 and earlier return nginx as `nginx:nginx` and vsftpd as `beasts:vsftpd`; the guide has
+          `f5:nginx` and `vsftpd_project:vsftpd`): retry with the guide's spelling, and report what came back as "no CVEs returned for <cpe>", never as clean
 
 Step 4: Correlate CVEs with the services they were built from
         → Present prioritized list: Critical → High → Medium → Low
@@ -45,7 +45,7 @@ Map detected program names to CPE vendor:product notation:
 | nginx | 1.24.0 | `cpe:2.3:a:f5:nginx:1.24.0:*:*:*:*:*:*:*` |
 | OpenSSL | 3.0.8 | `cpe:2.3:a:openssl:openssl:3.0.8:*:*:*:*:*:*:*` |
 | ISC BIND | 9.18.12 | `cpe:2.3:a:isc:bind:9.18.12:*:*:*:*:*:*:*` |
-| vsftpd | 3.0.5 | `cpe:2.3:a:beasts:vsftpd:3.0.5:*:*:*:*:*:*:*` |
+| vsftpd | 3.0.5 | `cpe:2.3:a:vsftpd_project:vsftpd:3.0.5:*:*:*:*:*:*:*` |
 | ProFTPD | 1.3.8 | `cpe:2.3:a:proftpd:proftpd:1.3.8:*:*:*:*:*:*:*` |
 | Samba | 4.17.5 | `cpe:2.3:a:samba:samba:4.17.5:*:*:*:*:*:*:*` |
 | MySQL | 8.0.32 | `cpe:2.3:a:oracle:mysql:8.0.32:*:*:*:*:*:*:*` |
@@ -394,8 +394,8 @@ User wants to...
 ### "get_vulnerabilities returns empty"
 
 1. Verify CPE format: `cpe:2.3:a:vendor:product:version:*:*:*:*:*:*:*`
-2. Check vendor spelling matches NVD — also in a `cpe` scan_host returned: the scanner's table has nginx as
-   `nginx:nginx`, the guide above `f5:nginx`; retry with the other spelling
+2. Check vendor spelling matches NVD — also in a `cpe` scan_host returned: Community 1.7.1 and earlier return nginx as
+   `nginx:nginx` and vsftpd as `beasts:vsftpd` (the guide above: `f5:nginx`, `vsftpd_project:vsftpd`); retry with the other spelling
 3. NVD API rate limits apply — wait and retry if rate-limited
 4. Not all software has NVD entries; absence ≠ safety
 
