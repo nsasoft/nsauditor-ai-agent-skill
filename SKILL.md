@@ -616,7 +616,9 @@ See `references/schemas.md` for complete structures:
    every release. Also OPT-IN: AI analysis (redaction below); GRC push (finding text plus host:port identifiers,
    sent as they are unless `COMPLIANCE_GRC_REDACTION` is `hash` or `remove`, which fingerprints or
    removes both, though a Secureframe push still sends a digest of the scanned host under every mode);
-   `--webhook-url` alerts (findings in the clear); and `get_vulnerabilities` (the CPE
+   `--webhook-url` alerts (findings in the clear); `--notify-webhook` drift notifications (control ids,
+   statuses and counts by default; host, resources and finding text with `--notify-payload full`); and
+   `get_vulnerabilities` (the CPE
    it is given, to NVD; `NSAUDITOR_OFFLINE_ONLY=1` stops it from the Community release after 1.7.1
    when set for the MCP server itself, in its config's env block or the `NSA_ENV_FILE` file (a shell export or a
    scan's `--env` file does not reach the server), and with Community 1.7.1 or earlier it does not). EE's egress register
