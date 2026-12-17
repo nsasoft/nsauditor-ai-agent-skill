@@ -612,6 +612,8 @@ Plugin catalog UNCHANGED at 29 EE; all eight coverage matrices UNCHANGED.
 
 Paired with **Enterprise 0.44.0 / Community 0.2.51**. **NOT a floor bump: Community stays `>= 0.2.49`.**
 
+> **Note (2026-12-17):** the client-facing HTML report wording below is WITHDRAWN: a Pro or Enterprise licence covers Your own organisation, for Your internal business purposes (EULA §2.2), and the executive report is one you send leadership. The entry is otherwise kept as published.
+
 - **New teaching: the Pro `report` subcommand.** `nsauditor-ai report --from <dir> --format
   executive|jira` turns a completed run into a client-facing HTML report or a Jira-importer CSV, with
   `--run`, `--brand`, `--out` and `--allow-partial`. Two limits an agent must state rather than
