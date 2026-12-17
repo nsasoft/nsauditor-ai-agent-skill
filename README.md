@@ -32,7 +32,7 @@ This package provides **knowledge about** NSAuditor AI: when an AI agent loads i
 
 ## What's New
 
-**1.8.0** (⏳ PRE-PUBLISH — opened 2026-12-16, NOT YET ON npm) — paired with **Enterprise 2.8.0 / Community 1.8.0**. ⚠️ **A Community FLOOR BUMP: requires Community >= 1.8.0** (1.7.0 required >= 1.7.0); Node.js 24.24.0 or newer. What Enterprise does below that floor is under [Versions](#versions). Three changes lead this release:
+**1.8.0** (2026-12-17) — paired with **Enterprise 2.8.0 / Community 1.8.0**. ⚠️ **A Community FLOOR BUMP: requires Community >= 1.8.0** (1.7.0 required >= 1.7.0); Node.js 24.24.0 or newer. What Enterprise does below that floor is under [Versions](#versions). Three changes lead this release:
 
 1. **A scan's CVE matching reads a local NVD store by default (Enterprise 2.8.0).** A scan asks NIST only with `NSAUDITOR_NVD_ONLINE=1`, and a product the store does not answer gets a coverage gap. Build the store with `nsauditor-ai feed sync`, or import the NVD files you downloaded with `nsauditor-ai feed import`; until a store is present, every CVE lookup is a coverage gap and no CVE row is reported. The skill teaches an agent to read that gap as not checked, never as "no known CVEs".
 2. **The CVE lookup asks every name Community's CPE table lists for a product (Enterprise 2.8.0 with Community 1.8.0).** NVD files one product's CVEs under more than one vendor:product (nginx 1.24.0: 2 CVEs under `f5:nginx` and 28 more under `f5:nginx_open_source`, measured 2026-12-16), and the lookup merges the answers by CVE id. The first scan after the upgrade reports the newly matched CVEs as new findings: they were there before and went unreported. The skill teaches an agent to ask `get_vulnerabilities` under every name and merge by CVE id.

@@ -4,7 +4,7 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
 
 ---
 
-## 1.8.0 (⏳ PRE-PUBLISH — opened 2026-12-16, NOT YET ON npm) — Enterprise 2.8.0 / Community 1.8.0: A scan's CVE matching reads a local NVD store by default (`feed sync` builds it; a scan asks NIST only with `NSAUDITOR_NVD_ONLINE=1`), the CVE lookup asks each name the CPE table lists for a product, and the Community peer floor raised to 1.8.0
+## 1.8.0 (2026-12-17) — Enterprise 2.8.0 / Community 1.8.0: A scan's CVE matching reads a local NVD store by default (`feed sync` builds it; a scan asks NIST only with `NSAUDITOR_NVD_ONLINE=1`), the CVE lookup asks each name the CPE table lists for a product, and the Community peer floor raised to 1.8.0
 
 Paired with **Enterprise 2.8.0 / Community 1.8.0**. ⚠️ **A Community FLOOR BUMP: requires Community >= 1.8.0 (1.7.0
 required >= 1.7.0)**, with Enterprise 2.8.0; Node.js 24.24.0 or newer, unchanged. The number 1.8.0 marks the pairing with
