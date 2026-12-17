@@ -78,8 +78,8 @@ description: >
 > **Prior: 0.2.49** — what EE 0.44.0 / CE 0.2.51 taught, and both items were about what a REPORT may claim.
 > **(1) There is a `report` subcommand now, and it is Pro-gated.**
 > `nsauditor-ai report --from <dir> --format executive|jira` turns a completed scan run under
-> `--from` into a client-facing deliverable — an HTML report a consultant sends to their
-> customer, or a Jira-importer CSV. `--run <id>` reports a specific run instead of the newest,
+> `--from` into a leadership-ready deliverable — an HTML report you send leadership, or a
+> Jira-importer CSV. `--run <id>` reports a specific run instead of the newest,
 > `--brand <brand.json>` adds cover-page branding to the executive format, `--out <path>`
 > overrides the destination, `--allow-partial` renders an incomplete run with the caveat stated
 > on the cover. Exit **0** rendered · **1** fix the RUN · **2** fix the REQUEST. ⚠️ Two things to

@@ -369,7 +369,7 @@ User wants to...
 ├── State framework COVERAGE            → compliance_matrix (any tier; needs the Enterprise package installed, which it reads)
 ├── Produce a compliance EVIDENCE PACK  → CLI: --compliance <fw> --out <dir> (not MCP)
 ├── Generate a formatted report         → CLI: --output-format sarif|csv|md (not MCP)
-└── Produce a CLIENT-FACING report      → CLI (Pro): nsauditor-ai report --from <dir>
+└── Produce a LEADERSHIP-READY report   → CLI (Pro): nsauditor-ai report --from <dir>
                                           --format executive  → self-contained print-ready HTML
                                                                 (+ --brand <brand.json> for a branded cover)
                                           --format jira       → Jira-importer CSV
