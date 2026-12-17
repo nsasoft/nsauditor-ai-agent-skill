@@ -99,30 +99,30 @@ test("What's New is the headline only: the release line, three points, the insta
   // The release/date line keeps its form: Enterprise's agent_skill_edition_claims CENSUS reads the paragraph that opens
   // **<version>** for the Community floor, so the floor statement stays on it.
   const rel = wn.split('\n').find((l) => l.startsWith(`**${v}** `)) ?? '';
-  // RE-POINTED at 1.7.0. The PRE-PUBLISH marker flips to the publish date at release (CLAUDE.md, rule 7), so the date
+  // RE-POINTED at 1.8.0. The PRE-PUBLISH marker flips to the publish date at release (CLAUDE.md, rule 7), so the date
   // position takes either form; every other byte is pinned. This release IS a floor bump, and says the floor it raises from.
-  assert.match(rel, /^\*\*1\.7\.0\*\* \((?:⏳ PRE-PUBLISH — opened 2026-12-14, NOT YET ON npm|\d{4}-\d{2}-\d{2})\) — paired with \*\*Enterprise 2\.7\.0 \/ Community 1\.7\.1\*\*\. ⚠️ \*\*A Community FLOOR BUMP: requires Community >= 1\.7\.0\*\* \(1\.6\.0 required >= 1\.3\.0\); Node\.js 24\.24\.0 or newer\./, rel);
+  assert.match(rel, /^\*\*1\.8\.0\*\* \((?:⏳ PRE-PUBLISH — opened 2026-12-16, NOT YET ON npm|\d{4}-\d{2}-\d{2})\) — paired with \*\*Enterprise 2\.8\.0 \/ Community 1\.8\.0\*\*\. ⚠️ \*\*A Community FLOOR BUMP: requires Community >= 1\.8\.0\*\* \(1\.7\.0 required >= 1\.7\.0\); Node\.js 24\.24\.0 or newer\./, rel);
   assert.match(rel, /\]\(#versions\)/, 'the release line points at the floor teaching');
   assert.equal((wn.match(/^\d\. \*\*/gm) || []).length, 3, 'three numbered points');
   const point = (n) => wn.split('\n').find((l) => l.startsWith(`${n}. **`)) ?? '';
-  // Point 1: the gap class, what it replaced (no record), the delta and MTTR reading, and what the skill teaches about it.
-  assert.match(point(1), /^1\. \*\*[^\n]*\(Enterprise 2\.7\.0\)/);
-  assert.match(point(1), /It now reads `\[COVERAGE GAP\] banner_not_identified`/);
-  assert.match(point(1), /It was given no record at all/);
-  assert.match(point(1), /when a later scan gets that gap on a port, the delta and MTTR set the port's earlier CVE rows aside instead of reading them as resolved/);
-  assert.match(point(1), /The skill teaches an agent to read it as an evidence-coverage gap, never as a clean port\./);
-  // Point 2: the four plugins, each by its id, and the one new read-only permission by its action name.
-  assert.match(point(2), /^2\. \*\*[^\n]*\(Enterprise 2\.7\.0\)/);
-  for (const id of ['(1070)', '(1080)', '(1023)', '(1020)']) assert.ok(point(2).includes(id), `point 2 names plugin ${id}`);
-  assert.match(point(2), /which needs one new read-only permission, `lambda:GetFunctionConcurrency`/);
-  assert.match(point(2), /no longer reports a result for a test it does not run/);
-  assert.match(point(2), /`prefix\*` entries in `AWS_S3_AUDIT_CONFIDENTIAL_BUCKETS` match/);
-  // Point 3: Community 1.7.1's two report fixes, with the release they need and the security label.
-  assert.match(point(3), /^3\. \*\*The HTML AI report never loads an image the model wrote \(Community 1\.7\.1, a security fix\),\*\*/);
-  assert.match(point(3), /removes a link the model wrote to any site whose address holds a CVE id the check marked, one that is not among the scan's own CVE findings/);
-  // Where the README lists what needs the newer Community, the install line says it: the floor admits 1.7.0, the fixes are 1.7.1's.
+  // Point 1: the store default, how to build the store, no CVE row until one is present, and what the skill teaches about the gap.
+  assert.match(point(1), /^1\. \*\*A scan's CVE matching reads a local NVD store by default \(Enterprise 2\.8\.0\)\.\*\*/);
+  assert.match(point(1), /A scan asks NIST only with `NSAUDITOR_NVD_ONLINE=1`, and a product the store does not answer gets a coverage gap/);
+  assert.match(point(1), /Build the store with `nsauditor-ai feed sync`, or import the NVD files you downloaded with `nsauditor-ai feed import`/);
+  assert.match(point(1), /until a store is present, every CVE lookup is a coverage gap and no CVE row is reported/);
+  assert.match(point(1), /The skill teaches an agent to read that gap as not checked, never as "no known CVEs"\./);
+  // Point 2: every name the CPE table lists, the measured counts, the merge, the new findings that were there before.
+  assert.match(point(2), /^2\. \*\*The CVE lookup asks every name Community's CPE table lists for a product \(Enterprise 2\.8\.0 with Community 1\.8\.0\)\.\*\*/);
+  assert.match(point(2), /nginx 1\.24\.0: 2 CVEs under `f5:nginx` and 28 more under `f5:nginx_open_source`, measured 2026-12-16/);
+  assert.match(point(2), /merges the answers by CVE id/);
+  assert.match(point(2), /The first scan after the upgrade reports the newly matched CVEs as new findings: they were there before and went unreported\./);
+  // Point 3: the MCP tool's refusal, where the setting must be, and R3's reading below the floor.
+  assert.match(point(3), /^3\. \*\*`NSAUDITOR_OFFLINE_ONLY=1` stops the MCP tool `get_vulnerabilities` \(Community 1\.8\.0, the new peer floor\)\.\*\*/);
+  assert.match(point(3), /the env block of the MCP client's config, or the file it names with `NSA_ENV_FILE`/);
+  assert.ok(point(3).includes('Below the floor, the MCP server is Community\'s: with Community 1.7.1, `get_vulnerabilities` still sends its lookup to NIST under `NSAUDITOR_OFFLINE_ONLY=1`, and the MCP server prints no refusal.'), point(3));
+  // The install line carries R3's first sentence (EE tasks/release-2.8.0-drafts.md section 4).
   const install = wn.split('\n').find((l) => l.startsWith('Install both')) ?? '';
-  assert.ok(install.includes('Enterprise 2.7.0 accepts Community 1.7.0 or newer, but the HTML report\'s image fix and the widened link removal are in Community 1.7.1.'), install);
+  assert.ok(install.includes("Upgrade both packages together: beside a Community older than 1.8.0, Enterprise 2.8.0 does not load, and the command line says so (`EE_CE_BELOW_FLOOR`)."), install);
   assert.match(wn, /npm install -g nsauditor-ai@latest @nsasoft\/nsauditor-ai-ee@latest/);
   assert.match(wn, /npx nsauditor-ai-agent-skill@latest install/);
   assert.ok(wn.includes(`](${CHANGELOG_URL})`), 'the CHANGELOG link, absolute');
@@ -161,22 +161,28 @@ test("the limits the old release runs carried: kept in What's New, or moved to t
   // RE-POINTED at 1.7.0 (a floor bump to Community 1.7.0): the floor paragraph states the new floor, the 2.7.0 measurement
   // and what it did not cover, and the newer Community's fixes; the 1.6.0 paragraph's Community 1.5.0/1.6.0 clauses moved to
   // the dated paragraph after it (Enterprise 2.6.0 and earlier), kept whole.
-  const floor = lines.find((l) => l.startsWith(`**Skill ${v} pairs with Enterprise 2.7.0 / Community 1.7.1.**`)) ?? '';
+  // RE-POINTED at 1.8.0 (a floor bump to Community 1.8.0): the 2.8.0 measurement (R3, EE v600) and what it did not cover; the
+  // 2.7.0 measurement kept as dated history; Community 1.7.1's report fix moved from What's New to the dated paragraph.
+  const floor = lines.find((l) => l.startsWith(`**Skill ${v} pairs with Enterprise 2.8.0 / Community 1.8.0.**`)) ?? '';
   assert.ok(versions.includes(floor) && floor.length > 1000, 'the floor paragraph sits under Prerequisites › Versions');
-  has('Versions floor paragraph', floor, 'A Community FLOOR BUMP: requires Community >= 1.7.0',
+  has('Versions floor paragraph', floor, 'A Community FLOOR BUMP: requires Community >= 1.8.0',
     'The peer is optional and `npm install -g` does not enforce it', 'AWS and GCP scans below the floor were not driven',
-    'Of these rows, only the `license --plugins` and `scan --host azure` rows have been measured for Enterprise 2.7.0, as above.',
-    // R3 (EE v572): the scan row measured on a tarball packed from 2.7.0's release code; the MCP server and license --status not.
+    'Of these rows, only the `license --plugins` and `scan --host azure` rows have been measured for Enterprise 2.8.0, as above.',
+    // R3 (EE v600): the scan row measured on a tarball packed from 2.8.0's code beside Community 1.7.1; the MCP reading there; what was not.
     '`nsauditor-ai scan --host azure` prints that line and `[EE] Enterprise is installed but FAILED TO LOAD`, writes no compliance report, exits 1 and records `eeLoadError` with `EE_CE_BELOW_FLOOR` in the scan\'s conclusion.',
-    'The MCP server and `license --status` below this floor have not been measured for Enterprise 2.7.0.',
+    'Below the floor, the MCP server is Community\'s: with Community 1.7.1, `get_vulnerabilities` still sends its lookup to NIST under `NSAUDITOR_OFFLINE_ONLY=1`, and the MCP server prints no refusal.',
+    '`license --status` and the MCP server\'s `scan_cloud` rows below this floor have not been measured for Enterprise 2.8.0.',
     'that install has not been measured for this release', 'Install the paired versions, or Community first',
-    'Enterprise 2.7.0 accepts Community 1.7.0 or newer, but the HTML report\'s image fix and the widened link removal are in Community 1.7.1',
+    'Enterprise 2.8.0 accepts Community 1.8.0 or newer, the current Community release',
     'installs anyway (measured for Enterprise 2.1.0), while the air-gap `install.sh` refuses');
   has('Versions', versions, 'the `grc push` command line is Community\'s and needs Community 1.5.0 or newer',
     'with Community 1.3.0 these three read as before, without any warning',
     'the Ping Checker fix and Enterprise\'s hold on a weak TLS version a later scan did not measure are Community 1.6.0\'s',
     'with Community 1.5.0, an unsigned folder cannot be pushed, and MTTR counts such a version closed, as Enterprise 2.5.0 did',
-    'Under Enterprise 2.6.0 and earlier, whose floor was Community 1.3.0,', 'Every Community release Enterprise 2.7.0 accepts has all of these.');
+    'Under Enterprise 2.6.0 and earlier, whose floor was Community 1.3.0,', 'Every Community release Enterprise 2.8.0 accepts has all of these',
+    // MOVED at 1.8.0 from What's New point 3: Community 1.7.1's report fix, its reach and its limit, in the 1.7.1 section's words.
+    'the HTML AI report never loads an image the model wrote (every Community release from 0.1.0 through 1.7.0 rendered one',
+    'a report written earlier still loads it when opened');
   // Quick Start › Claude Code: the marketplace and where it does not reach.
   has('Quick Start › Claude Code', section('### Claude Code'), '/plugin marketplace add nsasoft/nsauditor-ai-agent-skill',
     'A marketplace reaches **Claude Code only**; Claude Desktop accepts skills only as an uploaded zip, and skills do not sync between surfaces');

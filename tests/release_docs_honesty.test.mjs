@@ -198,31 +198,59 @@ test('below the floor: no shipped .md teaches "runs as Community", and README + 
 // bump, kept stderr and eeLoadError but no exit code; it is superseded.) The rows above stay as dated history (each beside its
 // own subject); this leg holds the 2.7.0 measurement in the README's floor paragraph and in SKILL.md's `2.7.0 teaching:`
 // sentence, the unit that teaches the 2.7.0 floor to the agent, and refuses a 2.7.0 attribution of a row it did not measure.
-const LINE_270 = '`[EE] Enterprise 2.7.0 refuses to load: found Community 1.6.0 (resolved, running) in <that copy\'s directory>; Enterprise 2.7.0 '
-  + 'requires >=1.7.0 (EE_CE_BELOW_FLOOR). Fix: upgrade that copy to Community 1.7.0 or newer; for a global install: npm install -g '
+// RE-MEASURED at 1.8.0 (EE 2.8.0, floor Community 1.8.0): R3, 2026-12-17 UTC (record
+// ../audit-evidence-samples/ee-2.2.1/z1/v600/r3/, EE seat v600). A tarball packed from Enterprise 2.8.0's code (a clone with only
+// the version moved), installed in an isolated npm prefix after the registry's Community 1.7.1: `license --plugins` exits 0 and
+// lists only Community's plugins, while its provenance block still reads `2.8.0 (loaded)`; `scan --host azure` prints the
+// guard's line and FAILED TO LOAD, writes no compliance report, exits 1 and records `eeLoadError` EE_CE_BELOW_FLOOR; and the MCP
+// server, Community 1.7.1's, sends a `get_vulnerabilities` lookup under `NSAUDITOR_OFFLINE_ONLY=1` and prints no refusal.
+// `license --status` and the MCP server's `scan_cloud` rows were NOT measured for 2.8.0. The 2.7.0 measurement (above, at
+// 1.7.0) stays in the README as dated history beside its own subject; this leg holds the 2.8.0 measurement in the README's
+// floor paragraph and in SKILL.md's `2.8.0 teaching:` run, and refuses a 2.8.0 attribution of a row it did not measure.
+const LINE_280 = '`[EE] Enterprise 2.8.0 refuses to load: found Community 1.7.1 (resolved, running) in <that copy\'s directory>; Enterprise 2.8.0 '
+  + 'requires >=1.8.0 (EE_CE_BELOW_FLOOR). Fix: upgrade that copy to Community 1.8.0 or newer; for a global install: npm install -g '
   + 'nsauditor-ai@latest`';
-const SUBJECT_270 = 'measured 2026-12-15 on a tarball packed from Enterprise 2.7.0\'s release code, installed in an isolated npm prefix after';
-test('below the 1.7.0 floor: README + SKILL.md teach the measured 2.7.0 rows, on their subject, and say what was not measured', () => {
+const SUBJECT_280 = 'measured 2026-12-17 UTC on a tarball packed from Enterprise 2.8.0\'s code, installed in an isolated npm prefix after';
+const MCP_280 = 'Below the floor, the MCP server is Community\'s: with Community 1.7.1, `get_vulnerabilities` still sends its lookup to NIST '
+  + 'under `NSAUDITOR_OFFLINE_ONLY=1`, and the MCP server prints no refusal';
+const NOT_280 = '`license --status` and the MCP server\'s `scan_cloud` rows below this floor have not been measured for Enterprise 2.8.0';
+test('below the 1.8.0 floor: README + SKILL.md teach the measured 2.8.0 rows, on their subject, and say what was not measured', () => {
   const v = JSON.parse(read('package.json')).version;
   const readme = read('README.md').split('\n').find((l) => l.startsWith(`**Skill ${v} pairs with `)) ?? '';
   const header = read('SKILL.md').split('\n')[17];
-  const t = header.slice(header.indexOf('2.7.0 teaching: '), header.indexOf(' Teach these first: '));
-  for (const [where, s] of [['README.md current floor line', readme], ['SKILL.md 2.7.0 teaching', t]]) {
+  const t = header.slice(header.indexOf('2.8.0 teaching: '), header.indexOf(' 2.7.0 teaching, carried forward: '));
+  for (const [where, s] of [['README.md current floor line', readme], ['SKILL.md 2.8.0 teaching', t]]) {
     assert.ok(s.length > 300, `${where} not found — re-derive this leg's subject`);
-    assert.ok(s.includes(LINE_270), `${where}: the measured 2.7.0 stderr line, as printed`);
-    assert.ok(s.includes(SUBJECT_270), `${where}: the subject the 2.7.0 rows were measured on`);
-    assert.match(s, /Community 1\.6\.0 and, separately, after 1\.3\.0/, `${where} (W-1): the two Community versions it was measured beside`);
-    assert.match(s, /`(?:nsauditor-ai )?license --plugins` exits 0 and lists only Community's plugins, though its provenance block still reads `2\.7\.0 \(loaded\)`/,
+    assert.ok(s.includes(LINE_280), `${where}: the measured 2.8.0 stderr line, as printed`);
+    assert.ok(s.includes(SUBJECT_280), `${where}: the subject the 2.8.0 rows were measured on`);
+    assert.match(s, /installed in an isolated npm prefix after (?:the registry's )?Community 1\.7\.1/, `${where} (W-1): the Community version it was measured beside`);
+    assert.match(s, /`(?:nsauditor-ai )?license --plugins` exits 0 and lists only Community's plugins, though its provenance block still reads `2\.8\.0 \(loaded\)`/,
       `${where}: the measured listing, its exit, and the provenance line that does not show the refusal`);
     assert.match(s, /`(?:nsauditor-ai )?scan --host azure` prints that line and `\[EE\] Enterprise is installed but FAILED TO LOAD`, writes no compliance report, exits 1 and records `eeLoadError` with `EE_CE_BELOW_FLOOR`/,
       `${where}: the measured scan row`);
-    assert.match(s, /The MCP server and `license --status` below this floor have not been measured for Enterprise 2\.7\.0/,
-      `${where}: what the 2.7.0 measurement did not cover is said`);
+    assert.ok(s.includes(MCP_280), `${where}: the measured MCP reading beside Community 1.7.1 (R3's sentence)`);
+    assert.ok(s.includes(NOT_280), `${where}: what the 2.8.0 measurement did not cover is said`);
     assert.doesNotMatch(s, /any Community (?:version )?below the floor/i, `${where} (W-1)`);
     assert.doesNotMatch(s, /packed from Enterprise's code at the floor raise/, `${where}: the superseded pre-measurement subject is back`);
   }
-  assert.ok(readme.includes('Of these rows, only the `license --plugins` and `scan --host azure` rows have been measured for Enterprise 2.7.0, as above.'),
-    'README: the dated rows say which of them was measured for Enterprise 2.7.0');
+  assert.ok(readme.includes('Of these rows, only the `license --plugins` and `scan --host azure` rows have been measured for Enterprise 2.8.0, as above.'),
+    'README: the dated rows say which of them was measured for Enterprise 2.8.0');
+  // the 2.7.0 measurement stays as dated history, beside its own subject and Community versions
+  assert.match(readme, /Enterprise 2\.7\.0, whose floor was Community 1\.7\.0, showed the same `license --plugins` and `scan --host azure` rows beside Community 1\.6\.0 and, separately, 1\.3\.0 \(measured 2026-12-15 on a tarball packed from Enterprise 2\.7\.0's release code\)/,
+    'README: the 2.7.0 measurement, dated, on its subject');
+});
+
+// The 1.8.0 CHANGELOG entry, which the README links, states R3's 2.8.0 rows as the two surfaces do (the 1.7.0 entry's C1 rule).
+test('the 1.8.0 CHANGELOG entry states the measured 2.8.0 below-floor rows and what was not measured', () => {
+  const cl = read('CHANGELOG.md');
+  const a = cl.search(/^## 1\.8\.0 /m); const b = cl.indexOf('\n## ', a + 1);
+  assert.ok(a >= 0, 'the 1.8.0 CHANGELOG entry is missing');
+  const e = cl.slice(a, b < 0 ? undefined : b).replace(/\s+/g, ' ');
+  assert.match(e, /`scan --host azure` printing the guard's line and `\[EE\] Enterprise is installed but FAILED TO LOAD`, writing no compliance report, exiting 1 and recording `eeLoadError` with `EE_CE_BELOW_FLOOR`/);
+  assert.match(e, /`license --plugins` exiting 0 and listing only Community's plugins, though its provenance block still reads `2\.8\.0 \(loaded\)`/);
+  assert.ok(e.includes(SUBJECT_280), 'the 1.8.0 entry names the subject the rows were measured on');
+  assert.ok(e.includes(`${MCP_280}.`), 'the 1.8.0 entry carries R3\'s MCP sentence');
+  assert.ok(e.includes(NOT_280), 'the 1.8.0 entry says what was not measured');
 });
 
 // C1 (architect [829dcc] on 74b35c6): the CHANGELOG 1.7.0 entry, which the README links, states R3's rows as the two surfaces
