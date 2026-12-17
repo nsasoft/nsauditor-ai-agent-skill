@@ -50,7 +50,7 @@
     ".claude-plugin/"
   ],
   "peerDependencies": {
-    "nsauditor-ai": ">=1.7.0"
+    "nsauditor-ai": ">=1.8.0"
   },
   "peerDependenciesMeta": {
     "nsauditor-ai": {
