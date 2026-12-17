@@ -401,7 +401,7 @@ User wants to...
    `nginx:nginx` and vsftpd as `beasts:vsftpd` (the guide above: `f5:nginx`, `vsftpd_project:vsftpd`); retry with the other spelling.
    A non-empty result can be partial until every other NVD name of the product is queried too: for example
    `f5:nginx_open_source`, `oracle:mysql_server`, `redislabs:redis`, `microsoft:internet_information_server`; the full list
-   per product is `alsoFiledAs` in Community's `utils/cpe.mjs` (`CPE_MAP`, from the Community release after 1.7.1)
+   per product is `alsoFiledAs` in Community's `utils/cpe.mjs` (`CPE_MAP`, from Community 1.8.0)
 3. NVD API rate limits apply — wait and retry if rate-limited
 4. Not all software has NVD entries; absence ≠ safety
 
