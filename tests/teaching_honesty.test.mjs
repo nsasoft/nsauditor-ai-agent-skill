@@ -468,21 +468,30 @@ const R13 = 'A finding on a port, region or producer a scan did not measure is n
 // re-pointed to it; item (c) keeps 2.3.0's floor teaching as dated history. R is followed by one `2.8.0 teaching:` sentence run
 // (the store default, the multi-name lookup's new findings and the 2.8.0 below-floor measurement, R3 of EE v600), then the
 // `2.7.0 teaching, carried forward:` sentence (banner_not_identified), then "Teach these first".
-const R = 'Node.js 24.24.0 or newer is the supported runtime, and Enterprise 2.8.0 declares Community 1.8.0 or newer as its peer, r'
+const R280 = 'Node.js 24.24.0 or newer is the supported runtime, and Enterprise 2.8.0 declares Community 1.8.0 or newer as its peer, r'
   + 'aised from 1.7.0. A scan\'s CVE matching reads a local NVD store by default: the scan sends a product\'s name and version '
   + 'to NIST only when `NSAUDITOR_NVD_ONLINE=1` is set, and a product the store does not answer gets a coverage gap instead o'
   + 'f an online lookup. `feed sync` builds the store from NVD\'s year files, keeps it current from the NVD API, and downloads'
-  + ' the KEV and EPSS files a scan reads. `feed bundle --out-dir` carries the files of your own synced store to an isolated host, and `f'
-  + 'eed import` checks each file against the carrier\'s manifest before the store is touched. The store is one SQLite file, a'
-  + 'nd the current NVD year\'s file imports. The CVE lookup asks every name Community\'s CPE table lists for a product, includ'
-  + 'ing the vendors `f5`, `vsftpd_project` and `bftpd_project` for nginx, vsftpd and bftpd, and merges the answers by CVE id'
-  + '; if any name\'s online lookup fails, the service gets a coverage gap instead of a partial list. The MCP tool `get_vulner'
-  + 'abilities` is separate: it asks NIST whenever an assistant calls it, and with Community 1.8.0 or newer `NSAUDITOR_OFFLIN'
-  + 'E_ONLY=1` stops it before any request.';
+  + ' the KEV and EPSS files a scan reads. `feed bundle --out-dir` carries the files of your own synced store to an isolated '
+  + 'host, and `feed import` checks each file against the carrier\'s manifest before the store is touched. The store is one SQ'
+  + 'Lite file, and the current NVD year\'s file imports. The CVE lookup asks every name Community\'s CPE table lists for a pro'
+  + 'duct, including the vendors `f5`, `vsftpd_project` and `bftpd_project` for nginx, vsftpd and bftpd, and merges the answe'
+  + 'rs by CVE id; if any name\'s online lookup fails, the service gets a coverage gap instead of a partial list. The MCP tool'
+  + ' `get_vulnerabilities` is separate: it asks NIST whenever an assistant calls it, and with Community 1.8.0 or newer `NSAU'
+  + 'DITOR_OFFLINE_ONLY=1` stops it before any request.';
 const T = 'A scan\'s CVE matching reads a local NVD store by default (`feed sync` builds it; a scan asks NIST only with `NSAUDITOR_N'
   + 'VD_ONLINE=1`), the CVE lookup asks each name the CPE table lists for a product, and the Community peer floor raised to 1'
   + '.8.0';
-const R_EE = '2.8.0'; // the Enterprise release R describes
+const R = 'Node.js 24.24.0 or newer is the supported runtime, and Enterprise 2.8.1 declares Community 1.8.0 or newer as its peer, u'
+  + 'nchanged from 2.8.0. For a program Community\'s CPE table maps, a service version the scan did not read is no version: a '
+  + 'version field that does not begin with a digit (after an optional `v`), such as the `Unknown` a probe writes for a bare '
+  + '`Server: nginx`, gets the `no_version_detected` coverage gap and no CVE lookup, with Community 1.8.0 or 1.8.1, and the l'
+  + 'ocal NVD store refuses a query for such a version instead of matching it inside every range. With Community 1.8.0, a ser'
+  + 'vice named `constructor` or `__proto__` reads `cpe_map_miss` instead of getting a CPE built from JavaScript\'s object pro'
+  + 'totype.';
+const R280_NOTE = 'Re-adjudicated at 2.8.1, clause by clause: every clause holds of Enterprise 2.8.1 with Community 1.8.0 or 1.8.1 except t'
+  + 'he peer clause, which names Enterprise 2.8.0: Enterprise 2.8.1 declares the same floor, Community 1.8.0 or newer.';
+const R_EE = '2.8.1'; // the Enterprise release R describes
 // R270 (2.7.0) — superseded as headline at 1.8.0; kept byte for byte on the Prior: 1.7.0 line, with R270_NOTE after it.
 const R270 = 'Node.js 24.24.0 or newer is the supported runtime, and Enterprise 2.7.0 declares Community 1.7.0 or newer as its peer, r'
   + 'aised from 1.3.0. A service that answered, where the scan identified no product in what it collected, now gets a coverag'
@@ -632,14 +641,24 @@ test('the headline carries the register R verbatim, once, scoped to the Enterpri
   // exact: R in bold, one space, that sentence (no second bold run inside it), one space, "Teach these first: ".
   // RE-POINTED at 1.8.0: the `2.8.0 teaching:` run follows R, then the `2.7.0 teaching, carried forward:` sentence; still
   // no second bold run between R and "Teach these first".
-  const lead = `— **${R_EE}: ${R}** `;
-  assert.ok(h.includes(`${lead}${R_EE} teaching: `), 'R is the headline itself, in bold, followed by the 2.8.0 teaching sentence');
+  // RE-POINTED at Enterprise 2.8.1 (the skill stays 1.8.0, no skill release; EE architect [315f7e] Q4): R (2.8.1) in bold,
+  // one space, the `2.8.1 teaching:` sentence; then the 2.8.0 register the published 1.8.0 header carries, `**2.8.0: R280**`,
+  // followed by R280_NOTE and the `2.8.0 teaching:` run; then the 2.7.0 teaching, carried forward. Those two bold runs and no
+  // other stand before "Teach these first".
+  const lead = `— **${R_EE}: ${R}** ${R_EE} teaching: `;
+  assert.ok(h.includes(lead), 'R is the headline itself, in bold, followed by the 2.8.1 teaching sentence');
   const after = h.slice(h.indexOf(lead) + lead.length);
   const k = after.indexOf(' Teach these first: ');
-  assert.ok(k > 0 && !after.slice(0, k).includes('**'), 'the teaching sentences, and nothing else, stand between R and "Teach these first"');
+  const rec = ` **2.8.0: ${R280}** ${R280_NOTE} 2.8.0 teaching: `;
+  const r = after.indexOf(rec);
+  assert.ok(k > 0 && r > 0 && r < k, 'the 2.8.0 register, its note and the 2.8.0 teaching follow the 2.8.1 teaching, before "Teach these first"');
+  assert.ok(!after.slice(0, r).includes('**') && !after.slice(r + rec.length, k).includes('**'),
+    'the teaching sentences, and nothing else, stand around the 2.8.0 register run, between R and "Teach these first"');
   const carried = after.indexOf(' 2.7.0 teaching, carried forward: ');
-  assert.ok(carried > 0 && carried < k, 'the 2.7.0 teaching, carried forward, follows the 2.8.0 teaching and precedes "Teach these first"');
+  assert.ok(carried > r && carried < k, 'the 2.7.0 teaching, carried forward, follows the 2.8.0 teaching and precedes "Teach these first"');
   assert.equal(occurrences(read('SKILL.md'), R), 1, 'R is written once in SKILL.md, history included');
+  assert.equal(occurrences(read('SKILL.md'), R280), 1, 'R280 is written once in SKILL.md, in the current header (the skill is still 1.8.0)');
+  assert.equal(occurrences(h, R280_NOTE), 1, 'the R280 note is written once, after R280');
   assert.equal(occurrences(read('SKILL.md'), R13), 1, 'the 1.3.0 register is written once in SKILL.md');
   assert.equal(occurrences(h, R13), 1, 'the 1.3.0 register is still true, so it stays in the CURRENT header, once');
 });
@@ -934,8 +953,8 @@ test('2.7.0 RECORD (superseded as headline at 1.8.0): R270 stands once, on the P
 // says what that measurement did not cover. The 2.7.0 gap-class teaching is carried forward after it. Each clause is pinned.
 test('the 2.8.0 teaching reads the store-default gap as not checked, teaches the measured 2.8.0 below-floor rows and their limit, and carries banner_not_identified forward', () => {
   const h = currentHeader();
-  const i = h.indexOf(`**${R_EE}: ${R}** ${R_EE} teaching: `);
-  assert.ok(i >= 0, 'positive control: the 2.8.0 teaching follows R');
+  const i = h.indexOf(`**2.8.0: ${R280}** ${R280_NOTE} 2.8.0 teaching: `);
+  assert.ok(i >= 0, 'positive control: the 2.8.0 teaching follows R280 and its note');
   const j = h.indexOf(' 2.7.0 teaching, carried forward: ', i);
   const k = h.indexOf(' Teach these first: ', i);
   assert.ok(j > i && k > j, 'positive control: the carried-forward 2.7.0 teaching sits between the 2.8.0 teaching and "Teach these first"');
