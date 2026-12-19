@@ -482,16 +482,13 @@ const R280 = 'Node.js 24.24.0 or newer is the supported runtime, and Enterprise 
 const T = 'A scan\'s CVE matching reads a local NVD store by default (`feed sync` builds it; a scan asks NIST only with `NSAUDITOR_N'
   + 'VD_ONLINE=1`), the CVE lookup asks each name the CPE table lists for a product, and the Community peer floor raised to 1'
   + '.8.0';
-const R = 'Node.js 24.24.0 or newer is the supported runtime, and Enterprise 2.8.1 declares Community 1.8.0 or newer as its peer, u'
-  + 'nchanged from 2.8.0. For a program Community\'s CPE table maps, a service version the scan did not read is no version: a '
-  + 'version field that does not begin with a digit (after an optional `v`), such as the `Unknown` a probe writes for a bare '
-  + '`Server: nginx`, gets the `no_version_detected` coverage gap and no CVE lookup, with Community 1.8.0 or 1.8.1, and the l'
-  + 'ocal NVD store refuses a query for such a version instead of matching it inside every range. With Community 1.8.0, a ser'
-  + 'vice named `constructor` or `__proto__` reads `cpe_map_miss` instead of getting a CPE built from JavaScript\'s object pro'
-  + 'totype.';
+const R = 'Node.js 24.24.0 or newer is the supported runtime, and Enterprise 2.9.0 declares Community 1.8.0 or newer as its peer, u'
+  + 'nchanged from 2.8.1. A control that reads CVE findings no longer reads PASS when the scan recorded a service on the host'
+  + ' that got no CVE lookup: it reads PARTIAL and names the service, and the drift file, the reports and the GRC push carry '
+  + 'that reason.';
 const R280_NOTE = 'Re-adjudicated at 2.8.1, clause by clause: every clause holds of Enterprise 2.8.1 with Community 1.8.0 or 1.8.1 except t'
   + 'he peer clause, which names Enterprise 2.8.0: Enterprise 2.8.1 declares the same floor, Community 1.8.0 or newer.';
-const R_EE = '2.8.1'; // the Enterprise release R describes
+const R_EE = '2.9.0'; // the Enterprise release R describes
 // R270 (2.7.0) — superseded as headline at 1.8.0; kept byte for byte on the Prior: 1.7.0 line, with R270_NOTE after it.
 const R270 = 'Node.js 24.24.0 or newer is the supported runtime, and Enterprise 2.7.0 declares Community 1.7.0 or newer as its peer, r'
   + 'aised from 1.3.0. A service that answered, where the scan identified no product in what it collected, now gets a coverag'
@@ -645,13 +642,15 @@ test('the headline carries the register R verbatim, once, scoped to the Enterpri
   // one space, the `2.8.1 teaching:` sentence; then the 2.8.0 register the published 1.8.0 header carries, `**2.8.0: R280**`,
   // followed by R280_NOTE and the `2.8.0 teaching:` run; then the 2.7.0 teaching, carried forward. Those two bold runs and no
   // other stand before "Teach these first".
+  // RE-POINTED at Enterprise 2.9.0 (the skill stays 1.8.0, no skill release with 2.9.0 either): R (2.9.0) and the
+  // `2.9.0 teaching:` sentence replace R (2.8.1) and its teaching, which the skill never shipped; the 2.8.0 run is unchanged.
   const lead = `— **${R_EE}: ${R}** ${R_EE} teaching: `;
-  assert.ok(h.includes(lead), 'R is the headline itself, in bold, followed by the 2.8.1 teaching sentence');
+  assert.ok(h.includes(lead), 'R is the headline itself, in bold, followed by the 2.9.0 teaching sentence');
   const after = h.slice(h.indexOf(lead) + lead.length);
   const k = after.indexOf(' Teach these first: ');
   const rec = ` **2.8.0: ${R280}** ${R280_NOTE} 2.8.0 teaching: `;
   const r = after.indexOf(rec);
-  assert.ok(k > 0 && r > 0 && r < k, 'the 2.8.0 register, its note and the 2.8.0 teaching follow the 2.8.1 teaching, before "Teach these first"');
+  assert.ok(k > 0 && r > 0 && r < k, 'the 2.8.0 register, its note and the 2.8.0 teaching follow the 2.9.0 teaching, before "Teach these first"');
   assert.ok(!after.slice(0, r).includes('**') && !after.slice(r + rec.length, k).includes('**'),
     'the teaching sentences, and nothing else, stand around the 2.8.0 register run, between R and "Teach these first"');
   const carried = after.indexOf(' 2.7.0 teaching, carried forward: ');

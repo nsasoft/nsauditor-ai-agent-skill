@@ -6,12 +6,15 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
 
 ## Unreleased
 
-- **SKILL.md's header reads Enterprise 2.8.1 (a local edit; no skill release with Enterprise 2.8.1, and the published 1.8.0 is unchanged).**
-  The header opens with the Enterprise 2.8.1 register and a `2.8.1 teaching:` sentence that reads `[COVERAGE GAP] no_version_detected`
-  as a service whose version the scan did not read: not checked, never "no known CVEs", and a CVE-reading control's PASS on that host
-  means no CVE finding was produced. The 2.8.0 register stays in the header, followed by its re-adjudication note and the 2.8.0
-  teaching; the derived `ee-version` region reads 2.8.1. `tests/teaching_honesty.test.mjs` generates R (2.8.1), R280 and R280_NOTE
-  from Enterprise's `tests/support/headline_register.js`.
+- **SKILL.md's header reads Enterprise 2.9.0 (a local edit; no skill release with Enterprise 2.8.1 or 2.9.0, and the published 1.8.0 is unchanged).**
+  The header opens with the Enterprise 2.9.0 register and a `2.9.0 teaching:` sentence: a CVE-reading control that reads PARTIAL
+  and carries `cveLookupNotRun` was not shown to pass, and each entry names a service that got no CVE lookup and its class; a
+  FAIL → PARTIAL move the drift file lists under `toPass` is not a pass; `[COVERAGE GAP] no_version_detected` is a service whose
+  version the scan did not read, the one class a rescan can clear; a service on which the scan identified no product and that sent
+  no banner gets no record, so a CVE-reading control can still read PASS beside it. The 2.8.1 register and its teaching, which the
+  skill never shipped, are replaced, not kept. The 2.8.0 register stays in the header, followed by its re-adjudication note and the
+  2.8.0 teaching; the derived `ee-version` region reads 2.9.0. `tests/teaching_honesty.test.mjs` carries R (2.9.0), R280 and
+  R280_NOTE as literals equal to Enterprise's `tests/support/headline_register.js`.
 
 ## 1.8.0 (2026-12-17) — Enterprise 2.8.0 / Community 1.8.0: A scan's CVE matching reads a local NVD store by default (`feed sync` builds it; a scan asks NIST only with `NSAUDITOR_NVD_ONLINE=1`), the CVE lookup asks each name the CPE table lists for a product, and the Community peer floor raised to 1.8.0
 
