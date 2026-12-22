@@ -4,17 +4,24 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
 
 ---
 
-## Unreleased
+## 1.8.1 (⏳ PRE-PUBLISH — opened 2026-12-21, NOT YET ON npm) — Enterprise 2.10.0 / Community 1.8.2: An open TCP port that sent nothing and was not identified keeps a CVE-reading control from reading PASS, an LLMNR or UPnP row with no answer from an IPv4 target no longer does, and PCI DSS 10.6.1 no longer reads PASS; the Community peer floor unchanged at 1.8.0
 
-- **SKILL.md's header reads Enterprise 2.10.0 (a local edit; no skill release with Enterprise 2.8.1, 2.9.0 or 2.10.0, and the published 1.8.0 is unchanged).**
-  The header opens with the Enterprise 2.10.0 register and a `2.10.0 teaching:` sentence: a CVE-reading control that reads PARTIAL
-  and carries `cveLookupNotRun` was not shown to pass; a record with `openWithoutBanner: true` is an open TCP port that sent no
-  banner and that the scan did not identify, while an open, unidentified UDP port still gets no record; a record marked
-  `noAnswer: true` moves no compliance control; `[COVERAGE GAP] no_version_detected` is the one class a rescan can clear; and PCI
-  DSS 10.6.1 at PARTIAL means the scan read no clock. The 2.8.1 and 2.9.0 registers and their teaching, which the skill never
-  shipped, are replaced, not kept. The 2.8.0 register stays in the header, followed by its re-adjudication note and the 2.8.0
-  teaching; the derived `ee-version` region reads 2.10.0. `tests/teaching_honesty.test.mjs` carries R (2.10.0), R280 and
-  R280_NOTE as literals equal to Enterprise's `tests/support/headline_register.js`.
+Paired with **Enterprise 2.10.0 / Community 1.8.2**. Requires Community >= 1.8.0, unchanged from 1.8.0; Node.js 24.24.0 or
+newer. No skill was released with Enterprise 2.8.1 or 2.9.0; this one teaches what they and 2.10.0 changed. PATCH: teaching
+and figures only; the installer, the commands and the peer floor are unchanged.
+
+- **The header opens with the Enterprise 2.10.0 register and a `2.10.0 teaching:` sentence.** A CVE-reading control that reads
+  PARTIAL and carries `cveLookupNotRun` was not shown to pass; a record with `openWithoutBanner: true` is an open TCP port that
+  sent no banner and that the scan did not identify, and it goes once a scan measures the port closed, or identifies a product or
+  reads a banner on a TCP row of that port; an open, unidentified UDP port still gets no record; a record marked `noAnswer: true`
+  moves no compliance control; `[COVERAGE GAP] no_version_detected` clears only once the scan reads the version; and PCI DSS
+  10.6.1 at PARTIAL means the scan read no clock.
+- **The PCI DSS figures read 18 covered, 10 partial and 44 out of scope (`references/plugins.md`), as Enterprise 2.10.0 ships
+  them.** 1.8.0 said 19, 9 and 44; the control that moved is 10.6.1.
+- **The Enterprise 2.8.0 register moves to a `Prior: 1.8.0` line**, with its re-adjudication note. Its teaching stays in the
+  header, carried forward.
+- **The README's What's New and Versions paragraphs state the Enterprise 2.10.0 pairing**, with the below-floor rows measured for it
+  (`license --plugins` and `scan --host azure` beside Community 1.7.1) and what was not measured.
 
 ## 1.8.0 (2026-12-17) — Enterprise 2.8.0 / Community 1.8.0: A scan's CVE matching reads a local NVD store by default (`feed sync` builds it; a scan asks NIST only with `NSAUDITOR_NVD_ONLINE=1`), the CVE lookup asks each name the CPE table lists for a product, and the Community peer floor raised to 1.8.0
 

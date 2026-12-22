@@ -479,9 +479,11 @@ const R280 = 'Node.js 24.24.0 or newer is the supported runtime, and Enterprise 
   + 'rs by CVE id; if any name\'s online lookup fails, the service gets a coverage gap instead of a partial list. The MCP tool'
   + ' `get_vulnerabilities` is separate: it asks NIST whenever an assistant calls it, and with Community 1.8.0 or newer `NSAU'
   + 'DITOR_OFFLINE_ONLY=1` stops it before any request.';
-const T = 'A scan\'s CVE matching reads a local NVD store by default (`feed sync` builds it; a scan asks NIST only with `NSAUDITOR_N'
+const T280 = 'A scan\'s CVE matching reads a local NVD store by default (`feed sync` builds it; a scan asks NIST only with `NSAUDITOR_N'
   + 'VD_ONLINE=1`), the CVE lookup asks each name the CPE table lists for a product, and the Community peer floor raised to 1'
   + '.8.0';
+// T (2.10.0), byte-equal to Enterprise's tests/support/headline_register.js: heads the CHANGELOG § 1.8.1. T280 heads § 1.8.0.
+const T = 'An open TCP port that sent nothing and was not identified keeps a CVE-reading control from reading PASS, an LLMNR or UPnP row with no answer from an IPv4 target no longer does, and PCI DSS 10.6.1 no longer reads PASS; the Community peer floor unchanged at 1.8.0';
 const R = 'Node.js 24.24.0 or newer is the supported runtime, and Enterprise 2.10.0 declares Community 1.8.0 or newer as its peer'
   + ', unchanged from 2.9.0. A TCP port the scan recorded open, with no banner and no product identified, now keeps a contr'
   + 'ol that reads CVE findings from reading PASS; an LLMNR or UPnP row the scan recorded with no answer from an IPv4 targe'
@@ -651,17 +653,19 @@ test('the headline carries the register R verbatim, once, scoped to the Enterpri
   const lead = `— **${R_EE}: ${R}** ${R_EE} teaching: `;
   assert.ok(h.includes(lead), 'R is the headline itself, in bold, followed by the 2.10.0 teaching sentence');
   const after = h.slice(h.indexOf(lead) + lead.length);
+  // RE-POINTED at 1.8.1 (released with Enterprise 2.10.0): R280 and its note moved to the Prior: 1.8.0 line; the header keeps the
+  // 2.8.0 teaching, carried forward, between the 2.10.0 teaching and the 2.7.0 teaching, with no second bold run.
   const k = after.indexOf(' Teach these first: ');
-  const rec = ` **2.8.0: ${R280}** ${R280_NOTE} 2.8.0 teaching: `;
-  const r = after.indexOf(rec);
-  assert.ok(k > 0 && r > 0 && r < k, 'the 2.8.0 register, its note and the 2.8.0 teaching follow the 2.10.0 teaching, before "Teach these first"');
-  assert.ok(!after.slice(0, r).includes('**') && !after.slice(r + rec.length, k).includes('**'),
-    'the teaching sentences, and nothing else, stand around the 2.8.0 register run, between R and "Teach these first"');
+  const r = after.indexOf(' 2.8.0 teaching, carried forward: ');
+  assert.ok(k > 0 && r > 0 && r < k, 'the 2.8.0 teaching, carried forward, follows the 2.10.0 teaching, before "Teach these first"');
+  assert.ok(!after.slice(0, k).includes('**'), 'the teaching sentences, and nothing else, stand between R and "Teach these first"');
   const carried = after.indexOf(' 2.7.0 teaching, carried forward: ');
   assert.ok(carried > r && carried < k, 'the 2.7.0 teaching, carried forward, follows the 2.8.0 teaching and precedes "Teach these first"');
   assert.equal(occurrences(read('SKILL.md'), R), 1, 'R is written once in SKILL.md, history included');
-  assert.equal(occurrences(read('SKILL.md'), R280), 1, 'R280 is written once in SKILL.md, in the current header (the skill is still 1.8.0)');
-  assert.equal(occurrences(h, R280_NOTE), 1, 'the R280 note is written once, after R280');
+  assert.equal(occurrences(read('SKILL.md'), R280), 1, 'R280 is written once in SKILL.md, on the Prior: 1.8.0 line');
+  // C3 (EE architect [5abd32] on c9fdea8): a rescan can clear no_version_detected AND the open-port record; the header says both.
+  assert.ok(after.slice(0, r).includes('which goes once a scan measures the port closed, or identifies a product or reads a banner on a TCP row of that port'), 'what clears an openWithoutBanner record');
+  assert.ok(!after.slice(0, r).includes('the one class a rescan can clear'), 'no "one class a rescan can clear" beside the open-port record');
   assert.equal(occurrences(read('SKILL.md'), R13), 1, 'the 1.3.0 register is written once in SKILL.md');
   assert.equal(occurrences(h, R13), 1, 'the 1.3.0 register is still true, so it stays in the CURRENT header, once');
 });
@@ -942,12 +946,30 @@ test('2.7.0 RECORD (superseded as headline at 1.8.0): R270 stands once, on the P
   assert.ok(prior[0].includes(`**2.7.0: ${R270}** ${R270_NOTE} `), 'the note follows the record, after one space');
   assert.doesNotMatch(prior[0], /every clause holds of Enterprise 2\.8\.0 and Community 1\.8\.0(?! except the peer clause)/,
     'no blanket "every clause holds" over the peer clause, which no longer holds of Enterprise 2.8.0');
-  const h = lines.findIndex((l) => l.startsWith('> **Version:**'));
+  // RE-POINTED at 1.8.1: Prior: 1.8.0 now opens the history block; Prior: 1.7.0 follows it after a blank quote line.
+  const h = lines.findIndex((l) => l.startsWith('> **Prior: 1.8.0**'));
   assert.ok(h >= 0 && lines[h + 1] === '>' && lines[h + 2] === prior[0],
-    'the Prior: 1.7.0 line opens the history block, right after the current header and a blank quote line');
+    'the Prior: 1.7.0 line follows the Prior: 1.8.0 line and a blank quote line');
   const cl = read('CHANGELOG.md');
   assert.equal(occurrences(cl, T270), 1, 'the 1.7.0 CHANGELOG heading keeps its short form, once');
   assert.ok((cl.split('\n').find((l) => l.startsWith('## 1.7.0 ')) ?? '').endsWith(`: ${T270}`), 'T270 stays on the 1.7.0 heading');
+});
+
+test('2.8.0 RECORD (superseded as headline at 1.8.1): R280 stands once, on the Prior: 1.8.0 line with R280_NOTE after it, never in the current header', () => {
+  const s = read('SKILL.md');
+  const lines = s.split('\n');
+  const prior = lines.filter((l) => l.startsWith('> **Prior: 1.8.0**'));
+  assert.equal(prior.length, 1, 'the Prior: 1.8.0 line is missing');
+  assert.ok(prior[0].startsWith(`> **Prior: 1.8.0** (post-EE-2.8.0 · **requires CE ≥ 1.8.0**) — **2.8.0: ${R280}** ${R280_NOTE} `),
+    'the Prior: 1.8.0 line names its release and floor, then carries R280 verbatim, in bold, and its note');
+  assert.equal(occurrences(s, R280), 1, 'R280 is written once in SKILL.md');
+  assert.equal(occurrences(currentHeader(), R280), 0, 'R280 is superseded as headline, so never in the current header');
+  const h = lines.findIndex((l) => l.startsWith('> **Version:**'));
+  assert.ok(h >= 0 && lines[h + 1] === '>' && lines[h + 2] === prior[0], 'the Prior: 1.8.0 line opens the history block');
+  const cl = read('CHANGELOG.md').split('\n');
+  assert.ok(cl.some((l) => l.startsWith('## 1.8.0 (2026-12-17) ') && l.endsWith(`: ${T280}`)), 'the 1.8.0 CHANGELOG heading keeps its date and its short form');
+  // The release this skill ships with heads the CHANGELOG, and nothing is left under Unreleased.
+  assert.equal(cl.some((l) => /^## Unreleased/.test(l)), false, 'the Unreleased entry moved into 1.8.1');
 });
 
 // 1.8.0 (EE 2.8.0 with Community 1.8.0): the `2.8.0 teaching:` run after R teaches the store default and how to read its gap,
@@ -956,8 +978,8 @@ test('2.7.0 RECORD (superseded as headline at 1.8.0): R270 stands once, on the P
 // says what that measurement did not cover. The 2.7.0 gap-class teaching is carried forward after it. Each clause is pinned.
 test('the 2.8.0 teaching reads the store-default gap as not checked, teaches the measured 2.8.0 below-floor rows and their limit, and carries banner_not_identified forward', () => {
   const h = currentHeader();
-  const i = h.indexOf(`**2.8.0: ${R280}** ${R280_NOTE} 2.8.0 teaching: `);
-  assert.ok(i >= 0, 'positive control: the 2.8.0 teaching follows R280 and its note');
+  const i = h.indexOf(' 2.8.0 teaching, carried forward: ');
+  assert.ok(i >= 0, 'positive control: the header carries the 2.8.0 teaching forward');
   const j = h.indexOf(' 2.7.0 teaching, carried forward: ', i);
   const k = h.indexOf(' Teach these first: ', i);
   assert.ok(j > i && k > j, 'positive control: the carried-forward 2.7.0 teaching sits between the 2.8.0 teaching and "Teach these first"');
