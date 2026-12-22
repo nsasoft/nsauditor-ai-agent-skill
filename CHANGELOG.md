@@ -4,7 +4,7 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
 
 ---
 
-## 1.8.1 (⏳ PRE-PUBLISH — opened 2026-12-21, NOT YET ON npm) — Enterprise 2.10.0 / Community 1.8.2: An open TCP port that sent nothing and was not identified keeps a CVE-reading control from reading PASS, an LLMNR or UPnP row with no answer from an IPv4 target no longer does, and PCI DSS 10.6.1 no longer reads PASS; the Community peer floor unchanged at 1.8.0
+## 1.8.1 (2026-12-21) — Enterprise 2.10.0 / Community 1.8.2: An open TCP port that sent nothing and was not identified keeps a CVE-reading control from reading PASS, an LLMNR or UPnP row with no answer from an IPv4 target no longer does, and PCI DSS 10.6.1 no longer reads PASS; the Community peer floor unchanged at 1.8.0
 
 Paired with **Enterprise 2.10.0 / Community 1.8.2**. Requires Community >= 1.8.0, unchanged from 1.8.0; Node.js 24.24.0 or
 newer. No skill was released with Enterprise 2.8.1 or 2.9.0; this one teaches what they and 2.10.0 changed. PATCH: teaching

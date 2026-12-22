@@ -32,7 +32,7 @@ This package provides **knowledge about** NSAuditor AI: when an AI agent loads i
 
 ## What's New
 
-**1.8.1** (⏳ PRE-PUBLISH — opened 2026-12-21, NOT YET ON npm) — paired with **Enterprise 2.10.0 / Community 1.8.2**. Requires Community >= 1.8.0, unchanged from 1.8.0; Node.js 24.24.0 or newer. What Enterprise does below that floor is under [Versions](#versions). The skill teaches Enterprise 2.9.0 and 2.10.0, which 1.8.0 does not:
+**1.8.1** (2026-12-21) — paired with **Enterprise 2.10.0 / Community 1.8.2**. Requires Community >= 1.8.0, unchanged from 1.8.0; Node.js 24.24.0 or newer. What Enterprise does below that floor is under [Versions](#versions). The skill teaches Enterprise 2.9.0 and 2.10.0, which 1.8.0 does not:
 
 1. **A CVE-reading control that reads PARTIAL and carries `cveLookupNotRun` was not shown to pass (Enterprise 2.9.0 and 2.10.0).** Each entry names a service that got no CVE lookup, and from 2.10.0 that includes a TCP port the scan recorded open, with no banner and no product identified. The skill teaches an agent to read such a service as not checked, never as "no known CVEs" and never as fixed. An open, unidentified UDP port with no banner still gets no record, so such a control can still read PASS beside one.
 2. **PCI DSS 10.6.1 (time synchronization) no longer reads PASS (Enterprise 2.10.0).** The scan reads no clock, so it reads PARTIAL where the scan finds nothing that fails it, and the report carries a manual procedure. The PCI DSS matrix is 18 covered, 10 partial and 44 out of scope, where skill 1.8.0 said 19, 9 and 44.
