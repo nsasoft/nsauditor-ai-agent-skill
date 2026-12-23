@@ -6,8 +6,8 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
 
 ## Unreleased
 
-- **The CIS Controls v8 figures in `SKILL.md` read 13 covered, 27 partial and 113 out of scope**, as the next Enterprise release
-  ships them; 1.8.1 said 17, 23 and 113. Safeguards 6.3, 7.6, 11.4 and 13.1 moved from covered to partial.
+- **The CIS Controls v8 figures in `SKILL.md` read 12 covered, 28 partial and 113 out of scope**, as the next Enterprise release
+  ships them; 1.8.1 said 17, 23 and 113. Safeguards 6.3, 6.5, 7.6, 11.4 and 13.1 moved from covered to partial.
 
 ## 1.8.1 (2026-12-21) — Enterprise 2.10.0 / Community 1.8.2: An open TCP port that sent nothing and was not identified keeps a CVE-reading control from reading PASS, an LLMNR or UPnP row with no answer from an IPv4 target no longer does, and PCI DSS 10.6.1 no longer reads PASS; the Community peer floor unchanged at 1.8.0
 
