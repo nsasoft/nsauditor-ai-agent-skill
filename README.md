@@ -32,7 +32,7 @@ This package provides **knowledge about** NSAuditor AI: when an AI agent loads i
 
 ## What's New
 
-**1.8.2** (⏳ PRE-PUBLISH — opened 2026-12-23, NOT YET ON npm) — paired with **Enterprise 2.11.0 / Community 1.8.2**. Requires Community >= 1.8.0, unchanged from 1.8.1; Node.js 24.24.0 or newer. What Enterprise does below that floor is under [Versions](#versions). The skill teaches Enterprise 2.11.0, which 1.8.1 does not:
+**1.8.2** (2026-12-23) — paired with **Enterprise 2.11.0 / Community 1.8.2**. Requires Community >= 1.8.0, unchanged from 1.8.1; Node.js 24.24.0 or newer. What Enterprise does below that floor is under [Versions](#versions). The skill teaches Enterprise 2.11.0, which 1.8.1 does not:
 
 1. **An AWS account with no visible CloudTrail trail fails the logging controls, and sixteen controls that one scan cannot attest read PARTIAL, not PASS (Enterprise 2.11.0).** The skill teaches an agent to have an operator whose earlier report passed a logging control re-run the scan, and to read a PASS that became PARTIAL after the upgrade as the changed mapping, not as a regression. The figures move with them: SOC 2 9 covered, 5 partial and 37 out of scope; NIST CSF 2.0 12, 11 and 83; PCI DSS 10, 18 and 44; ISO/IEC 27001:2022 16, 15 and 62; CIS Controls v8 12, 28 and 113.
 2. **An S3 setting the scan could not read is an evidence gap, never a clean bucket (Enterprise 2.11.0).** The skill teaches an agent to give the operator the permission the row names, and that a finding cleared by the account-level Public Access Block can return in a scan where that read fails.

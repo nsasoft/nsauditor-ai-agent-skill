@@ -4,7 +4,7 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
 
 ---
 
-## 1.8.2 (⏳ PRE-PUBLISH — opened 2026-12-23, NOT YET ON npm) — Enterprise 2.11.0 / Community 1.8.2: An AWS account with no visible CloudTrail trail fails the logging controls, sixteen controls that one scan cannot attest read PARTIAL instead of PASS, and an S3 bucket setting the scan could not read is an evidence gap; the Community peer floor unchanged at 1.8.0
+## 1.8.2 (2026-12-23) — Enterprise 2.11.0 / Community 1.8.2: An AWS account with no visible CloudTrail trail fails the logging controls, sixteen controls that one scan cannot attest read PARTIAL instead of PASS, and an S3 bucket setting the scan could not read is an evidence gap; the Community peer floor unchanged at 1.8.0
 
 Paired with **Enterprise 2.11.0 / Community 1.8.2**. Requires Community >= 1.8.0, unchanged from 1.8.1; Node.js 24.24.0 or
 newer. PATCH: teaching and figures only; the installer, the commands and the peer floor are unchanged.
