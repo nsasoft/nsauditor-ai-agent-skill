@@ -4,10 +4,20 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
 
 ---
 
-## Unreleased
+## 1.8.2 (⏳ PRE-PUBLISH — opened 2026-12-23, NOT YET ON npm) — Enterprise 2.11.0 / Community 1.8.2: An AWS account with no visible CloudTrail trail fails the logging controls, sixteen controls that one scan cannot attest read PARTIAL instead of PASS, and an S3 bucket setting the scan could not read is an evidence gap; the Community peer floor unchanged at 1.8.0
 
-- **The CIS Controls v8 figures in `SKILL.md` read 12 covered, 28 partial and 113 out of scope**, as the next Enterprise release
-  ships them; 1.8.1 said 17, 23 and 113. Safeguards 6.3, 6.5, 7.6, 11.4 and 13.1 moved from covered to partial.
+Paired with **Enterprise 2.11.0 / Community 1.8.2**. Requires Community >= 1.8.0, unchanged from 1.8.1; Node.js 24.24.0 or
+newer. PATCH: teaching and figures only; the installer, the commands and the peer floor are unchanged.
+
+- **The header opens with the Enterprise 2.11.0 register and a `2.11.0 teaching:` sentence.** It covers the no-trail finding, the
+  sixteen controls declared partial, the S3 evidence-gap rows and the account-level Public Access Block, the alarm classes below
+  half, the SSP evidence excerpt and the trend page. The 2.10.0 teaching is carried forward after it.
+- **The figures read as Enterprise 2.11.0 ships them:** PCI DSS 10 covered, 18 partial and 44 out of scope
+  (`references/plugins.md`), where 1.8.1 said 18, 10 and 44; CIS Controls v8 12 covered, 28 partial and 113 out of scope
+  (`SKILL.md`), where 1.8.1 said 17, 23 and 113. CIS Safeguards 6.3, 6.5, 7.6, 11.4 and 13.1 moved from covered to partial.
+- **The Enterprise 2.10.0 register moves to a `Prior: 1.8.1` line**, with its re-adjudication note.
+- **The README's What's New and Versions paragraphs state the Enterprise 2.11.0 pairing**, with the below-floor rows measured for it
+  (`license --plugins` and `scan --host azure` beside Community 1.7.1) and what was not measured.
 
 ## 1.8.1 (2026-12-21) — Enterprise 2.10.0 / Community 1.8.2: An open TCP port that sent nothing and was not identified keeps a CVE-reading control from reading PASS, an LLMNR or UPnP row with no answer from an IPv4 target no longer does, and PCI DSS 10.6.1 no longer reads PASS; the Community peer floor unchanged at 1.8.0
 
