@@ -4,6 +4,12 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
 
 ---
 
+## Unreleased
+
+- **SKILL.md's header reads Enterprise 2.11.1 (a local edit; no skill release with Enterprise 2.11.1, and the published 1.8.2 is unchanged).**
+  The header opens with the Enterprise 2.11.1 register and a `2.11.1 teaching:` sentence: never quote what an earlier CIS Controls v8
+  report said about cyber-insurers. The 2.11.0 register stays in the header, followed by its re-adjudication note and the 2.11.0 teaching.
+
 ## 1.8.2 (2026-12-23) — Enterprise 2.11.0 / Community 1.8.2: An AWS account with no visible CloudTrail trail fails the logging controls, sixteen controls that one scan cannot attest read PARTIAL instead of PASS, and an S3 bucket setting the scan could not read is an evidence gap; the Community peer floor unchanged at 1.8.0
 
 Paired with **Enterprise 2.11.0 / Community 1.8.2**. Requires Community >= 1.8.0, unchanged from 1.8.1; Node.js 24.24.0 or
