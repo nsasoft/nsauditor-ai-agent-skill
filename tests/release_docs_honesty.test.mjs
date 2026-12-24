@@ -233,8 +233,8 @@ test('below the 1.8.0 floor: README + SKILL.md teach the measured 2.8.0 rows, on
     assert.doesNotMatch(s, /any Community (?:version )?below the floor/i, `${where} (W-1)`);
     assert.doesNotMatch(s, /packed from Enterprise's code at the floor raise/, `${where}: the superseded pre-measurement subject is back`);
   }
-  assert.ok(readme.includes('Of these rows, only the `license --plugins` and `scan --host azure` rows have been measured for Enterprise 2.11.0, 2.10.0 and 2.8.0, as above.'),
-    'README: the dated rows say which of them was measured for Enterprise 2.11.0, 2.10.0 and 2.8.0');
+  assert.ok(readme.includes('Of these rows, only the `license --plugins` and `scan --host azure` rows have been measured for Enterprise 2.11.1, 2.11.0, 2.10.0 and 2.8.0, as above.'),
+    'README: the dated rows say which of them was measured for Enterprise 2.11.1, 2.11.0, 2.10.0 and 2.8.0');
   // the 2.7.0 measurement stays as dated history, beside its own subject and Community versions
   assert.match(readme, /Enterprise 2\.7\.0, whose floor was Community 1\.7\.0, showed the same `license --plugins` and `scan --host azure` rows beside Community 1\.6\.0 and, separately, 1\.3\.0 \(measured 2026-12-15 on a tarball packed from Enterprise 2\.7\.0's release code\)/,
     'README: the 2.7.0 measurement, dated, on its subject');

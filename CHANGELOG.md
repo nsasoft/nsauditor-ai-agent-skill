@@ -4,13 +4,20 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
 
 ---
 
-## Unreleased
+## 1.8.3 (⏳ PRE-PUBLISH — opened 2026-12-24, NOT YET ON npm) — Enterprise 2.11.1 / Community 1.8.3: The CIS Controls v8 report no longer states what cyber-insurers require or do; no control status, mapping or coverage matrix changes; the Community peer floor unchanged at 1.8.0
 
-- **SKILL.md's header reads Enterprise 2.11.1 (a local edit; no skill release with Enterprise 2.11.1, and the published 1.8.2 is unchanged).**
-  The header opens with the Enterprise 2.11.1 register and a `2.11.1 teaching:` sentence: never quote what an earlier CIS Controls v8
-  report said about cyber-insurers. The 2.11.0 register stays in the header, followed by its re-adjudication note and the 2.11.0 teaching.
+Paired with **Enterprise 2.11.1 / Community 1.8.3**. Requires Community >= 1.8.0, unchanged from 1.8.2; Node.js 24.24.0 or
+newer. PATCH: teaching and figures only; the installer, the commands and the peer floor are unchanged.
+
+- **The header opens with the Enterprise 2.11.1 register and a `2.11.1 teaching:` sentence:** never quote what an earlier CIS Controls
+  v8 report said about cyber-insurers. The 2.11.0 teaching is carried forward after it.
+- **SKILL.md's edition table reads SOC 2 as Enterprise 2.11.0 and later ship it: 9 covered and 5 partial.** Skill 1.8.2 corrected the
+  other figures and left this one at 10 and 4.
 - **SKILL.md's CIS Controls v8 paragraph names IG1 with CIS's own term, essential cyber hygiene**, and no longer states what share of
   cyber-insurance policies require an IG1 attestation: no source is held for it.
+- **The Enterprise 2.11.0 register moves to a `Prior: 1.8.2` line**, with its re-adjudication note.
+- **The README's What's New and Versions paragraphs state the Enterprise 2.11.1 pairing**, with the below-floor rows measured for it
+  (`license --plugins` and `scan --host azure` beside Community 1.7.1) and what was not measured.
 
 ## 1.8.2 (2026-12-23) — Enterprise 2.11.0 / Community 1.8.2: An AWS account with no visible CloudTrail trail fails the logging controls, sixteen controls that one scan cannot attest read PARTIAL instead of PASS, and an S3 bucket setting the scan could not read is an evidence gap; the Community peer floor unchanged at 1.8.0
 

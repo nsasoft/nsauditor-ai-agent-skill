@@ -482,11 +482,13 @@ const R280 = 'Node.js 24.24.0 or newer is the supported runtime, and Enterprise 
 const T280 = 'A scan\'s CVE matching reads a local NVD store by default (`feed sync` builds it; a scan asks NIST only with `NSAUDITOR_N'
   + 'VD_ONLINE=1`), the CVE lookup asks each name the CPE table lists for a product, and the Community peer floor raised to 1'
   + '.8.0';
-// T (2.11.0), byte-equal to Enterprise's tests/support/headline_register.js: heads the CHANGELOG § 1.8.2. T2100 heads § 1.8.1, T280 § 1.8.0.
-const T = 'An AWS account with no visible CloudTrail trail fails the logging controls, sixteen controls that one scan cannot attest read PARTIAL instead of PASS, and an S3 bucket setting the scan could not read is an evidence gap; the Community peer floor unchanged at 1.8.0';
+// T (2.11.1), byte-equal to Enterprise's tests/support/headline_register.js: heads the CHANGELOG § 1.8.3. T2110 heads § 1.8.2, T2100 § 1.8.1, T280 § 1.8.0.
+const T = 'The CIS Controls v8 report no longer states what cyber-insurers require or do; no control status, mapping or coverage matrix changes; the Community peer floor unchanged at 1.8.0';
+// R2110 (2.11.0) — superseded as headline at 1.8.3; kept byte for byte on the Prior: 1.8.2 line, with R2110_NOTE after it.
+const T2110 = 'An AWS account with no visible CloudTrail trail fails the logging controls, sixteen controls that one scan cannot attest read PARTIAL instead of PASS, and an S3 bucket setting the scan could not read is an evidence gap; the Community peer floor unchanged at 1.8.0';
 const R2110 = 'Node.js 24.24.0 or newer is the supported runtime, and Enterprise 2.11.0 declares Community 1.8.0 or newer as its peer, unchanged from 2.10.0. An AWS account with no CloudTrail trail visible to the scan now fails the logging controls; until this release that finding failed no control. Sixteen controls that one scan cannot attest are declared partial: where the scan finds nothing that fails them, they read PARTIAL, not PASS. An S3 bucket setting the scan could not read is now an evidence gap whatever the error, and the S3 check counts the account-level Public Access Block. A NIST SP 800-171 scan also writes an SSP evidence excerpt, and `compliance attest --history` also writes a trend page.';
 const R2110_NOTE = 'Re-adjudicated at 2.11.1, clause by clause: every clause holds of Enterprise 2.11.1 except the peer clause, which names Enterprise 2.11.0: Enterprise 2.11.1 declares the same floor, Community 1.8.0 or newer.';
-// R (2.11.1), generated from the same file. The skill is not released with Enterprise 2.11.1: its header carries R beside R2110.
+// R (2.11.1), generated from the same file.
 const R = 'Node.js 24.24.0 or newer is the supported runtime, and Enterprise 2.11.1 declares Community 1.8.0 or newer as its peer, unchanged from 2.11.0. The CIS Controls v8 report no longer states what cyber-insurers require or do: we hold no source for those statements. The report now says that IG1 is the baseline to check if your cyber-insurance policy or application asks for an IG1 attestation. No control status, mapping or coverage matrix changes.';
 // R2100 (2.10.0) — superseded as headline at 1.8.2; kept byte for byte on the Prior: 1.8.1 line, with R2100_NOTE after it.
 const T2100 = 'An open TCP port that sent nothing and was not identified keeps a CVE-reading control from reading PASS, an LLMNR or UPnP row with no answer from an IPv4 target no longer does, and PCI DSS 10.6.1 no longer reads PASS; the Community peer floor unchanged at 1.8.0';
@@ -664,12 +666,11 @@ test('the headline carries the register R verbatim, once, scoped to the Enterpri
   assert.ok(k > 0 && r > 0 && r < k, 'the 2.8.0 teaching, carried forward, follows the 2.10.0 teaching, before "Teach these first"');
   const c2100 = after.indexOf(' 2.10.0 teaching, carried forward: ');
   assert.ok(c2100 > 0 && c2100 < r, 'the 2.10.0 teaching, carried forward, stands between the 2.11.0 teaching and the 2.8.0 teaching');
-  // RE-POINTED at Enterprise 2.11.1 (the skill stays 1.8.2, no skill release): R (2.11.1) and its teaching open the header; the 2.11.0
-  // register the published 1.8.2 carries, `**2.11.0: R2110**` and R2110_NOTE, follows with the 2.11.0 teaching. Those two bold runs and no other.
-  const rec = `**2.11.0: ${R2110}** ${R2110_NOTE} 2.11.0 teaching: `;
-  const q = after.indexOf(rec);
-  assert.ok(q > 0 && q < c2100, 'the 2.11.0 register, its note and the 2.11.0 teaching follow the 2.11.1 teaching');
-  assert.ok(!after.slice(0, q).includes('**') && !after.slice(q + rec.length, k).includes('**'), 'the teaching sentences, and nothing else, stand around the 2.11.0 register run');
+  // RE-POINTED at 1.8.3 (released with Enterprise 2.11.1): R2110 and its note moved to the Prior: 1.8.2 line; the 2.11.0 teaching is
+  // carried forward after the 2.11.1 teaching, with no second bold run.
+  const q = after.indexOf(' 2.11.0 teaching, carried forward: ');
+  assert.ok(q > 0 && q < c2100, 'the 2.11.0 teaching, carried forward, follows the 2.11.1 teaching');
+  assert.ok(!after.slice(0, k).includes('**'), 'the teaching sentences, and nothing else, stand between R and "Teach these first"');
   assert.equal(occurrences(read('SKILL.md'), R2110), 1, 'R2110 is written once in SKILL.md');
   assert.ok(after.slice(0, q).includes('never quote those sentences') && after.slice(0, q).includes('never that an insurer will accept them'), 'the 2.11.1 teaching');
   const carried = after.indexOf(' 2.7.0 teaching, carried forward: ');
@@ -978,8 +979,8 @@ test('2.8.0 RECORD (superseded as headline at 1.8.1): R280 stands once, on the P
   assert.equal(occurrences(s, R280), 1, 'R280 is written once in SKILL.md');
   assert.equal(occurrences(currentHeader(), R280), 0, 'R280 is superseded as headline, so never in the current header');
   const h = lines.findIndex((l) => l.startsWith('> **Version:**'));
-  // RE-POINTED at 1.8.2: Prior: 1.8.1 now opens the history block; Prior: 1.8.0 follows it after a blank quote line.
-  assert.ok(h >= 0 && lines[h + 2].startsWith('> **Prior: 1.8.1**') && lines[h + 3] === '>' && lines[h + 4] === prior[0], 'the Prior: 1.8.0 line follows the Prior: 1.8.1 line');
+  // RE-POINTED at 1.8.3: Prior: 1.8.2 opens the history block; 1.8.1 and 1.8.0 follow it, each after a blank quote line.
+  assert.ok(h >= 0 && lines[h + 4].startsWith('> **Prior: 1.8.1**') && lines[h + 5] === '>' && lines[h + 6] === prior[0], 'the Prior: 1.8.0 line follows the Prior: 1.8.1 line');
   const cl = read('CHANGELOG.md').split('\n');
   assert.ok(cl.some((l) => l.startsWith('## 1.8.0 (2026-12-17) ') && l.endsWith(`: ${T280}`)), 'the 1.8.0 CHANGELOG heading keeps its date and its short form');
   // An Unreleased entry stands only while the header reads a later Enterprise than the skill's own release heading pairs with (the
@@ -1000,13 +1001,26 @@ test('2.10.0 RECORD (superseded as headline at 1.8.2): R2100 stands once, on the
   assert.equal(occurrences(s, R2100), 1, 'R2100 is written once in SKILL.md');
   assert.equal(occurrences(currentHeader(), R2100), 0, 'R2100 is superseded as headline, so never in the current header');
   const h = lines.findIndex((l) => l.startsWith('> **Version:**'));
-  assert.ok(h >= 0 && lines[h + 1] === '>' && lines[h + 2] === prior[0], 'the Prior: 1.8.1 line opens the history block');
+  assert.ok(h >= 0 && lines[h + 2].startsWith('> **Prior: 1.8.2**') && lines[h + 3] === '>' && lines[h + 4] === prior[0], 'the Prior: 1.8.1 line follows the Prior: 1.8.2 line');
   assert.ok(read('CHANGELOG.md').split('\n').some((l) => l.startsWith('## 1.8.1 (2026-12-21) ') && l.endsWith(`: ${T2100}`)), 'the 1.8.1 CHANGELOG heading keeps its date and its short form');
+});
+
+test('2.11.0 RECORD (superseded as headline at 1.8.3): R2110 stands once, on the Prior: 1.8.2 line with R2110_NOTE after it, never in the current header', () => {
+  const s = read('SKILL.md');
+  const lines = s.split('\n');
+  const prior = lines.filter((l) => l.startsWith('> **Prior: 1.8.2**'));
+  assert.equal(prior.length, 1, 'the Prior: 1.8.2 line is missing');
+  assert.ok(prior[0].startsWith(`> **Prior: 1.8.2** (post-EE-2.11.0 · **requires CE ≥ 1.8.0**) — **2.11.0: ${R2110}** ${R2110_NOTE} `),
+    'the Prior: 1.8.2 line names its release and floor, then carries R2110 verbatim, in bold, and its note');
+  assert.equal(occurrences(currentHeader(), R2110), 0, 'R2110 is superseded as headline, so never in the current header');
+  const h = lines.findIndex((l) => l.startsWith('> **Version:**'));
+  assert.ok(h >= 0 && lines[h + 1] === '>' && lines[h + 2] === prior[0], 'the Prior: 1.8.2 line opens the history block');
+  assert.ok(read('CHANGELOG.md').split('\n').some((l) => l.startsWith('## 1.8.2 (2026-12-23) ') && l.endsWith(`: ${T2110}`)), 'the 1.8.2 CHANGELOG heading keeps its date and its short form');
 });
 
 test('the 2.11.0 teaching: a gap is never a clean bucket, a PARTIAL after the upgrade is never a regression, and the new files are never a determination', () => {
   const h = currentHeader();
-  const t = h.slice(h.indexOf(' 2.11.0 teaching: '), h.indexOf(' 2.10.0 teaching, carried forward: '));
+  const t = h.slice(h.indexOf(' 2.11.0 teaching, carried forward: '), h.indexOf(' 2.10.0 teaching, carried forward: '));
   for (const clause of ['never as proof that none exists', 'as the changed mapping, never as a regression of the estate', 'never as a clean bucket and never as a public one',
     'is a known over-report', 'never as SSP text, a determination or a score', 'never as proof of remediation']) assert.ok(t.includes(clause), `the 2.11.0 teaching lost: ${clause}`);
 });
