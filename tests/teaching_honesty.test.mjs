@@ -1402,3 +1402,22 @@ test('(C5) no teaching file says serials are masked unscoped, and each not-maske
   assert.ok(skill.includes('— NOT emails, internal hostnames, Bearer tokens, AWS access keys or a serial under another label or key'), 'SKILL.md OPENAI_REDACT row');
   assert.ok(flat(read('references/workflows.md')).includes('AWS keys, a serial under another label or key, file paths and other evidence text go as they are'), 'workflows.md');
 });
+
+// Copied from Enterprise's tests/support/insurer_claims.mjs: phrases that state what cyber-insurers require or do. No source is held.
+const UNSOURCED_INSURER = Object.freeze([
+  /\d+\s*[-–]\s*\d+\s*% of mid-market/i,
+  /most (?:mid-market |cyber-insurance )*(?:policies|underwriters)/i,
+  /underwriters? (?:reject|re-classify|commonly ask|wants?|read)\b/i,
+  /underwriters?\b[^.<]{0,80}\bconsume/i,
+  /required by (?:cyber-insurance )?underwriters/i,
+  /coverage[- ]invalidation|declining or limiting coverage/i,
+  /commercial(?:ly)?[- ](?:impact|load-bearing)/i,
+  /policies require IG1/i,
+  /cyber-insurance[- ]baseline/i, // the bare label (operator ruling 2026-12-23): CIS's own term is "Essential Cyber Hygiene"
+  /underwriters all ask/i,
+]);
+test('SKILL.md states nowhere what cyber-insurers require or do', () => {
+  const hits = (text) => UNSOURCED_INSURER.filter((re) => re.test(text)).map(String);
+  assert.ok(hits('IG1=56 (cyber-insurance baseline; ~50-70% of mid-market policies require IG1 attestation)').length >= 3, 'control: the withdrawn text is seen');
+  assert.deepEqual(read('SKILL.md').split('\n').flatMap((l, i) => hits(l).map((h) => `${i + 1}: ${h}`)), []);
+});
