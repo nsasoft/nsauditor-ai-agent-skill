@@ -4,7 +4,7 @@ Release notes for **`nsauditor-ai-agent-skill`** — installable knowledge packa
 
 ---
 
-## 1.8.3 (⏳ PRE-PUBLISH — opened 2026-12-24, NOT YET ON npm) — Enterprise 2.11.1 / Community 1.8.3: The CIS Controls v8 report no longer states what cyber-insurers require or do; no control status, mapping or coverage matrix changes; the Community peer floor unchanged at 1.8.0
+## 1.8.3 (2026-12-24) — Enterprise 2.11.1 / Community 1.8.3: The CIS Controls v8 report no longer states what cyber-insurers require or do; no control status, mapping or coverage matrix changes; the Community peer floor unchanged at 1.8.0
 
 Paired with **Enterprise 2.11.1 / Community 1.8.3**. Requires Community >= 1.8.0, unchanged from 1.8.2; Node.js 24.24.0 or
 newer. PATCH: teaching and figures only; the installer, the commands and the peer floor are unchanged.
